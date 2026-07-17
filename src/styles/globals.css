@@ -137,14 +137,29 @@ body {
   min-height: 100%;
 }
 
-/* Future Cursor Arrow — self-hosted from cursors-4u.com */
+/* Future Cursor Arrow — self-hosted from cursors-4u.com. Base only; no :hover
+   variant so it doesn't out-specify the pointer rule on interactive children. */
 *,
 *::before,
-*::after,
-*:hover,
-*:focus,
-*:active {
+*::after {
   cursor: url('/cursors/custom-arrow.webp') 22 20, auto !important;
+}
+/* Custom hand pointer on interactive elements AND their descendants — the child
+   (span/svg/icon) is what's actually under the cursor, so it must win over the
+   universal arrow above; inheritance alone can't, since * sets it on every node. */
+a, a *,
+button, button *,
+[role="button"], [role="button"] *,
+label[for], summary, select,
+input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"],
+.cursor-pointer, .cursor-pointer * {
+  cursor: url('/cursors/custom-pointer.webp') 22 7, pointer !important;
+}
+/* Disabled beats the pointer (0,1,x > 0,0,1), incl. their children. */
+:disabled, :disabled *,
+[disabled], [disabled] *,
+[aria-disabled="true"], [aria-disabled="true"] * {
+  cursor: not-allowed !important;
 }
 body {
   background: var(--bg);
