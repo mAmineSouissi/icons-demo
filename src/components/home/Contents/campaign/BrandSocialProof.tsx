@@ -1,6 +1,6 @@
-"use client";
-
 import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useEntrance } from "@/hooks/animations";
 import { dur, ease } from "@/lib/motion";
 
@@ -112,7 +112,6 @@ export const BrandSocialProof = () => {
     scrollTrigger: { start: "top 85%", once: true },
   });
 
-  // Quote card: cinematic clip-path wipe up
   useEntrance({
     scope: ref,
     selector: ".bsp-quote-card",
@@ -121,6 +120,15 @@ export const BrandSocialProof = () => {
     duration: dur.slow,
     ease: ease.cinematic,
     scrollTrigger: { start: "top 88%", once: true },
+  });
+
+  useEntrance({
+    scope: ref,
+    selector: ".bsp-cta",
+    y: 20,
+    duration: dur.base,
+    ease: ease.out,
+    scrollTrigger: { start: "top 95%", once: true },
   });
 
   return (
@@ -134,7 +142,7 @@ export const BrandSocialProof = () => {
       {/* ── Logos strip ────────────────────────────────────────── */}
       <div className="px-8 md:px-14 pt-14 pb-10 border-b border-bg/10">
         <p
-          className="font-mono font-semibold text-[10px] uppercase tracking-[0.32em] mb-10 text-center"
+          className="font-mono font-semibold text-xs uppercase tracking-[0.32em] mb-10 text-center"
           style={{
             color: "color-mix(in srgb, var(--color-bg) 45%, transparent)",
           }}
@@ -187,65 +195,32 @@ export const BrandSocialProof = () => {
             "
           </span>
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-end gap-8">
-            <div className="flex-1">
+          <div className="relative z-10">
               <p
                 className="font-display italic leading-[1.1] mb-6"
                 style={{ fontSize: "clamp(1.35rem, 2.8vw, 2rem)" }}
               >
-                Icons delivered{" "}
-                <span style={{ color: "var(--color-accent)" }}>
-                  3× our normal engagement rate
-                </span>{" "}
-                in the first week. Zero agency overhead, zero ambiguity on who
-                owns the creative. We briefed on Monday — content was live by
+                Icons delivered content that outperformed anything we&apos;d
+                done in-house. Zero agency overhead, zero ambiguity on who
+                owns the creative. We briefed on Monday, content was live by
                 Wednesday.
               </p>
 
-              <div className="flex items-center gap-3">
-                {/* Avatar initials */}
-                <div
-                  className="w-10 h-10 rounded-full shrink-0 flex items-center justify-center font-display italic text-base border-2 border-(--color-fg)"
-                  style={{ background: "var(--color-accent)" }}
-                  aria-hidden
-                >
-                  E
-                </div>
-                <div>
-                  <p className="font-mono font-semibold text-[12px] tracking-wide">
-                    Emma W.
-                  </p>
-                  <p className="font-mono text-[12px] opacity-30 tracking-wide mt-0.5">
-                    VP Marketing · Glossier
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Stats sidebar */}
-            <div className="flex md:flex-col gap-8 md:gap-4 shrink-0 md:text-right">
-              {[
-                { value: "3×", label: "engagement lift" },
-                { value: "48h", label: "campaign go-live" },
-                { value: "$0", label: "agency markup" },
-              ].map(({ value, label }) => (
-                <div key={label}>
-                  <p
-                    className="font-display italic leading-none"
-                    style={{
-                      fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
-                      color: "var(--color-accent)",
-                    }}
-                  >
-                    {value}
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] opacity-30 mt-0.5">
-                    {label}
-                  </p>
-                </div>
-              ))}
-            </div>
+              <p className="font-mono font-semibold text-xs tracking-wide opacity-40">
+                — the kind of thing brands will say
+              </p>
           </div>
+        </div>
+
+        <div className="bsp-cta mt-10 flex flex-wrap gap-4 justify-center">
+          <Link href="/talents" className="btn-primary">
+            Join as talent
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+          <Link href="/brands" className="btn-ghost">
+            Post a brief
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

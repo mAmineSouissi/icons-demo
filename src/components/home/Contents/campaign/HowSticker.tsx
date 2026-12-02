@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Sparkle } from "@/components/ui/Sparkle";
 import { useEntrance, useHorizontalPin, useIdleLoop } from "@/hooks/animations";
 import { dur, ease } from "@/lib/motion";
@@ -149,18 +149,6 @@ export const HowSticker = () => {
     HTMLDivElement
   >({
     scrub: 1.5,
-    onProgress: (progress) => {
-      const activeIndex = Math.min(
-        STEPS.length - 1,
-        Math.round(progress * (STEPS.length - 1)),
-      );
-      document.querySelectorAll<HTMLElement>(".how-dot").forEach((dot, i) => {
-        dot.style.background = i === activeIndex ? "#0a0a0a" : "transparent";
-        dot.style.transform = i === activeIndex ? "scale(1.3)" : "scale(1)";
-      });
-      const hint = document.querySelector<HTMLElement>(".how-scroll-hint");
-      if (hint) hint.style.opacity = progress > 0.04 ? "0" : "1";
-    },
   });
 
   // Heading intros
@@ -202,7 +190,7 @@ export const HowSticker = () => {
   return (
     <section
       ref={ref}
-      className="relative bracket-frame dot-grid"
+      className="relative dot-grid"
       style={{ background: "var(--bg)" }}
     >
       {/* Heading — scrolls normally above the pin */}
@@ -221,44 +209,12 @@ export const HowSticker = () => {
             </span>
           </h2>
 
-          {/* Scroll hint — lives next to the heading so it's visible from
-              the moment the section enters the viewport. The pin's
-              onProgress handler fades it out once horizontal scrub starts. */}
-          <div
-            className="how-scroll-hint flex items-center gap-1.5 pb-3 transition-opacity duration-500"
-            style={{ opacity: 1 }}
-          >
-            <span
-              className="font-mono text-[10px] tracking-[0.2em] uppercase"
-              style={{ color: "var(--color-fg)", opacity: 0.55 }}
-            >
-              scroll
-            </span>
-            <ChevronDown
-              className="w-3.5 h-3.5 animate-bounce"
-              style={{ color: "var(--color-fg)", opacity: 0.55 }}
-            />
-          </div>
         </div>
       </div>
 
       {/* Pin container */}
       <div ref={pin} className="relative">
         <div ref={stage} className="relative w-full h-screen overflow-hidden">
-          {/* Progress dots */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
-            {STEPS.map((_, i) => (
-              <span
-                key={i}
-                className="how-dot block w-2.5 h-2.5 rounded-full border-2 transition-transform duration-300"
-                style={{
-                  borderColor: "#0a0a0a",
-                  background: i === 0 ? "#0a0a0a" : "transparent",
-                }}
-              />
-            ))}
-          </div>
-
           {/* Horizontal track */}
           <div
             ref={track}
@@ -271,19 +227,19 @@ export const HowSticker = () => {
                 className="stack-card shrink-0 rounded-[28px] border-2 border-(--color-fg) overflow-hidden"
                 style={{
                   width: "min(85vw, 960px)",
-                  height: "min(76vh, 620px)",
+                  minHeight: "min(76vh, 620px)",
                   background: step.bg,
                   color: step.textColor,
                   boxShadow: "10px 10px 0 0 var(--color-fg)",
                 }}
               >
-                <div className="stack-card-grid relative h-full grid gap-4 md:gap-6 p-5 md:p-6 lg:p-8 overflow-hidden">
+                <div className="stack-card-grid relative h-full grid gap-4 md:gap-6 p-5 md:p-6 lg:p-8 overflow-y-auto md:overflow-hidden">
                   {/* LEFT — text column */}
                   <div className="relative flex flex-col gap-3 min-w-0 overflow-hidden">
-                    {/* Badge + step number */}
-                    <div className="flex items-start justify-between gap-3">
+                    {/* Badge */}
+                    <div className="flex items-start gap-3">
                       <div
-                        className="stack-badge inline-block px-4 py-1.5 rounded-full border-2 border-(--color-fg) font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase -rotate-3 shrink-0"
+                        className="stack-badge inline-block px-4 py-1.5 rounded-full border-2 border-(--color-fg) font-mono text-xs tracking-[0.25em] uppercase -rotate-3 shrink-0"
                         style={{
                           background: "#ffffff",
                           color: "#0a0a0a",
@@ -292,18 +248,11 @@ export const HowSticker = () => {
                       >
                         {step.badge}
                       </div>
-                      <h3
-                        className="font-display italic leading-[0.8] tracking-[-0.04em] text-[clamp(2rem,4vw,3.5rem)] select-none"
-                        style={{ color: step.numberTint }}
-                        aria-hidden
-                      >
-                        {step.no}
-                      </h3>
                     </div>
 
-                    <h4 className="font-display italic text-[clamp(1.2rem,2.2vw,1.75rem)] leading-[1.05] tracking-[-0.02em] mt-1">
+                    <h3 className="font-display italic text-[clamp(1.2rem,2.2vw,1.75rem)] leading-[1.05] tracking-[-0.02em] mt-1">
                       {step.title}
-                    </h4>
+                    </h3>
 
                     <p className="text-sm md:text-[15px] leading-relaxed font-sans opacity-95">
                       {step.intro}
@@ -378,7 +327,7 @@ export const HowSticker = () => {
                         </span>
                       ))}
                       <div
-                        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full border-2 border-(--color-fg) font-mono text-[10px] tracking-[0.28em] uppercase whitespace-nowrap"
+                        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full border-2 border-(--color-fg) font-mono text-xs tracking-[0.28em] uppercase whitespace-nowrap"
                         style={{
                           background: "#ffffff",
                           color: "#0a0a0a",

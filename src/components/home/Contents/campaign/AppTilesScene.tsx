@@ -28,7 +28,7 @@ const CREATORS: Creator[] = [
     name: "Kxng Diallo",
     handle: "kxng.cooks",
     title: "Food / One-pot · 1.1M",
-    status: "Booking Q3 2026",
+    status: "Booking Q1 2027",
     avatarUrl: "https://i.pravatar.cc/400?img=12",
     innerGradient:
       "linear-gradient(145deg, rgba(255,61,139,0.22) 0%, rgba(8,8,8,0.96) 100%)",
@@ -89,14 +89,19 @@ export const AppTilesScene = () => {
         },
       });
 
-      // Marquee: scroll left infinitely
       if (trackRef.current) {
-        gsap.to(trackRef.current, {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const marquee = gsap.to(trackRef.current, {
           xPercent: -50,
           ease: "none",
           duration: 36,
           repeat: -1,
         });
+        const container = trackRef.current.parentElement;
+        if (container) {
+          container.addEventListener("mouseenter", () => marquee.pause());
+          container.addEventListener("mouseleave", () => marquee.resume());
+        }
       }
     },
     { scope: ref },
@@ -107,7 +112,7 @@ export const AppTilesScene = () => {
   return (
     <section
       ref={ref}
-      className="relative pt-28 md:pt-36 pb-0 bg-(--color-fg) text-(--color-bg) overflow-hidden bracket-frame"
+      className="relative pt-28 md:pt-36 pb-0 bg-(--color-fg) text-(--color-bg) overflow-hidden"
     >
       {/* Dot grid texture */}
       <div
@@ -117,34 +122,6 @@ export const AppTilesScene = () => {
           backgroundImage:
             "radial-gradient(circle, rgba(245,241,234,0.06) 1.5px, transparent 1.5px)",
           backgroundSize: "28px 28px",
-        }}
-      />
-
-      {/* Ambient glows */}
-      <div
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          top: "10%",
-          left: "-10%",
-          width: "500px",
-          height: "500px",
-          background:
-            "radial-gradient(circle, rgba(197,255,61,0.1), transparent 70%)",
-          filter: "blur(80px)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          top: "30%",
-          right: "-8%",
-          width: "420px",
-          height: "420px",
-          background:
-            "radial-gradient(circle, rgba(255,61,139,0.08), transparent 70%)",
-          filter: "blur(70px)",
         }}
       />
 
@@ -172,7 +149,7 @@ export const AppTilesScene = () => {
         </h2>
 
         <p
-          className="aptsection-sub font-mono text-[11px] tracking-[0.28em] uppercase mt-14 md:mt-20 text-(--color-bg)/45"
+          className="aptsection-sub font-mono text-[11px] tracking-[0.28em] uppercase mt-14 md:mt-20 text-bg/45"
           style={{ maxWidth: "38ch" }}
         >
           talent · brands · campaigns · payments · analytics — all in one place.
@@ -180,7 +157,7 @@ export const AppTilesScene = () => {
       </div>
 
       {/* Creator cards marquee */}
-      <div className="relative mt-16 md:mt-20 overflow-hidden">
+      <div className="relative mt-16 md:mt-20 overflow-hidden" role="region" aria-label="Featured creators">
         {/* Side fade masks */}
         <div
           aria-hidden

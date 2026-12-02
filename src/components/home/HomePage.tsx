@@ -7,9 +7,10 @@ import { HeroCampaign } from "@/components/home/Contents/campaign/HeroCampaign";
 import { AppTilesScene } from "@/components/home/Contents/campaign/AppTilesScene";
 import { WhyGenZ } from "@/components/home/Contents/campaign/WhyGenZ";
 import { HowSticker } from "@/components/home/Contents/campaign/HowSticker";
-import { BrandsValueSection } from "@/components/home/Contents/campaign/BrandsValueSection";
+
 import { BrandSocialProof } from "@/components/home/Contents/campaign/BrandSocialProof";
 import { CtaSticker } from "@/components/home/Contents/campaign/CtaSticker";
+import { ScrollSparkle } from "@/components/home/Contents/campaign/ScrollSparkle";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -40,11 +41,11 @@ export const HomePage = () => {
         className="relative bg-(--color-bg) text-(--color-fg)"
         style={{ visibility: loading ? "hidden" : "visible" }}
       >
+        <ScrollSparkle />
         <HeroCampaign ready={!loading} />
         <AppTilesScene />
         <WhyGenZ />
         <BrandSocialProof />
-        <BrandsValueSection />
         <HowSticker />
         <CtaSticker />
       </div>
