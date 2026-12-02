@@ -152,7 +152,7 @@ export const HeroCampaign = ({ ready = true }: HeroCampaignProps) => {
           <span className="hero-letter inline-block">S</span>
         </h1>
 
-        <p className="hero-script font-script text-2xl md:text-3xl -mt-2 text-center max-w-lg" style={{ color: "var(--color-muted)" }}>
+        <p className="hero-script font-script text-3xl md:text-[2rem] -mt-2 text-center max-w-lg" style={{ color: "#3a3a3a" }}>
           talent gets paid in 48h &middot; brands get content that converts
         </p>
 

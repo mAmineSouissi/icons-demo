@@ -101,13 +101,15 @@ export const AppTilesScene = () => {
         if (container) {
           container.addEventListener("mouseenter", () => marquee.pause());
           container.addEventListener("mouseleave", () => marquee.resume());
+          container.addEventListener("touchstart", () => marquee.pause(), { passive: true });
+          container.addEventListener("touchend", () => marquee.resume(), { passive: true });
         }
       }
     },
     { scope: ref },
   );
 
-  const words = ["One", "platform.", "Talent.", "Brands.", "Results."];
+  const words = ["Talent", "meets", "brands.", "Things", "get", "loud."];
 
   return (
     <section
@@ -139,7 +141,7 @@ export const AppTilesScene = () => {
               <span
                 className="aptsection-word inline-block"
                 style={{
-                  color: word === "Talent." ? "var(--accent)" : undefined,
+                  color: word === "loud." ? "var(--accent)" : undefined,
                 }}
               >
                 {word}
@@ -152,7 +154,7 @@ export const AppTilesScene = () => {
           className="aptsection-sub font-mono text-[11px] tracking-[0.28em] uppercase mt-14 md:mt-20 text-bg/45"
           style={{ maxWidth: "38ch" }}
         >
-          talent · brands · campaigns · payments · analytics — all in one place.
+          creators · brands · campaigns · paid in 48h.
         </p>
       </div>
 

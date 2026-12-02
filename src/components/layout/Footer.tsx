@@ -142,7 +142,7 @@ export const Footer = () => {
             className="shrink-0 inline-flex items-center gap-2 pl-5 pr-2 py-2 rounded-full bg-(--color-accent) text-(--color-fg) text-sm font-bold border-2 border-(--color-bg) hover:bg-(--color-accent-4) transition-colors"
             style={{ boxShadow: "4px 4px 0 0 var(--bg)" }}
           >
-            Apply now
+            Join as talent
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-(--color-fg) text-(--color-bg)">
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>

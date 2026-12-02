@@ -87,6 +87,8 @@ const STYLES = `
   }
   @media (min-width: 768px) { .bsp-logo-row { gap: 0 4rem; flex-wrap: nowrap; } }
 
+  .bsp-logo:hover { color: var(--color-bg) !important; }
+
   .bsp-quote-card {
     position: relative;
     border: 2px solid var(--color-fg);
@@ -160,14 +162,6 @@ export const BrandSocialProof = () => {
                 transition: "color 0.2s",
                 cursor: "default",
               }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "var(--color-bg)")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "color-mix(in srgb, var(--color-bg) 55%, transparent)")
-              }
             >
               {logo.name}
             </span>
@@ -206,8 +200,8 @@ export const BrandSocialProof = () => {
                 Wednesday.
               </p>
 
-              <p className="font-mono font-semibold text-xs tracking-wide opacity-40">
-                — the kind of thing brands will say
+              <p className="font-mono font-semibold text-xs tracking-wide opacity-50">
+                — what your next campaign brief delivers
               </p>
           </div>
         </div>
