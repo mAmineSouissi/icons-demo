@@ -2,6 +2,15 @@
 @tailwind utilities;
 @import "tw-animate-css";
 
+/* Only preflight + utilities are imported, so breakpoints must be declared for md:/lg: variants to exist */
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
 /*
  * GSAP FOUC prevention
  * Elements with scroll-triggered entrance animations start invisible via CSS,
@@ -360,14 +369,8 @@ body {
 
 /* Dark-mode sticker overrides — accent (teal-75%) and default become dark-text in dark */
 [data-theme="dark"] .sticker:not([data-tone]),
-[data-theme="dark"] .sticker[data-tone="accent"] { color: #0a0a0a; }
-
-/* Dot grid background — like the wordmark/sticker scenes */
-.dot-grid {
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--fg) 22%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: 0 0;
-}
+[data-theme="dark"] .sticker[data-tone="accent"],
+[data-theme="dark"] .btn-primary { color: #0a0a0a; }
 
 /* Offset shadow used on type/badges */
 .shadow-offset {
@@ -501,6 +504,19 @@ a:focus-visible {
   box-shadow: 0 0 0 0 var(--fg);
 }
 
+/* Header scroll morph — wide bar at the top, compact frosted pill once scrolled */
+.hdr-morph {
+  transition:
+    max-width 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease,
+    box-shadow 400ms ease,
+    backdrop-filter 300ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hdr-morph { transition: none; }
+}
+
 /* Header login button — compact version of Apply now */
 .hdr-login-btn {
   display: inline-flex;
@@ -603,15 +619,6 @@ a:focus-visible {
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
 
-/* HowSticker card layout — text column | image column, side-by-side from md+ */
-.stack-card-grid {
-  grid-template-columns: 1fr;
-}
-@media (min-width: 768px) {
-  .stack-card-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  }
-}
 
 
 

@@ -99,9 +99,37 @@ export const HeroCampaign = ({ ready = true }: HeroCampaignProps) => {
         (ref as React.MutableRefObject<HTMLElement | null>).current = el;
         (parallaxRef as React.MutableRefObject<HTMLElement | null>).current = el;
       }}
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-28 dot-grid overflow-hidden bracket-frame"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-28 overflow-hidden bracket-frame"
+      // light text over the video in both themes
+      data-theme="dark"
+      style={{ color: "var(--fg)" }}
     >
-      {/* Parallax floater sparkles — each at a different depth rate */}
+      {/* AI-generated hero video background */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+          style={{ filter: "brightness(0.5)" }}
+          poster="/story-hero.webp"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+      </div>
+      {/* Parallax floater sparkles — hidden on mobile, visible on md+ */}
+      <style>{`
+        .hero-floater { display: none; }
+        @media (min-width: 768px) { .hero-floater { display: block; } }
+        .hero-star-box { width: 64px; height: 64px; margin: 0 2px; transform: translateY(-4px); }
+        @media (min-width: 768px) { .hero-star-box { width: 120px; height: 120px; margin: 0 4px; transform: translateY(-8px); } }
+        .hero-star-box svg { width: 100% !important; height: 100% !important; }
+        .hero-eyebrow { font-size: 10px; letter-spacing: 0.2em; }
+        @media (min-width: 768px) { .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.32em; } }
+        .hero-script-text { font-size: 1.15rem; max-width: 18rem; padding: 0 1rem; }
+        @media (min-width: 768px) { .hero-script-text { font-size: 2rem; max-width: 36rem; padding: 0; } }
+      `}</style>
       <Sparkle
         size={56}
         fill="var(--accent2)"
@@ -125,16 +153,16 @@ export const HeroCampaign = ({ ready = true }: HeroCampaignProps) => {
 
       {/* Main sticker card */}
       <div className="hero-card relative z-10 inline-flex flex-col items-center gap-6 max-w-3xl">
-        <div className="font-mono tracking-[0.32em] uppercase text-(--color-fg) flex items-center gap-2 opacity-60">
+        <div className="hero-eyebrow font-mono uppercase flex items-center gap-2 opacity-60 text-center">
           <span>✦</span>
           <span>where talent gets paid & brands get results</span>
           <span>✦</span>
         </div>
 
-        <h1 className="font-display text-[clamp(5rem,16vw,12rem)] leading-[0.85] tracking-[-0.04em] italic flex items-center justify-center">
+        <h1 className="font-display text-[clamp(4rem,16vw,12rem)] leading-[0.85] tracking-[-0.04em] italic flex items-center justify-center">
           <span className="hero-letter inline-block">I</span>
           <span className="hero-letter inline-block">C</span>
-          <span className="hero-star relative inline-flex items-center justify-center mx-1 -translate-y-2 w-[120px] h-[120px] align-middle">
+          <span className="hero-star hero-star-box relative inline-flex items-center justify-center align-middle">
             <span
               aria-hidden
               className="hero-star-glow absolute inset-0 rounded-full pointer-events-none"
@@ -144,7 +172,7 @@ export const HeroCampaign = ({ ready = true }: HeroCampaignProps) => {
                 opacity: 0.45,
               }}
             />
-            <span className="hero-star-spin relative inline-flex">
+            <span className="hero-star-spin relative inline-flex [&>svg]:w-full [&>svg]:h-full w-full h-full">
               <Sparkle size={120} fill="var(--accent4)" strokeWidth={6} />
             </span>
           </span>
@@ -152,11 +180,11 @@ export const HeroCampaign = ({ ready = true }: HeroCampaignProps) => {
           <span className="hero-letter inline-block">S</span>
         </h1>
 
-        <p className="hero-script font-script text-3xl md:text-[2rem] -mt-2 text-center max-w-lg" style={{ color: "#3a3a3a" }}>
+        <p className="hero-script hero-script-text font-script -mt-2 text-center" style={{ color: "var(--color-muted)" }}>
           talent gets paid in 48h &middot; brands get content that converts
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:gap-4">
           <Link href="/talents" className="hero-cta btn-primary">
             Join as talent
             <ArrowUpRight className="w-4 h-4" />

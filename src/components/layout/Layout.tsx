@@ -1,6 +1,7 @@
 "use client";
 
 import { Footer } from "./Footer";
+import { useRouter } from "next/router";
 import { cn } from "@/lib/utils";
 import Header from "./navbar/Header";
 
@@ -10,6 +11,8 @@ interface LayoutProps {
 }
 
 export default function Layout({ children, className }: LayoutProps) {
+  // home hero video runs up behind the fixed header
+  const isHome = useRouter().pathname === "/";
   return (
     <div
       className={cn(
@@ -26,7 +29,7 @@ export default function Layout({ children, className }: LayoutProps) {
         Skip to content
       </a>
       <Header />
-      <main id="main-content" className={cn("relative z-10 pt-24")}>{children}</main>
+      <main id="main-content" className={cn("relative z-10", !isHome && "pt-24")}>{children}</main>
       <Footer />
     </div>
   );

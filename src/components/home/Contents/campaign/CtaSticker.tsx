@@ -32,7 +32,7 @@ export const CtaSticker = () => {
   return (
     <section
       ref={ref}
-      className="relative py-24 px-8 md:px-12 overflow-hidden"
+      className="relative py-16 md:py-24 px-4 md:px-12 overflow-hidden"
       style={{ background: "var(--accent)", color: "var(--color-fg)" }}
     >
       <Sparkle
@@ -48,7 +48,7 @@ export const CtaSticker = () => {
 
       <div className="max-w-3xl mx-auto text-center">
         <div
-          className="cta-card sticker p-10 md:p-16 flex flex-col items-center gap-6"
+          className="cta-card sticker p-6 md:p-16 flex flex-col items-center gap-5 md:gap-6"
           data-tone="ink"
         >
           <h2 className="font-display italic text-[clamp(2.5rem,8vw,5.5rem)] leading-[0.9] tracking-[-0.03em]">
@@ -59,7 +59,7 @@ export const CtaSticker = () => {
             Free to join. 60 seconds to apply. No credit card.
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3 md:gap-4">
             <Link href="/talents" className="btn-primary">
               Join as talent
               <ArrowUpRight className="w-4 h-4" />

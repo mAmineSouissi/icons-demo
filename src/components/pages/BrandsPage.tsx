@@ -1,14 +1,11 @@
-"use client";
-
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import { ArrowUpRight, Lock } from "lucide-react";
-import { SectionLabel } from "@/components/shared/PagePrimitives";
 import { Sparkle } from "@/components/ui/Sparkle";
-import { ease, dur, stagger } from "@/lib/motion";
+import { BenefitCards, Marquee, QuoteCard, SectionHead, SideCta, StatStickers, StepCards } from "@/components/shared/PageBlocks";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -36,7 +33,8 @@ const results = [
     metric: "3.2M",
     metricLabel: "Impressions",
     sub: "42% lower CPM vs. paid ads",
-    tone: "gradient-warm",
+    img: "/assets/brands/case-glowbeauty.webp",
+    alt: "Beauty creator filming a skincare routine at her vanity",
   },
   {
     brand: "TrailRunner",
@@ -44,7 +42,8 @@ const results = [
     metric: "18K",
     metricLabel: "New sign-ups",
     sub: "From a 30-creator campaign",
-    tone: "gradient-cool",
+    img: "/assets/brands/case-trailrunner.webp",
+    alt: "Runner filming himself on a mountain trail at sunrise",
   },
   {
     brand: "NestHome",
@@ -52,7 +51,8 @@ const results = [
     metric: "4×",
     metricLabel: "ROAS",
     sub: "Creator-first product launch",
-    tone: "gradient-accent",
+    img: "/assets/brands/case-nesthome.webp",
+    alt: "Creator styling a sunlit living room on camera",
   },
 ];
 
@@ -60,131 +60,47 @@ const process = [
   {
     num: "01",
     title: "Brief us.",
+    img: "/assets/brands/step-brief.webp",
+    alt: "Campaign brief open on a laptop beside product samples",
     badge: "Campaign brief",
     body: "A 10-minute form. Your goal, budget, target demo, and formats — we handle everything else.",
     stat: "10 min",
     statLabel: "to submit",
-    bg: "var(--br-indigo)",
-    ink: "var(--br-indigo-ink)",
-    rotate: "-rotate-1",
+    tone: "accent",
   },
   {
     num: "02",
     title: "We match.",
+    img: "/assets/brands/step-match.webp",
+    alt: "Creator portraits pinned to a campaign moodboard",
     badge: "Creator matching",
     body: "Our team hand-picks creators from 10K+ vetted profiles. Every recommendation is explained.",
     stat: "48 hrs",
     statLabel: "to first match",
-    bg: "var(--br-teal)",
-    ink: "var(--br-teal-ink)",
-    rotate: "rotate-1",
+    tone: "pink",
   },
   {
     num: "03",
     title: "Content ships.",
+    img: "/assets/brands/step-live.webp",
+    alt: "A creator's post going live on a phone",
     badge: "Live & tracked",
     body: "Creators go live. Real-time analytics, UTM tracking, and direct attribution from day one.",
     stat: "4 days",
     statLabel: "avg. live time",
-    bg: "var(--br-amber)",
-    ink: "var(--br-amber-ink)",
-    rotate: "-rotate-[0.5deg]",
+    tone: "blue",
   },
 ];
 
 const previewCreators = [
-  { name: "Maya R.",  slug: "mayareads",    niche: "Books & culture",    followers: "412K", engagement: "6.8%", platform: "Instagram", available: true,  img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&h=800&fit=crop&crop=face&q=80" },
-  { name: "Kai L.",   slug: "kaiwalks",     niche: "Travel & food",      followers: "1.2M", engagement: "4.2%", platform: "YouTube",   available: false, img: "https://images.unsplash.com/photo-1542206395-9feb3edaa68d?w=600&h=800&fit=crop&crop=face&q=80" },
-  { name: "Priya N.", slug: "priyaedits",   niche: "Beauty & wellness",  followers: "289K", engagement: "8.1%", platform: "Instagram", available: true,  img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=800&fit=crop&crop=face&q=80" },
-  { name: "Theo W.",  slug: "theofitness",  niche: "Fitness coaching",   followers: "640K", engagement: "5.3%", platform: "TikTok",    available: true,  img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop&crop=face&q=80" },
-  { name: "Diego A.", slug: "diegoarchive", niche: "Streetwear & design",followers: "523K", engagement: "7.1%", platform: "Instagram", available: false, img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=800&fit=crop&crop=face&q=80" },
-  { name: "Linh P.",  slug: "linhcooks",    niche: "Recipes & home",     followers: "1.8M", engagement: "5.7%", platform: "YouTube",   available: true,  img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=800&fit=crop&crop=face&q=80" },
+  { name: "Maya R.",  slug: "mayareads",    niche: "Books & culture",    followers: "412K", engagement: "6.8%", platform: "Instagram", available: true,  img: "/assets/talents/maya.webp" },
+  { name: "Kai L.",   slug: "kaiwalks",     niche: "Travel & food",      followers: "1.2M", engagement: "4.2%", platform: "YouTube",   available: false, img: "/assets/talents/kai.webp" },
+  { name: "Priya N.", slug: "priyaedits",   niche: "Beauty & wellness",  followers: "289K", engagement: "8.1%", platform: "Instagram", available: true,  img: "/assets/talents/priya.webp" },
+  { name: "Theo W.",  slug: "theofitness",  niche: "Fitness coaching",   followers: "640K", engagement: "5.3%", platform: "TikTok",    available: true,  img: "/assets/talents/theo.webp" },
+  { name: "Diego A.", slug: "diegoarchive", niche: "Streetwear & design",followers: "523K", engagement: "7.1%", platform: "Instagram", available: false, img: "/assets/talents/diego.webp" },
+  { name: "Linh P.",  slug: "linhcooks",    niche: "Recipes & home",     followers: "1.8M", engagement: "5.7%", platform: "YouTube",   available: true,  img: "/assets/talents/linh.webp" },
 ];
 
-
-/* ─── Styles ─────────────────────────────────────────────────────── */
-
-const PAGE_STYLES = `
-  :root, [data-theme="brand"] {
-    --br-indigo: #b8c8f8; --br-indigo-ink: #3848bf;
-    --br-teal:   #b8f0e8; --br-teal-ink:   #1a7a6a;
-    --br-amber:  #f8e0b8; --br-amber-ink:  #9a5a10;
-    --br-rose:   #f8b8c8; --br-rose-ink:   #b02040;
-    --br-text-on-pastel: rgba(0,0,0,0.85);
-    --br-subtext-on-pastel: rgba(0,0,0,0.55);
-  }
-  html[data-theme="dark"] {
-    --br-indigo: #dde4f8; --br-indigo-ink: #2d3aaa;
-    --br-teal:   #d4f0ea; --br-teal-ink:   #126656;
-    --br-amber:  #f5deb3; --br-amber-ink:  #7a4510;
-    --br-rose:   #f5c8d8; --br-rose-ink:   #922040;
-    --br-text-on-pastel: rgba(0,0,0,0.88);
-    --br-subtext-on-pastel: rgba(0,0,0,0.55);
-  }
-
-  /* Hero */
-  .br-hero-grid { display: grid; grid-template-columns: 1fr; min-height: 580px; }
-  @media (min-width: 1024px) { .br-hero-grid { grid-template-columns: 1fr 420px; } }
-  .br-stat-row { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 28rem; }
-  .br-stat-row > * { flex: 1 1 80px; min-width: 80px; }
-
-  /* Mosaic */
-  .br-mosaic-top { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent); }
-  .br-mosaic-bottom { display: grid; grid-template-columns: 1fr 1fr; }
-  .br-mosaic-cell { display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem; min-height: 150px; position: relative; overflow: hidden; }
-
-  /* Power strip */
-  .br-ps-grid { display: grid; grid-template-columns: 1fr; }
-  @media (min-width: 768px) { .br-ps-grid { grid-template-columns: repeat(3, 1fr); } }
-  .br-ps-cell { padding: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  @media (min-width: 768px) { .br-ps-cell { padding: 3rem 3rem; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.1); } }
-  .br-ps-cell:last-child { border: none; }
-
-  /* Process steps */
-  .br-steps-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-  @media (min-width: 768px) { .br-steps-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
-
-  /* Results rows */
-  .br-result-cols { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-  @media (min-width: 768px) { .br-result-cols { grid-template-columns: 2fr 1fr 2fr; align-items: center; } }
-
-  /* Creator preview */
-  .br-creators-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.08); }
-  @media (min-width: 640px)  { .br-creators-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1024px) { .br-creators-grid { grid-template-columns: repeat(6, 1fr); } }
-  .br-creator-card { aspect-ratio: 3 / 4; display: block; position: relative; overflow: hidden; }
-  .br-creator-card:hover { outline: 2.5px solid var(--color-accent); outline-offset: -2px; z-index: 2; }
-  .br-creator-card[data-locked="true"] img { filter: blur(20px) saturate(0.4) brightness(0.7); }
-  .br-creator-card[data-locked="true"]:hover { outline: none; cursor: default; }
-  .br-lock-overlay {
-    position: absolute; inset: 0; z-index: 5;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 0.75rem; text-align: center; padding: 1.5rem;
-  }
-  .br-lock-icon {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.35);
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.35); backdrop-filter: blur(8px);
-  }
-  .br-creator-card[data-locked="true"] img { filter: blur(20px) saturate(0.4) brightness(0.7); }
-  .br-creator-card[data-locked="true"]:hover { outline: none; cursor: default; }
-  .br-lock-overlay {
-    position: absolute; inset: 0; z-index: 5;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 0.75rem; text-align: center; padding: 1.5rem;
-  }
-  .br-lock-icon {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.35);
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.35); backdrop-filter: blur(8px);
-  }
-  .br-platform-badge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,0.72); backdrop-filter: blur(6px); color: rgba(0,0,0,0.65); }
-  .br-avail-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-  .br-avail-dot.avail { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.7); }
-  .br-avail-dot.busy  { background: rgba(255,255,255,0.28); }
-`;
 
 /* ─── Custom SVG marks ───────────────────────────────────────────── */
 
@@ -283,6 +199,13 @@ const ROIMark = ({ color }: { color: string }) => (
   </svg>
 );
 
+const BENEFITS = [
+  { Mark: BriefMark, title: "One brief, dozens of creators", body: "Write your goals once. We handle sourcing, brief distribution and content QA.", tone: "cream" },
+  { Mark: NetworkMark, title: "10K+ vetted, brand-safe creators", body: "Every creator audited for engagement quality, audience demographics and brand safety.", tone: "accent" },
+  { Mark: LaunchMark, title: "Brief to live in under a week", body: "Average delivery is 4 days. No lengthy agency contracts, no production delays.", tone: "pink" },
+  { Mark: ROIMark, title: "Real attribution, not vanity", body: "UTM tracking, conversion pixels and quarterly reports. Every dollar traced to a creator.", tone: "blue" },
+];
+
 /* ─── Page ───────────────────────────────────────────────────────── */
 
 export const BrandsPage = () => {
@@ -290,225 +213,32 @@ export const BrandsPage = () => {
 
   useGSAP(
     () => {
-      // Hero words reveal
-      gsap.fromTo(
-        ".br-word",
+      gsap.fromTo(".br-word",
         { opacity: 0, y: 48, rotate: 3 },
-        {
-          opacity: 1,
-          y: 0,
-          rotate: 0,
-          duration: dur.epic,
-          ease: ease.cinematic,
-          stagger: stagger.tight,
-          delay: 0.1,
-          overwrite: "auto",
-          clearProps: "transform,opacity",
-        },
-      );
-      gsap.fromTo(
-        ".br-hero-in",
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: dur.base,
-          ease: ease.out,
-          stagger: stagger.normal,
-          delay: 0.45,
-        },
-      );
-
-      // Power strip
-      gsap.utils.toArray<Element>(".br-ps-reveal").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: dur.slow,
-            ease: ease.out,
-            delay: i * stagger.normal,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Process steps
-      gsap.utils.toArray<Element>(".br-step").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { y: 40, opacity: 0, scale: 0.97 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: dur.slow,
-            ease: ease.out,
-            delay: i * 0.12,
-            scrollTrigger: {
-              trigger: ".br-steps-grid",
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Results rows — clip-path wipe
-      gsap.utils.toArray<Element>(".br-result-row").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(0 0 100% 0)", y: 16 },
-          {
-            clipPath: "inset(0 0 0% 0)",
-            y: 0,
-            duration: dur.base,
-            ease: ease.out,
-            delay: i * 0.1,
-            scrollTrigger: {
-              trigger: ".br-results-list",
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Result metrics pop
-      gsap.utils.toArray<Element>(".br-metric").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { scale: 0.7, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: dur.base,
-            ease: ease.bounce,
-            delay: 0.2 + i * 0.1,
-            scrollTrigger: {
-              trigger: ".br-results-list",
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Creator cards
-      gsap.fromTo(
-        ".br-creator-card",
-        { y: 50, opacity: 0, scale: 0.96 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: dur.slow,
-          ease: ease.out,
-          stagger: stagger.cards,
-          scrollTrigger: {
-            trigger: ".br-creators-grid",
-            start: "top 95%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        },
-      );
-
-      // Benefit rows — clip-path wipe
-      gsap.utils.toArray<Element>(".br-benefit-row").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(0 0 100% 0)", y: 16 },
-          {
-            clipPath: "inset(0 0 0% 0)",
-            y: 0,
-            duration: dur.base,
-            ease: ease.out,
-            delay: i * 0.09,
-            scrollTrigger: {
-              trigger: ".br-benefits-list",
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Benefit icons pop
-      gsap.utils.toArray<Element>(".br-benefit-icon").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { scale: 0, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: dur.base,
-            ease: ease.bounce,
-            delay: 0.15 + i * 0.09,
-            scrollTrigger: {
-              trigger: ".br-benefits-list",
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Generic reveals
-      gsap.utils.toArray<Element>(".br-reveal").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 40, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: dur.slow,
-            ease: ease.out,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Logo marquee
-      const track = ref.current?.querySelector<HTMLElement>(".br-logos");
-      if (track) {
-        const w = track.scrollWidth / 2;
-        gsap.to(track, {
-          x: -w,
-          duration: 30,
-          ease: "none",
-          repeat: -1,
-          modifiers: { x: gsap.utils.unitize((x) => parseFloat(x) % w) },
+        { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.1, clearProps: "transform,opacity" });
+      gsap.fromTo(".br-fade",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.08, delay: 0.45, clearProps: "transform,opacity" });
+      gsap.utils.toArray<HTMLElement>(".br-reveal").forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, y: 36 }, {
+          opacity: 1, y: 0, duration: 0.7, ease: "power3.out", clearProps: "transform,opacity",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
         });
-      }
+      });
+      // Case photos drift inside their frames
+      gsap.utils.toArray<HTMLElement>(".br-case img").forEach((img) => {
+        gsap.fromTo(img, { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } });
+      });
     },
     { scope: ref },
   );
 
   return (
     <div ref={ref} className="min-h-screen bg-(--color-bg) text-(--color-fg)">
-      <style>{PAGE_STYLES}</style>
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-(--color-border) dot-grid bracket-frame">
-        <div className="br-hero-grid">
+      <section className="relative overflow-hidden border-b border-(--color-border) bracket-frame">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] min-h-[580px]">
           {/* Left */}
           <div className="relative flex flex-col justify-center px-8 md:px-14 py-16 md:py-28 overflow-hidden gap-8">
             {/* Sparkle accents */}
@@ -519,14 +249,14 @@ export const BrandsPage = () => {
             />
             <Sparkle
               size={36}
-              fill="var(--br-teal-ink)"
+              fill="var(--accent3)"
               className="absolute bottom-10 left-6 rotate-6 pointer-events-none opacity-50"
             />
 
             <div className="relative z-10 flex flex-col gap-7">
               {/* Badge */}
               <div
-                className="br-hero-in inline-flex items-center gap-2.5 self-start px-4 py-2 rounded-full"
+                className="br-fade inline-flex items-center gap-2.5 self-start px-4 py-2 rounded-full"
                 style={{
                   background: "var(--color-accent)",
                   color: "rgba(0,0,0,0.85)",
@@ -557,19 +287,19 @@ export const BrandsPage = () => {
               </h1>
 
               {/* Script subtitle */}
-              <p className="br-hero-in font-script text-xl md:text-2xl opacity-65">
+              <p className="br-fade font-script text-xl md:text-2xl opacity-65">
                 — real creators, real attribution, zero agency
               </p>
 
               {/* Body */}
-              <p className="br-hero-in font-mono text-[13px] tracking-wide text-(--color-muted-fg) leading-relaxed max-w-md">
+              <p className="br-fade font-mono text-[13px] tracking-wide text-(--color-muted-fg) leading-relaxed max-w-md">
                 Stop guessing which creators will perform. Icons matches your
                 brand with vetted creators whose audiences actually convert —
                 and tracks every dollar.
               </p>
 
               {/* CTAs */}
-              <div className="br-hero-in flex flex-wrap items-center gap-4">
+              <div className="br-fade flex flex-wrap items-center gap-4">
                 <Link href="/brief-builder" className="btn-primary group">
                   Start a campaign
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -581,7 +311,7 @@ export const BrandsPage = () => {
               </div>
 
               {/* Stat pills */}
-              <div className="br-hero-in br-stat-row">
+              <div className="br-fade flex flex-wrap gap-3 max-w-[28rem] [&>*]:flex-[1_1_80px] [&>*]:min-w-[80px]">
                 {[
                   { value: "500+", label: "Campaigns", tone: "cream"  },
                   { value: "10M+", label: "Reach",     tone: "pink"   },
@@ -600,830 +330,188 @@ export const BrandsPage = () => {
             </div>
           </div>
 
-          {/* Right — live campaign results mosaic */}
-          <div className="hidden lg:flex flex-col border-l border-(--color-border)">
-            <div className="br-mosaic-top flex-1">
-              <div className="br-mosaic-cell gradient-warm border-r border-(--color-border)/40">
-                <div className="flex items-center justify-between">
-                  <span
-                    className="font-mono text-[9px] uppercase tracking-[0.22em]"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Beauty
-                  </span>
-                  <span
-                    className="font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                    style={{
-                      background: "rgba(255,255,255,0.6)",
-                      color: "rgba(0,0,0,0.55)",
-                    }}
-                  >
-                    Live ●
-                  </span>
-                </div>
-                <div>
-                  <p
-                    className="font-display text-4xl leading-none"
-                    style={{ color: "rgba(0,0,0,0.75)" }}
-                  >
-                    3.2M
-                  </p>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.2em] mt-1"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Impressions
-                  </p>
-                  <p
-                    className="font-display text-lg leading-none mt-2"
-                    style={{ color: "rgba(0,0,0,0.7)" }}
-                  >
-                    GlowBeauty
-                  </p>
-                </div>
-              </div>
-              <div className="br-mosaic-cell gradient-cool">
-                <div className="flex items-center justify-between">
-                  <span
-                    className="font-mono text-[9px] uppercase tracking-[0.22em]"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Fitness
-                  </span>
-                  <span
-                    className="font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                    style={{
-                      background: "rgba(255,255,255,0.6)",
-                      color: "rgba(0,0,0,0.55)",
-                    }}
-                  >
-                    Delivered ✓
-                  </span>
-                </div>
-                <div>
-                  <p
-                    className="font-display text-4xl leading-none"
-                    style={{ color: "rgba(0,0,0,0.75)" }}
-                  >
-                    18K
-                  </p>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.2em] mt-1"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    New sign-ups
-                  </p>
-                  <p
-                    className="font-display text-lg leading-none mt-2"
-                    style={{ color: "rgba(0,0,0,0.7)" }}
-                  >
-                    TrailRunner
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="br-mosaic-bottom flex-1">
-              <div className="br-mosaic-cell gradient-accent border-r border-(--color-border)/40">
-                <div className="flex items-center justify-between">
-                  <span
-                    className="font-mono text-[9px] uppercase tracking-[0.22em]"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Home
-                  </span>
-                  <span
-                    className="font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                    style={{
-                      background: "rgba(255,255,255,0.6)",
-                      color: "rgba(0,0,0,0.55)",
-                    }}
-                  >
-                    Delivered ✓
-                  </span>
-                </div>
-                <div>
-                  <p
-                    className="font-display text-4xl leading-none"
-                    style={{ color: "rgba(0,0,0,0.75)" }}
-                  >
-                    4×
-                  </p>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.2em] mt-1"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    ROAS achieved
-                  </p>
-                  <p
-                    className="font-display text-lg leading-none mt-2"
-                    style={{ color: "rgba(0,0,0,0.7)" }}
-                  >
-                    NestHome
-                  </p>
-                </div>
-              </div>
-              <div className="br-mosaic-cell gradient-mono">
-                <div className="flex items-center justify-between">
-                  <span
-                    className="font-mono text-[9px] uppercase tracking-[0.22em]"
-                    style={{ color: "rgba(255,255,255,0.45)" }}
-                  >
-                    Design
-                  </span>
-                  <span
-                    className="font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                    style={{
-                      background: "rgba(255,255,255,0.15)",
-                      color: "rgba(255,255,255,0.7)",
-                    }}
-                  >
-                    Active ●
-                  </span>
-                </div>
-                <div>
-                  <p
-                    className="font-display text-4xl leading-none"
-                    style={{ color: "rgba(255,255,255,0.85)" }}
-                  >
-                    $48K
-                  </p>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.2em] mt-1"
-                    style={{ color: "rgba(255,255,255,0.45)" }}
-                  >
-                    Creator fees managed
-                  </p>
-                  <p
-                    className="font-display text-lg leading-none mt-2"
-                    style={{ color: "rgba(255,255,255,0.7)" }}
-                  >
-                    Maven
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Logo marquee ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-8 border-b border-(--color-border)">
-        <div
-          aria-hidden
-          className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to right, var(--color-bg), transparent)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to left, var(--color-bg), transparent)",
-          }}
-        />
-        <div className="br-logos flex items-center gap-14 whitespace-nowrap w-max">
-          {[...trustedBy, ...trustedBy].map((brand, i) => (
-            <span
-              key={i}
-              className="font-display text-2xl md:text-3xl tracking-tight"
-              style={{
-                color: "color-mix(in srgb, var(--color-fg) 28%, transparent)",
-              }}
+          {/* Right — a campaign being shot, with live results floating over it */}
+          <div className="relative hidden lg:block border-l border-(--color-border) overflow-hidden min-h-[640px]" style={{ background: "#0a0a0a" }}>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/assets/brands/case-glowbeauty.webp"
+              className="absolute inset-0 w-full h-full object-cover"
             >
-              {brand}
+              <source src="/assets/brands/hero-campaign.mp4" type="video/mp4" />
+            </video>
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{ background: "linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 45%, transparent 75%, rgba(10,10,10,0.35) 100%)" }}
+            />
+
+            <span className="br-fade absolute top-6 left-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.25em] backdrop-blur-md" style={{ background: "rgba(10,10,10,0.45)", color: "#f5f1ea" }}>
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#ff3d3d" }} />
+              On set · GlowBeauty
             </span>
-          ))}
-        </div>
-        <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.28em] text-(--color-muted-fg)">
-          500+ brand campaigns delivered
-        </p>
-      </section>
 
-      {/* ── Power strip — KPIs ───────────────────────────────────── */}
-      <section
-        className="relative overflow-hidden border-b border-(--color-border)"
-        style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}
-      >
-        <div
-          aria-hidden
-          className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, var(--color-accent) 0%, transparent 70%)",
-            opacity: 0.05,
-            transform: "translate(30%, -40%)",
-          }}
-        />
-        <div className="br-ps-grid max-w-7xl mx-auto px-8 md:px-14 relative">
-          {[
-            {
-              value: "500+",
-              label: "Campaigns run",
-              sub: "across 40+ verticals",
-            },
-            {
-              value: "10M+",
-              label: "Total creator reach",
-              sub: "combined audience",
-            },
-            {
-              value: "2×",
-              label: "Avg. ROAS delivered",
-              sub: "vs. paid ads benchmark",
-            },
-          ].map(({ value, label, sub }) => (
-            <div key={label} className="br-ps-cell br-ps-reveal">
-              <p
-                className="font-display leading-none mb-3"
-                style={{
-                  fontSize: "clamp(3.5rem,7vw,6rem)",
-                  color: "var(--color-bg)",
-                }}
-              >
-                {value}
-              </p>
-              <p
-                className="font-medium text-base mb-1"
-                style={{ color: "var(--color-bg)" }}
-              >
-                {label}
-              </p>
-              <p
-                className="font-mono text-[11px] tracking-wide"
-                style={{
-                  color: "color-mix(in srgb, var(--color-bg) 50%, transparent)",
-                }}
-              >
-                {sub}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── How it works — 3-step process ────────────────────────── */}
-      <section className="border-b border-(--color-border) px-6 md:px-10 py-20 md:py-28">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
-            <div>
+            {[
+              { pos: "top-24 right-6", value: "3.2M", label: "Impressions", brand: "GlowBeauty", status: "Live ●" },
+              { pos: "bottom-8 left-6", value: "18K", label: "New sign-ups", brand: "TrailRunner", status: "Delivered ✓" },
+            ].map((c) => (
               <div
-                // className="br-reveal"
-                className="font-display leading-[0.9] flex flex-row gap-x-4"
-                style={{ fontSize: "clamp(3rem,3vw,3rem)" }}
+                key={c.brand}
+                className={`br-fade absolute ${c.pos} w-52 rounded-2xl border-2 p-4 backdrop-blur-md`}
+                style={{ background: "rgba(245,241,234,0.82)", borderColor: "#0a0a0a", color: "#0a0a0a", boxShadow: "5px 5px 0 0 #0a0a0a" }}
               >
-                {[
-                  { text: "How", accent: false },
-                  { text: "it", accent: true },
-                  { text: "works.", accent: false },
-                ].map(({ text, accent }) => (
-                  <span key={text} className="block">
-                    <span
-                      className="br-word inline-block"
-                      style={
-                        accent ? { color: "var(--color-accent-4)" } : undefined
-                      }
-                    >
-                      {text}
-                    </span>
-                  </span>
-                ))}
-              </div>
-            </div>
-            <p className="br-reveal hidden md:block font-mono text-[12px] tracking-wide text-(--color-muted-fg) max-w-xs leading-relaxed self-end">
-              From your first conversation to published content — typically
-              under a week.
-            </p>
-          </div>
-
-          <div className="br-steps-grid">
-            {process.map(
-              ({
-                num,
-                title,
-                badge,
-                body,
-                stat,
-                statLabel,
-                bg,
-                ink,
-                rotate,
-              }) => (
-                <div
-                  key={num}
-                  className="br-step relative overflow-hidden rounded-lg border-2 border-(--color-fg)"
-                  style={{
-                    background: bg,
-                    boxShadow: "8px 8px 0 0 var(--color-fg)",
-                  }}
-                >
-                  {/* Watermark number */}
-                  <span
-                    aria-hidden
-                    className="absolute -right-3 -top-3 font-display italic select-none pointer-events-none"
-                    style={{
-                      fontSize: "clamp(6rem,12vw,9rem)",
-                      lineHeight: 1,
-                      opacity: 0.13,
-                      color: ink,
-                    }}
-                  >
-                    {num}
-                  </span>
-
-                  <div className="relative z-10 p-8 md:p-10 flex flex-col justify-between min-h-[300px]">
-                    <div>
-                      {/* Badge sticker */}
-                      <div
-                        className={`inline-block px-3 py-1.5 rounded-full border-2 border-(--color-fg) font-mono text-[10px] tracking-[0.22em] uppercase mb-6 ${rotate}`}
-                        style={{
-                          background: "#ffffff",
-                          color: "#0a0a0a",
-                          boxShadow: "3px 3px 0 0 #0a0a0a",
-                        }}
-                      >
-                        ✦ {badge}
-                      </div>
-
-                      <h3
-                        className="font-display italic text-4xl md:text-5xl leading-none mb-4"
-                        style={{ color: "var(--br-text-on-pastel)" }}
-                      >
-                        {title}
-                      </h3>
-                      <p
-                        className="font-mono text-[12px] tracking-wide leading-relaxed"
-                        style={{ color: "var(--br-subtext-on-pastel)" }}
-                      >
-                        {body}
-                      </p>
-                    </div>
-
-                    {/* Stat at bottom */}
-                    <div
-                      className="mt-8 pt-5 border-t-2"
-                      style={{
-                        borderColor: `color-mix(in srgb, ${ink} 30%, transparent)`,
-                      }}
-                    >
-                      <p
-                        className="font-display italic text-3xl leading-none"
-                        style={{ color: ink }}
-                      >
-                        {stat}
-                      </p>
-                      <p
-                        className="font-mono text-[10px] uppercase tracking-[0.25em] mt-1.5"
-                        style={{ color: "var(--br-subtext-on-pastel)" }}
-                      >
-                        {statLabel}
-                      </p>
-                    </div>
-                  </div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-display text-base leading-none">{c.brand}</span>
+                  <span className="font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full" style={{ background: "var(--color-accent)" }}>{c.status}</span>
                 </div>
-              ),
-            )}
+                <p className="font-display italic text-4xl leading-none">{c.value}</p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] mt-1.5 opacity-60">{c.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── Results — editorial rows ──────────────────────────────── */}
-      <section className="border-b border-(--color-border)">
-        <div className="px-6 md:px-10 py-16 md:py-20 border-b border-(--color-border)">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-            <div>
-              <div className="br-reveal mb-5 font-display text-4xl md:text-6xl leading-[0.95]">
-                <SectionLabel>Results that speak</SectionLabel>
-              </div>
-            </div>
-            <p className="br-reveal hidden md:block font-mono text-[12px] tracking-wide text-(--color-muted-fg) max-w-xs leading-relaxed self-end">
-              No projections. No cherry-picked outliers. Three honest campaign
-              breakdowns.
-            </p>
-          </div>
-        </div>
+      <Marquee items={trustedBy} label="Brands we've worked with" />
 
-        <div className="br-results-list max-w-7xl mx-auto">
-          {results.map(
-            ({ brand, category, metric, metricLabel, sub, tone }) => (
-              <div
-                key={brand}
-                className="br-result-row group relative border-b border-(--color-border) overflow-hidden"
-                style={{ clipPath: "inset(0 0 0% 0)" }}
-              >
-                <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                >
-                  <div
-                    className={`${tone} absolute inset-0`}
-                    style={{ opacity: 0.3 }}
-                  />
-                </div>
-
-                <div className="relative z-10 br-result-cols px-6 md:px-10 py-9 md:py-11">
-                  <div className="flex flex-col">
-                    <span className="font-mono text-[10px] tracking-[0.28em] text-(--color-muted-fg) mb-2 uppercase">
-                      {category}
-                    </span>
-                    <span className="font-display text-3xl md:text-5xl lg:text-[3.5rem] leading-none">
-                      {brand}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col items-start md:items-center">
-                    <span
-                      className="br-metric font-display leading-none"
-                      style={{
-                        fontSize: "clamp(2.5rem,5vw,4rem)",
-                        color: "var(--color-fg)",
-                      }}
-                    >
-                      {metric}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-(--color-muted-fg) mt-1">
-                      {metricLabel}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="font-mono text-[12px] tracking-wide text-(--color-muted-fg) leading-relaxed max-w-xs transition-colors duration-400 group-hover:text-(--color-fg)">
-                      {sub}
-                    </p>
-                    <ArrowUpRight className="w-5 h-5 shrink-0 text-(--color-accent) opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                  </div>
-                </div>
-              </div>
-            ),
-          )}
+      {/* ── Numbers ───────────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-20 md:py-24">
+        <div className="max-w-[80rem] mx-auto">
+          <StatStickers
+            reveal="br-reveal"
+            items={[
+              { value: "500+", label: "Campaigns run", sub: "across 40+ verticals", tone: "accent" },
+              { value: "10M+", label: "Total creator reach", sub: "combined audience", tone: "cream" },
+              { value: "2×", label: "Avg. ROAS delivered", sub: "vs. paid ads benchmark", tone: "pink" },
+            ]}
+          />
         </div>
       </section>
 
-      {/* ── Creator roster preview ────────────────────────────────── */}
-      <section
-        className="border-b border-(--color-border) px-6 md:px-10 py-20 md:py-28"
-        style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
-            <div>
-              <div className="br-reveal mb-5">
-                <SectionLabel>The talent</SectionLabel>
-              </div>
-              <h2 className="br-reveal font-display text-4xl md:text-6xl leading-[0.95]" style={{ color: "var(--color-bg)" }}>
-                10K+ creators,
-                <br />
-                ready to brief.
-              </h2>
-            </div>
-            <div className="br-reveal flex items-end gap-6 self-end">
-              <p className="font-mono text-[12px] tracking-wide max-w-xs leading-relaxed hidden md:block" style={{ color: "color-mix(in srgb, var(--color-bg) 55%, transparent)" }}>
-                Beauty, fitness, food, travel, design — 40+ verticals, all
-                audited for audience quality.
-              </p>
-              <Link href="/talents" className="btn-ghost group shrink-0" style={{ borderColor: "color-mix(in srgb, var(--color-bg) 30%, transparent)", color: "var(--color-bg)" }}>
+      {/* ── How it works ──────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead reveal="br-reveal" eyebrow="How it works" title={<>Brief to live in <span className="text-(--color-accent)">a week.</span></>} side="From your first conversation to published content, typically under a week." />
+          <StepCards
+            reveal="br-reveal"
+            items={process.map((p) => ({ img: p.img, alt: p.alt, title: p.title, body: p.body, stat: `${p.stat} ${p.statLabel}`, tone: p.tone }))}
+          />
+        </div>
+      </section>
+
+      {/* ── Results: photo cards ──────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead reveal="br-reveal" eyebrow="Results" title="Results that speak." side="No projections, no cherry-picked outliers. Three honest campaign breakdowns." />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {results.map((r) => (
+              <article key={r.brand} className="br-reveal br-case relative isolate min-h-[460px] rounded-[24px] border-2 border-(--color-fg) overflow-hidden flex flex-col justify-end p-7 text-[#f5f1ea]" style={{ boxShadow: "6px 6px 0 0 var(--color-fg)" }}>
+                <img src={r.img} alt={r.alt} loading="lazy" className="absolute inset-0 -z-10 w-full h-full object-cover" />
+                <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "linear-gradient(to top, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.4) 45%, transparent 70%)" }} />
+                <span className="absolute top-5 left-5 rounded-full border-2 border-[#0a0a0a] bg-[#f5f1ea] text-[#0a0a0a] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]">{r.category}</span>
+                <p className="font-display italic text-[clamp(3.25rem,5vw,4.5rem)] leading-none text-(--color-accent)">{r.metric}</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] mt-2 opacity-85">{r.metricLabel}</p>
+                <div className="mt-5 pt-4 border-t border-white/25 flex items-end justify-between gap-4">
+                  <span className="font-display text-[1.6rem] leading-none">{r.brand}</span>
+                  <span className="font-sans text-[0.9rem] opacity-80 text-right max-w-[18ch]">{r.sub}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Roster preview ────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead
+            reveal="br-reveal"
+            eyebrow="The talent"
+            title={<>10K+ creators, <span className="text-(--color-accent)">ready to brief.</span></>}
+            side="Beauty, fitness, food, travel, design. 40+ verticals, all audited for audience quality."
+          />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-5">
+            {previewCreators.map((c, i) => {
+              const locked = i >= 2;
+              const body = (
+                <>
+                  <img src={c.img} alt={locked ? "" : c.name} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ${locked ? "blur-[10px] scale-110" : "group-hover:scale-105"}`} />
+                  <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,10,10,0.75) 0%, transparent 50%)" }} />
+                  <span className="absolute top-3 right-3 rounded-full bg-[#f5f1ea]/90 text-[#0a0a0a] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em]">{c.platform}</span>
+                  {locked && (
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="w-11 h-11 rounded-full border-2 border-[#0a0a0a] bg-(--color-accent) text-[#0a0a0a] flex items-center justify-center">
+                        <Lock className="w-4 h-4" strokeWidth={2.5} />
+                      </span>
+                    </span>
+                  )}
+                  <span className="absolute bottom-3 left-3 right-3 text-white">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.18em] opacity-80">{locked ? c.niche.split(" ")[0] : `${c.followers} · ${c.engagement}`}</span>
+                    <span className="block font-display text-[1.3rem] leading-tight">{locked ? `${c.name[0]}.` : c.name}</span>
+                  </span>
+                </>
+              );
+              const cls = `br-reveal group relative block aspect-[3/4] rounded-[18px] border-2 border-(--color-fg) overflow-hidden ${i % 2 ? "rotate-[1.2deg]" : "-rotate-[1.2deg]"}`;
+              return locked ? (
+                <div key={c.slug} className={cls} style={{ boxShadow: "4px 4px 0 0 var(--color-fg)" }}>{body}</div>
+              ) : (
+                <Link key={c.slug} href={`/talents/${c.slug}`} className={cls} style={{ boxShadow: "4px 4px 0 0 var(--color-fg)" }}>{body}</Link>
+              );
+            })}
+          </div>
+          <div className="br-reveal mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <p className="font-sans text-[1rem] text-(--color-muted-fg) max-w-[48ch]">
+              Full profiles, audience data and contact details unlock with any plan.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/talents" className="btn-ghost group">
                 Browse roster
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+              <Link href="/pricing" className="btn-primary group">
+                View plans
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
-
-          <div className="br-creators-grid rounded-lg">
-            {previewCreators.map((c, i) => {
-              const locked = i >= 2;
-              const anonName = c.name.split(" ")[0].charAt(0) + ".";
-
-              const cardContent = (
-                <>
-                  {/* Photo */}
-                  <img
-                    src={c.img}
-                    alt={locked ? "Creator" : c.name}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                  />
-
-                  {/* Subtle grain overlay */}
-                  <div aria-hidden className="absolute inset-0 pointer-events-none"
-                    style={{ backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
-
-                  {/* Lock overlay */}
-                  {locked && (
-                    <div className="br-lock-overlay">
-                      <div className="br-lock-icon">
-                        <Lock className="w-4 h-4 text-white" />
-                      </div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/70">
-                        Premium creator
-                      </p>
-                      <Link
-                        href="/pricing"
-                        className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] px-4 py-2 rounded-full transition-all"
-                        style={{
-                          background: "var(--color-accent)",
-                          color: "rgba(0,0,0,0.85)",
-                          border: "1.5px solid rgba(255,255,255,0.2)",
-                        }}
-                      >
-                        Unlock profile <ArrowUpRight className="w-3 h-3" />
-                      </Link>
-                    </div>
-                  )}
-
-                  {/* Index */}
-                  <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.25em]"
-                    style={{ color: "rgba(0,0,0,0.3)" }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-
-                  {/* Stacked badges — top right */}
-                  <div className="absolute top-4 right-4 flex flex-col items-end gap-1.5">
-                    <span className="br-platform-badge">{c.platform}</span>
-                    {!locked && (
-                      <>
-                        <span className="font-mono text-[11px] font-semibold tracking-[0.1em] px-3 py-1 rounded-full"
-                          style={{ background: "rgba(255,255,255,0.8)", backdropFilter: "blur(8px)", color: "rgba(0,0,0,0.8)" }}>
-                          {c.followers}
-                        </span>
-                        <span className="font-mono text-[9px] tracking-[0.15em] px-2.5 py-0.5 rounded-full"
-                          style={{ background: "rgba(255,255,255,0.55)", backdropFilter: "blur(4px)", color: "rgba(0,0,0,0.55)" }}>
-                          {c.engagement} eng.
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Bottom panel */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-400"
-                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 55%, transparent 100%)" }}>
-                    <div className="flex items-end justify-between gap-3">
-                      <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.25em] mb-1.5"
-                          style={{ color: "rgba(255,255,255,0.7)" }}>{locked ? c.niche.split(" ")[0] : c.niche}</p>
-                        <h3 className="font-display text-2xl leading-none text-white flex items-center gap-2">
-                          {locked ? anonName : c.name}
-                          {!locked && <span className={`br-avail-dot ${c.available ? "avail" : "busy"}`} />}
-                        </h3>
-                      </div>
-                      {!locked && (
-                        <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-300"
-                          style={{ background: "var(--color-accent)", color: "rgba(0,0,0,0.85)" }}>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </>
-              );
-
-              if (locked) {
-                return (
-                  <div key={c.name} className="br-creator-card group rounded-lg" data-locked="true">
-                    {cardContent}
-                  </div>
-                );
-              }
-              return (
-                <Link key={c.name} href={`/creators/${c.slug}`} className="br-creator-card group rounded-lg">
-                  {cardContent}
-                </Link>
-              );
-            })}
-          </div>
         </div>
       </section>
 
-      {/* ── Why Icons for Brands — editorial benefit list ─────────── */}
-      <section className="border-b border-(--color-border)">
-        <div className="px-6 md:px-10 py-16 md:py-20 border-b border-(--color-border)">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-            <div>
-              <div className="br-reveal mb-5">
-                <SectionLabel>Why Icons</SectionLabel>
-              </div>
-              <h2 className="br-reveal font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] max-w-2xl">
-                Built around
-                <br />
-                how brands work.
-              </h2>
-            </div>
-            <p className="br-reveal hidden md:block font-mono text-[12px] tracking-wide text-(--color-muted-fg) max-w-xs leading-relaxed self-end">
-              Four things we get right that every other talent platform gets
-              wrong.
-            </p>
-          </div>
-        </div>
-
-        <div className="br-benefits-list max-w-7xl mx-auto">
-          {[
-            {
-              Mark: BriefMark,
-              num: "01",
-              title: "One brief, dozens of creators",
-              body: "Write your goals once. We handle talent sourcing, brief distribution, and content QA.",
-              iconBg: "var(--br-indigo)",
-              iconColor: "var(--br-indigo-ink)",
-            },
-            {
-              Mark: NetworkMark,
-              num: "02",
-              title: "10K+ vetted, brand-safe creators",
-              body: "Every creator audited for engagement quality, audience demographics, and brand safety score.",
-              iconBg: "var(--br-teal)",
-              iconColor: "var(--br-teal-ink)",
-            },
-            {
-              Mark: LaunchMark,
-              num: "03",
-              title: "Brief to live in under a week",
-              body: "Average delivery is 4 days. No lengthy agency contracts. No production delays.",
-              iconBg: "var(--br-amber)",
-              iconColor: "var(--br-amber-ink)",
-            },
-            {
-              Mark: ROIMark,
-              num: "04",
-              title: "Real attribution, not vanity",
-              body: "UTM tracking, conversion pixels, and quarterly reports. Every dollar traced to a creator.",
-              iconBg: "var(--br-rose)",
-              iconColor: "var(--br-rose-ink)",
-            },
-          ].map(({ Mark, num, title, body, iconBg, iconColor }) => (
-            <div
-              key={title}
-              className="br-benefit-row group relative border-b border-(--color-border) overflow-hidden cursor-default"
-              style={{ clipPath: "inset(0 0 0% 0)" }}
-            >
-              <div
-                aria-hidden
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ background: iconBg }}
-              />
-
-              <div className="relative z-10 flex items-center gap-6 md:gap-10 px-6 md:px-10 py-9 md:py-11">
-                <span className="font-mono text-[10px] tracking-[0.32em] text-(--color-muted-fg) w-6 shrink-0">
-                  {num}
-                </span>
-                <div
-                  className="br-benefit-icon w-12 h-12 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                  style={{
-                    background: iconBg,
-                    borderRadius: "var(--radius-md)",
-                  }}
-                >
-                  <Mark color={iconColor} />
-                </div>
-                <div className="flex-1 min-w-0 flex flex-col md:flex-row md:items-baseline md:gap-12">
-                  <h3 className="font-display text-3xl md:text-5xl lg:text-[3.5rem] leading-none shrink-0">
-                    {title}
-                  </h3>
-                  <p className="font-mono text-[12px] tracking-wide text-(--color-muted-fg) leading-relaxed mt-2 md:mt-0 max-w-sm transition-colors duration-400 group-hover:text-(--color-fg)">
-                    {body}
-                  </p>
-                </div>
-                <ArrowUpRight className="w-5 h-5 shrink-0 text-(--color-accent) opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-              </div>
-            </div>
-          ))}
+      {/* ── Why Icons ─────────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead reveal="br-reveal" eyebrow="Why Icons" title={<>Built around how <span className="text-(--color-accent)">brands work.</span></>} side="Four things we get right that most talent platforms get wrong." />
+          <BenefitCards reveal="br-reveal" items={BENEFITS} />
         </div>
       </section>
 
-      {/* ── Brand testimonial — full inverted ────────────────────── */}
-      <section
-        className="relative overflow-hidden px-8 md:px-14 py-28 md:py-44"
-        style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}
-      >
-        <div
-          aria-hidden
-          className="absolute top-0 left-0 w-[600px] h-[600px] rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, var(--color-accent) 0%, transparent 70%)",
-            opacity: 0.06,
-            transform: "translate(-30%, -40%)",
-          }}
-        />
-
-        <div className="max-w-5xl mx-auto relative">
-          <div className="br-reveal flex items-center gap-3 mb-12">
-            <span
-              className="font-mono text-[10px] uppercase tracking-[0.35em]"
-              style={{
-                color: "color-mix(in srgb, var(--color-bg) 50%, transparent)",
-              }}
-            >
-              ✦ Brand story
-            </span>
-          </div>
-
-          <div
-            className="br-reveal font-display leading-none mb-6 select-none"
-            style={{
-              fontSize: "clamp(5rem,12vw,10rem)",
-              color: "var(--color-fg)",
-              opacity: 0.15,
-              lineHeight: 0.7,
-            }}
-          >
-            "
-          </div>
-
-          <blockquote
-            className="br-reveal font-display leading-[1.05] mb-14"
-            style={{
-              fontSize: "clamp(1.75rem,4vw,3.5rem)",
-              color: "var(--color-bg)",
-            }}
-          >
-            We tried every influencer platform. Icons was the first where a
-            campaign manager actually pushed back on our brief to make it
-            better.
-          </blockquote>
-
-          <footer className="br-reveal flex items-center gap-5">
-            <div
-              className="w-14 h-14 rounded-full gradient-warm flex items-center justify-center font-display text-xl"
-              style={{ opacity: 0.85 }}
-            >
-              <span style={{ color: "rgba(0,0,0,0.6)" }}>J</span>
-            </div>
-            <div>
-              <div
-                className="font-medium text-base"
-                style={{ color: "var(--color-bg)" }}
-              >
-                Jamie Chen
-              </div>
-              <div
-                className="font-mono text-[11px] tracking-[0.15em] mt-1"
-                style={{
-                  color: "color-mix(in srgb, var(--color-bg) 50%, transparent)",
-                }}
-              >
-                Head of Growth · GlowBeauty
-              </div>
-            </div>
-          </footer>
-        </div>
-      </section>
-
-      {/* ── CTA card ─────────────────────────────────────────────── */}
-      <section
-        className="relative py-24 px-6 md:px-12 dot-grid bracket-frame border-t border-(--color-border)"
-        style={{ background: "var(--color-bg)" }}
-      >
-        <div className="max-w-4xl mx-auto relative">
-          <Sparkle
-            size={56}
-            fill="var(--accent2)"
-            className="absolute -top-4 -left-4 md:-left-10 -rotate-12 pointer-events-none"
+      {/* ── Testimonial ───────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border)">
+        <div className="max-w-[72rem] mx-auto">
+          <QuoteCard
+            reveal="br-reveal"
+            img="/assets/brands/portrait-jamie.webp"
+            alt="Jamie Chen"
+            quote="We tried every influencer platform. Icons was the first where a campaign manager actually pushed back on our brief to make it better."
+            name="Jamie Chen"
+            role="Head of Growth · GlowBeauty"
           />
-          <Sparkle
-            size={44}
-            fill="var(--accent4)"
-            className="absolute -bottom-4 -right-4 md:-right-10 rotate-12 pointer-events-none"
-          />
-
-          <div
-            className="sticker p-10 md:p-16 text-center flex flex-col items-center gap-8"
-            data-tone="ink"
-          >
-            <div className="font-mono text-[11px] tracking-[0.32em] uppercase opacity-60 flex items-center gap-2">
-              <span>✦</span><span>open for briefs</span><span>✦</span>
-            </div>
-
-            <h2 className="font-display italic text-[clamp(2.2rem,6vw,5rem)] leading-[0.92] tracking-[-0.03em]">
-              Brief us in 10 minutes.
-            </h2>
-
-            <p className="font-script text-2xl md:text-3xl opacity-70">
-              — hand-picked creators in your inbox within 48 hours
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/brief-builder" className="btn-primary">
-                Start a campaign
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/about"
-                className="btn-ghost"
-                style={{
-                  background: "transparent",
-                  color: "var(--color-bg)",
-                  borderColor: "var(--color-bg)",
-                  boxShadow: "4px 4px 0 0 var(--color-accent)",
-                }}
-              >
-                See how it works
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
+
+      <SideCta
+        reveal="br-reveal"
+        eyebrow="open for briefs"
+        title={<>Brief us in<br />10 minutes.</>}
+        line="Hand-picked creators in your inbox within 48 hours. No agency, no lock-in."
+        href="/brief-builder"
+        cta="Start a campaign"
+        img="/assets/brands/step-live.webp"
+        bg="var(--color-accent)"
+        fg="#0a0a0a"
+      />
     </div>
   );
 };

@@ -10,7 +10,7 @@ interface PreloaderProps {
 /**
  * Gen-Z Preloader (matches the 03b · Polaris star direction)
  *
- * - Acid-cream background with halftone dot pattern
+ * - Acid-cream background
  * - Big 4-point sticker star that bounces + rotates
  * - Scattered confetti stars drift in the corners
  * - "LOADING" eyebrow + Bricolage italic counter + chunky progress bar
@@ -119,8 +119,6 @@ export const Preloader = ({ onComplete }: PreloaderProps) => {
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden"
       style={{
         backgroundColor: "#fff7df",
-        backgroundImage: "radial-gradient(#0a0a0a 1.2px, transparent 1.4px)",
-        backgroundSize: "16px 16px",
       }}
     >
       {/* Confetti / scattered stars */}

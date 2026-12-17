@@ -39,9 +39,13 @@ export const ScrollSparkle = () => {
   return (
     <div
       ref={ref}
-      className="fixed right-5 md:right-8 top-1/2 -translate-y-1/2 z-50 pointer-events-none"
+      className="scroll-sparkle-wrap fixed right-5 top-1/2 -translate-y-1/2 z-50 pointer-events-none"
       style={{ willChange: "transform" }}
     >
+      <style>{`
+        .scroll-sparkle-wrap { display: none; }
+        @media (min-width: 768px) { .scroll-sparkle-wrap { display: block; right: 2rem; } }
+      `}</style>
       <Sparkle size={44} fill="var(--accent4)" strokeWidth={4} />
     </div>
   );

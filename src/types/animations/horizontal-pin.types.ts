@@ -43,4 +43,6 @@ export interface UseHorizontalPinOptions {
    * Recompute the scroll distance on window resize. Defaults to true.
    */
   invalidateOnRefresh?: boolean;
+  /** ScrollTrigger snap — locks to card boundaries on release. */
+  snap?: number | number[] | ScrollTrigger.SnapVars;
 }

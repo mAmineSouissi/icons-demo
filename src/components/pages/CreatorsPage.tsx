@@ -1,17 +1,15 @@
-"use client";
-
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles, Search, X, Lock } from "lucide-react";
-import { SectionShell, SectionLabel } from "@/components/shared/PagePrimitives";
+import { ArrowUpRight, Search, X, Lock } from "lucide-react";
 import { Sparkle } from "@/components/ui/Sparkle";
-import { ease, dur, stagger } from "@/lib/motion";
+import { BenefitCards, Marquee, QuoteCard, SectionHead, SideCta, StatStickers, StepCards } from "@/components/shared/PageBlocks";
 import type { BackendUser } from "@api/types";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 
 /* ─── Data ──────────────────────────────────────────────────────── */
 
@@ -39,7 +37,7 @@ const featuredCreators: Creator[] = [
     tier: "mid",
     category: "Lifestyle",
     available: true,
-    img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/maya.webp",
   },
   {
     name: "Kai L.",
@@ -51,7 +49,7 @@ const featuredCreators: Creator[] = [
     tier: "macro",
     category: "Travel",
     available: false,
-    img: "https://images.unsplash.com/photo-1542206395-9feb3edaa68d?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/kai.webp",
   },
   {
     name: "Priya N.",
@@ -63,7 +61,7 @@ const featuredCreators: Creator[] = [
     tier: "mid",
     category: "Beauty",
     available: true,
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/priya.webp",
   },
   {
     name: "Theo W.",
@@ -75,7 +73,7 @@ const featuredCreators: Creator[] = [
     tier: "macro",
     category: "Fitness",
     available: true,
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/theo.webp",
   },
   {
     name: "Nia O.",
@@ -87,7 +85,7 @@ const featuredCreators: Creator[] = [
     tier: "mid",
     category: "Lifestyle",
     available: true,
-    img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/nia.webp",
   },
   {
     name: "Diego A.",
@@ -99,7 +97,7 @@ const featuredCreators: Creator[] = [
     tier: "macro",
     category: "Fashion",
     available: false,
-    img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/diego.webp",
   },
   {
     name: "Sasha M.",
@@ -111,7 +109,7 @@ const featuredCreators: Creator[] = [
     tier: "micro",
     category: "Food",
     available: true,
-    img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/sasha.webp",
   },
   {
     name: "Linh P.",
@@ -123,7 +121,7 @@ const featuredCreators: Creator[] = [
     tier: "macro",
     category: "Food",
     available: true,
-    img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&h=800&fit=crop&crop=face&q=80",
+    img: "/assets/talents/linh.webp",
   },
   {
     name: "Zoe K.",
@@ -270,10 +268,10 @@ const earnings = [
     delta: "Faster",
   },
   {
-    metric: "Talent commission",
-    icons: "0%",
-    others: "20–35%",
-    delta: "Yours",
+    metric: "Share of every deal you keep",
+    icons: "Up to 90%",
+    others: "65–80%",
+    delta: "More",
   },
   {
     metric: "Avg. monthly opportunities",
@@ -282,349 +280,6 @@ const earnings = [
     delta: "5×",
   },
 ];
-
-/* ─── Styles ─────────────────────────────────────────────────────── */
-
-const PAGE_STYLES = `
-  :root, [data-theme="brand"] {
-    --cr-purple: #c8b8f8; --cr-purple-ink: #7c5cbf;
-    --cr-green:  #b8f0c8; --cr-green-ink:  #2d7a4a;
-    --cr-peach:  #f8c8b8; --cr-peach-ink:  #b04a20;
-    --cr-yellow: #f8e8b8; --cr-yellow-ink: #8a6a10;
-  }
-  [data-theme="dark"] {
-    --cr-purple: rgba(200,184,248,0.14); --cr-purple-ink: #c8b8f8;
-    --cr-green:  rgba(184,240,200,0.14); --cr-green-ink:  #b8f0c8;
-    --cr-peach:  rgba(248,200,184,0.14); --cr-peach-ink:  #f8c8b8;
-    --cr-yellow: rgba(248,232,184,0.14); --cr-yellow-ink: #f8e8b8;
-  }
-
-  /* Hero */
-  .cr-hero-grid { display: grid; grid-template-columns: 1fr; min-height: 580px; }
-  @media (min-width: 1024px) { .cr-hero-grid { grid-template-columns: 1fr 400px; } }
-  .cr-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; max-width: 28rem; }
-
-  /* Mosaic panel cells */
-  .mosaic-cell { display: flex; align-items: flex-end; padding: 1.25rem; min-height: 150px; position: relative; overflow: hidden; }
-  .mosaic-top { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent); }
-  .mosaic-bottom { display: grid; grid-template-columns: 1fr 1fr; }
-
-  /* Creator grid */
-  .creators-grid { display: grid; grid-template-columns: 1fr; gap: 0; background: var(--color-bg); }
-  @media (min-width: 640px)  { .creators-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .creators-grid { grid-template-columns: repeat(4, 1fr); } }
-  .creator-card { aspect-ratio: 3 / 4; display: block; position: relative; overflow: hidden; box-shadow: inset -1px -1px 0 0 var(--color-border); }
-  .creator-card:hover { outline: 2.5px solid var(--color-accent); outline-offset: -2px; z-index: 2; }
-
-  /* Power strip */
-  .ps-grid { display: grid; grid-template-columns: 1fr; }
-  @media (min-width: 768px) { .ps-grid { grid-template-columns: repeat(3, 1fr); } }
-  .ps-cell { padding: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  @media (min-width: 768px) { .ps-cell { padding: 3rem 3rem; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.1); } }
-  .ps-cell:last-child { border: none; }
-
-  /* Steps */
-  .steps-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-  @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
-  .step-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-  .step-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-
-  /* Benefits — hairline grid */
-  .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 1px; }
-  @media (min-width: 640px)  { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .benefits-grid { grid-template-columns: repeat(4, 1fr); } }
-
-  .cr-platform-badge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,0.72); backdrop-filter: blur(6px); color: rgba(0,0,0,0.65); }
-  .cr-avail-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-  .cr-avail-dot.avail { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.7); }
-  .cr-avail-dot.busy  { background: rgba(255,255,255,0.28); }
-
-  /* Search input */
-  .cr-search-wrap { position: relative; display: flex; align-items: center; }
-  .cr-search-icon { position: absolute; left: 0.875rem; pointer-events: none; color: var(--color-muted-fg); transition: color 0.15s; }
-  .cr-search-input {
-    width: 100%; padding: 0.5rem 2.25rem 0.5rem 2.5rem;
-    border: 1.5px solid var(--color-border); border-radius: 999px;
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
-    background: var(--color-bg); color: var(--color-fg);
-    transition: border-color 0.15s, box-shadow 0.15s;
-    outline: none; min-width: 200px;
-  }
-  .cr-search-input::placeholder { color: var(--color-muted-fg); opacity: 0.7; }
-  .cr-search-input:focus { border-color: var(--color-fg); box-shadow: 2px 2px 0 0 var(--color-accent); }
-  .cr-search-clear { position: absolute; right: 0.6rem; padding: 0.2rem; color: var(--color-muted-fg); opacity: 0.6; cursor: pointer; background: none; border: none; display: flex; align-items: center; justify-content: center; border-radius: 999px; transition: opacity 0.15s; }
-  .cr-search-clear:hover { opacity: 1; }
-
-  /* Category filter bar */
-  .cr-filter-bar { display: flex; align-items: center; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding-inline-end: 1.5rem; }
-  .cr-filter-bar::-webkit-scrollbar { display: none; }
-  .cr-filter-pill {
-    flex-shrink: 0; padding: 0.4rem 1.1rem; border-radius: 999px;
-    border: 1.5px solid var(--color-border);
-    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-    cursor: pointer; background: var(--color-bg); color: var(--color-muted-fg);
-    transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
-    white-space: nowrap; user-select: none;
-  }
-  .cr-filter-pill:hover { border-color: var(--color-fg); color: var(--color-fg); }
-  .cr-filter-pill:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-  .cr-filter-pill[data-active="true"] {
-    background: var(--color-fg); border-color: var(--color-fg); color: var(--color-bg);
-    box-shadow: 2px 2px 0 0 var(--color-accent);
-  }
-
-  /* Locked / anonymous creator cards */
-  .creator-card[data-locked="true"] img { filter: blur(20px) saturate(0.4) brightness(0.7); }
-  .creator-card[data-locked="true"]:hover { outline: none; cursor: default; }
-  .creator-card[data-locked="true"] .cr-lock-overlay {
-    position: absolute; inset: 0; z-index: 5;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 0.75rem; text-align: center; padding: 1.5rem;
-  }
-  .cr-lock-icon {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.35);
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.35); backdrop-filter: blur(8px);
-  }
-
-  /* Locked / anonymous creator cards */
-  .creator-card[data-locked="true"] img { filter: blur(20px) saturate(0.4) brightness(0.7); }
-  .creator-card[data-locked="true"]:hover { outline: none; cursor: default; }
-  .creator-card[data-locked="true"] .cr-lock-overlay {
-    position: absolute; inset: 0; z-index: 5;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 0.75rem; text-align: center; padding: 1.5rem;
-  }
-  .cr-lock-icon {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.35);
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.35); backdrop-filter: blur(8px);
-  }
-`;
-
-/* ─── Creator card ───────────────────────────────────────────────── */
-
-function CreatorCardInner({
-  c,
-  index,
-  locked,
-}: {
-  c: (typeof featuredCreators)[0];
-  index: number;
-  locked: boolean;
-}) {
-  const anonName = c.name.split(" ")[0].charAt(0) + ".";
-  const anonNiche = c.category;
-
-  return (
-    <>
-      {/* Photo */}
-      <img
-        src={c.img}
-        alt={locked ? "Creator" : c.name}
-        loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-      />
-
-      {/* Subtle dot overlay */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px)",
-          backgroundSize: "20px 20px",
-        }}
-      />
-
-      {/* Lock overlay — visible only when locked */}
-      {locked && (
-        <div className="cr-lock-overlay">
-          <div className="cr-lock-icon">
-            <Lock className="w-4 h-4 text-white" />
-          </div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/70">
-            Premium creator
-          </p>
-          <Link
-            href="/pricing"
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] px-4 py-2 rounded-full transition-all"
-            style={{
-              background: "var(--color-accent)",
-              color: "rgba(0,0,0,0.85)",
-              border: "1.5px solid rgba(255,255,255,0.2)",
-            }}
-          >
-            Unlock profile <ArrowUpRight className="w-3 h-3" />
-          </Link>
-        </div>
-      )}
-
-      {/* Index */}
-      <span
-        className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.25em]"
-        style={{ color: "rgba(255,255,255,0.6)", textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
-      {/* Badges */}
-      <div className="absolute top-4 right-4 flex flex-col items-end gap-1.5">
-        <span className="cr-platform-badge">{c.platform}</span>
-        {!locked && (
-          <>
-            <span
-              className="font-mono text-[11px] font-semibold tracking-[0.1em] px-3 py-1 rounded-full"
-              style={{
-                background: "rgba(255,255,255,0.8)",
-                backdropFilter: "blur(8px)",
-                color: "rgba(0,0,0,0.8)",
-              }}
-            >
-              {c.followers}
-            </span>
-            <span
-              className="font-mono text-[9px] tracking-[0.15em] px-2.5 py-0.5 rounded-full"
-              style={{
-                background: "rgba(255,255,255,0.55)",
-                backdropFilter: "blur(4px)",
-                color: "rgba(0,0,0,0.55)",
-              }}
-            >
-              {c.engagement} eng.
-            </span>
-          </>
-        )}
-        {locked && (
-          <span
-            className="font-mono text-[9px] tracking-[0.15em] px-2.5 py-0.5 rounded-full"
-            style={{
-              background: "rgba(255,255,255,0.45)",
-              backdropFilter: "blur(4px)",
-              color: "rgba(0,0,0,0.45)",
-            }}
-          >
-            {c.tier}
-          </span>
-        )}
-        {!locked && (
-          <>
-            <span
-              className="font-mono text-[11px] font-semibold tracking-[0.1em] px-3 py-1 rounded-full"
-              style={{
-                background: "rgba(255,255,255,0.8)",
-                backdropFilter: "blur(8px)",
-                color: "rgba(0,0,0,0.8)",
-              }}
-            >
-              {c.followers}
-            </span>
-            <span
-              className="font-mono text-[9px] tracking-[0.15em] px-2.5 py-0.5 rounded-full"
-              style={{
-                background: "rgba(255,255,255,0.55)",
-                backdropFilter: "blur(4px)",
-                color: "rgba(0,0,0,0.55)",
-              }}
-            >
-              {c.engagement} eng.
-            </span>
-          </>
-        )}
-        {locked && (
-          <span
-            className="font-mono text-[9px] tracking-[0.15em] px-2.5 py-0.5 rounded-full"
-            style={{
-              background: "rgba(255,255,255,0.45)",
-              backdropFilter: "blur(4px)",
-              color: "rgba(0,0,0,0.45)",
-            }}
-          >
-            {c.tier}
-          </span>
-        )}
-      </div>
-
-      {/* Bottom panel */}
-      <div
-        className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-400"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 55%, transparent 100%)",
-        }}
-      >
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p
-              className="font-mono text-[10px] uppercase tracking-[0.25em] mb-1.5"
-              style={{ color: "rgba(255,255,255,0.7)" }}
-            >
-              {locked ? anonNiche : c.niche}
-            </p>
-            <h3 className="font-display text-2xl leading-none text-white flex items-center gap-2">
-              {locked ? anonName : c.name}
-              {!locked && (
-                <span
-                  className={`cr-avail-dot ${c.available ? "avail" : "busy"}`}
-                />
-              )}
-            </h3>
-          </div>
-          {!locked && (
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-300"
-              style={{
-                background: "var(--color-accent)",
-                color: "rgba(0,0,0,0.85)",
-              }}
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </div>
-          )}
-          {!locked && (
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-300"
-              style={{
-                background: "var(--color-accent)",
-                color: "rgba(0,0,0,0.85)",
-              }}
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </div>
-          )}
-        </div>
-      </div>
-    </>
-  );
-}
-
-function CreatorCard({
-  c,
-  index,
-  locked = false,
-}: {
-  c: (typeof featuredCreators)[0];
-  index: number;
-  locked?: boolean;
-}) {
-  if (locked) {
-    return (
-      <div className="creator-card group" data-locked="true">
-        <CreatorCardInner c={c} index={index} locked />
-      </div>
-    );
-  }
-  return (
-    <Link href={`/talents/${c.slug}`} className="creator-card group">
-      <CreatorCardInner c={c} index={index} locked={false} />
-    </Link>
-  );
-}
 
 /* ─── Benefit icon marks — custom SVGs, not generic Lucide ──────── */
 
@@ -702,11 +357,57 @@ const CommunityMark = ({ color }: { color: string }) => (
   </svg>
 );
 
-/* ─── Page ───────────────────────────────────────────────────────── */
-
 const PREVIEW_COUNT = 8;
 const FREE_PREVIEW = 2; // first N cards shown unlocked, rest are anonymous/blurred
 const CATEGORIES = ["All", "Lifestyle", "Travel", "Beauty", "Fitness", "Fashion", "Food", "Tech", "Wellness"];
+
+const BENEFITS = [
+  { Mark: PayMark, title: "Fair, fast pay", body: "No chasing invoices. Direct deposit within 48 hours of delivery.", tone: "accent" },
+  { Mark: MatchMark, title: "Matched opportunities", body: "Stop cold-pitching. We surface deals that fit your niche.", tone: "cream" },
+  { Mark: CreativeMark, title: "Creative control", body: "Your voice, your style. Brands brief the goal, you own the execution.", tone: "blue" },
+  { Mark: CommunityMark, title: "A real community", body: "Workshops, peer groups and a team in your corner.", tone: "pink" },
+];
+
+/* ─── Roster card ────────────────────────────────────────────────── */
+
+const CreatorCard = ({ c, locked }: { c: Creator; locked: boolean }) => {
+  const body = (
+    <>
+      {c.img && (
+        <img src={c.img} alt={locked ? "" : c.name} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ${locked ? "blur-[12px] scale-110" : "group-hover:scale-105"}`} />
+      )}
+      <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 55%)" }} />
+      <span className="absolute top-3 left-3 rounded-full bg-[#f5f1ea]/90 text-[#0a0a0a] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em]">{c.platform}</span>
+      {!locked && (
+        <span className="absolute top-3 right-3 rounded-full border-2 border-[#0a0a0a] bg-(--color-accent) text-[#0a0a0a] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.08em]">{c.followers}</span>
+      )}
+      {locked && (
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+          <span className="w-12 h-12 rounded-full border-2 border-[#0a0a0a] bg-(--color-accent) text-[#0a0a0a] flex items-center justify-center">
+            <Lock className="w-4 h-4" strokeWidth={2.5} />
+          </span>
+          <span className="rounded-full bg-[#f5f1ea]/90 text-[#0a0a0a] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em]">{c.tier} creator</span>
+        </span>
+      )}
+      <span className="absolute bottom-4 left-4 right-4 text-white">
+        <span className="block font-mono text-[10px] uppercase tracking-[0.18em] opacity-80">{locked ? c.category : `${c.niche} · ${c.engagement} eng.`}</span>
+        <span className="flex items-center gap-2 font-display text-[1.5rem] leading-tight">
+          {locked ? `${c.name[0]}.` : c.name}
+          {!locked && <span aria-label={c.available ? "Available" : "Booked"} className={`w-2 h-2 rounded-full ${c.available ? "bg-[#22c55e]" : "bg-white/40"}`} />}
+        </span>
+      </span>
+    </>
+  );
+  const cls = "creator-card group relative block aspect-[3/4] rounded-[20px] border-2 border-(--color-fg) overflow-hidden bg-(--color-panel)";
+  const style = { boxShadow: "5px 5px 0 0 var(--color-fg)" };
+  return locked ? (
+    <div className={cls} style={style}>{body}</div>
+  ) : (
+    <Link href={`/talents/${c.slug}`} className={`${cls} transition-transform duration-200 hover:-translate-y-1`} style={style}>{body}</Link>
+  );
+};
+
+/* ─── Page ───────────────────────────────────────────────────────── */
 
 export const CreatorsPage = () => {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -745,232 +446,34 @@ export const CreatorsPage = () => {
   React.useEffect(() => {
     if (!gridRef.current) return;
     const cards = gridRef.current.querySelectorAll<HTMLElement>(".creator-card");
-    gsap.fromTo(
-      cards,
-      { y: 20, opacity: 0, scale: 0.97 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "power2.out", stagger: 0.055, overwrite: "auto" },
-    );
+    gsap.fromTo(cards, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power2.out", stagger: 0.05, overwrite: "auto", clearProps: "transform,opacity" });
   }, [activeCategory, searchQuery]);
 
   useGSAP(
     () => {
-      // Hero words
-      gsap.fromTo(
-        ".cr-word",
+      gsap.fromTo(".cr-word",
         { opacity: 0, y: 48, rotate: 3 },
-        {
-          opacity: 1,
-          y: 0,
-          rotate: 0,
-          duration: dur.epic,
-          ease: ease.cinematic,
-          stagger: stagger.tight,
-          delay: 0.1,
-          overwrite: "auto",
-          clearProps: "transform,opacity",
-        },
-      );
-      gsap.fromTo(
-        ".cr-hero-in",
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: dur.base,
-          ease: ease.out,
-          stagger: stagger.normal,
-          delay: 0.45,
-        },
-      );
-
-      // Creator cards
-      gsap.fromTo(
-        ".creator-card",
-        { y: 60, opacity: 0, scale: 0.96 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: dur.slow,
-          ease: ease.out,
-          stagger: stagger.cards,
-          scrollTrigger: {
-            trigger: ".creators-grid",
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        },
-      );
-
-      // Generic reveals
-      gsap.utils.toArray<Element>(".cr-reveal").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 40, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: dur.slow,
-            ease: ease.out,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 95%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Power strip slide up
-      gsap.utils.toArray<Element>(".ps-reveal").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: dur.slow,
-            ease: ease.out,
-            delay: i * stagger.normal,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 90%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Step numbers
-      gsap.utils.toArray<Element>(".step-num").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, scale: 0.6 },
-          {
-            opacity: 0.35,
-            scale: 1,
-            duration: dur.base,
-            ease: ease.bounce,
-            delay: i * stagger.normal,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 90%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Earnings rows — slide in from right, staggered
-      gsap.utils.toArray<Element>(".earnings-row").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { x: 40, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: dur.base,
-            ease: ease.out,
-            delay: i * 0.1,
-            scrollTrigger: {
-              trigger: ".earnings-table",
-              start: "top 85%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Earnings values pop
-      gsap.utils.toArray<Element>(".earnings-value").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { scale: 0.7, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: dur.base,
-            ease: ease.bounce,
-            delay: 0.2 + i * 0.1,
-            scrollTrigger: {
-              trigger: ".earnings-table",
-              start: "top 85%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Benefit rows — clip-path wipe + y
-      gsap.utils.toArray<Element>(".benefit-row").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(0 0 100% 0)", y: 16 },
-          {
-            clipPath: "inset(0 0 0% 0)",
-            y: 0,
-            duration: dur.base,
-            ease: ease.out,
-            delay: i * 0.09,
-            scrollTrigger: {
-              trigger: ".benefits-list",
-              start: "top 85%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Benefit icons pop in
-      gsap.utils.toArray<Element>(".benefit-icon").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { scale: 0, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: dur.base,
-            ease: ease.bounce,
-            delay: 0.15 + i * 0.09,
-            scrollTrigger: {
-              trigger: ".benefits-list",
-              start: "top 85%",
-              toggleActions: "play none none none",
-              once: true,
-            },
-          },
-        );
-      });
-
-      // Marquee
-      const track = ref.current?.querySelector<HTMLElement>(".cr-marquee");
-      if (track) {
-        const w = track.scrollWidth / 2;
-        gsap.to(track, {
-          x: -w,
-          duration: 32,
-          ease: ease.scrub,
-          repeat: -1,
-          modifiers: { x: gsap.utils.unitize((x) => parseFloat(x) % w) },
+        { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.1, clearProps: "transform,opacity" });
+      gsap.fromTo(".cr-fade",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.08, delay: 0.45, clearProps: "transform,opacity" });
+      gsap.utils.toArray<HTMLElement>(".cr-reveal").forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, y: 36 }, {
+          opacity: 1, y: 0, duration: 0.7, ease: "power3.out", clearProps: "transform,opacity",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
         });
-      }
+      });
     },
     { scope: ref },
   );
 
+  const lockedCount = Math.max(0, filteredCreators.length - FREE_PREVIEW);
+
   return (
     <div ref={ref} className="min-h-screen bg-(--color-bg) text-(--color-fg)">
-      <style>{PAGE_STYLES}</style>
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-(--color-border) bracket-frame dot-grid">
+      <section className="relative overflow-hidden border-b border-(--color-border) bracket-frame">
         <Sparkle
           size={52}
           fill="var(--accent2)"
@@ -981,7 +484,7 @@ export const CreatorsPage = () => {
           fill="var(--accent4)"
           className="absolute bottom-12 right-[15%] -rotate-6 opacity-50 pointer-events-none z-10"
         />
-        <div className="cr-hero-grid">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] min-h-[580px]">
           {/* Left */}
           <div className="relative flex flex-col justify-center px-8 md:px-14 py-16 md:py-28 overflow-hidden gap-8">
             {/* Ambient blobs */}
@@ -990,7 +493,7 @@ export const CreatorsPage = () => {
               className="absolute top-0 left-0 w-96 h-96 rounded-full pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle, var(--cr-purple) 0%, transparent 65%)",
+                  "radial-gradient(circle, #c8b8f8 0%, transparent 65%)",
                 opacity: 0.55,
                 transform: "translate(-35%, -35%)",
               }}
@@ -1000,7 +503,7 @@ export const CreatorsPage = () => {
               className="absolute bottom-0 right-16 w-72 h-72 rounded-full pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle, var(--cr-peach) 0%, transparent 65%)",
+                  "radial-gradient(circle, #f8c8b8 0%, transparent 65%)",
                 opacity: 0.6,
                 transform: "translate(10%, 25%)",
               }}
@@ -1009,7 +512,7 @@ export const CreatorsPage = () => {
             <div className="relative z-10 flex flex-col gap-7">
               {/* NOW CASTING badge */}
               <div
-                className="cr-hero-in inline-flex items-center gap-2.5 self-start px-4 py-2 rounded-full"
+                className="cr-fade inline-flex items-center gap-2.5 self-start px-4 py-2 rounded-full"
                 style={{
                   background: "var(--color-accent)",
                   color: "rgba(0,0,0,0.85)",
@@ -1040,19 +543,19 @@ export const CreatorsPage = () => {
               </h1>
 
               {/* Script subtitle */}
-              <p className="cr-hero-in font-script text-xl md:text-2xl opacity-65">
+              <p className="cr-fade font-script text-xl md:text-2xl opacity-65">
                 — real deals, fair pay, creative freedom
               </p>
 
               {/* Body */}
-              <p className="cr-hero-in font-mono text-[13px] tracking-wide text-(--color-muted-fg) leading-relaxed max-w-md">
+              <p className="cr-fade font-mono text-[13px] tracking-wide text-(--color-muted-fg) leading-relaxed max-w-md">
                 Icons gives you real brand deals, fair pay, and creative freedom
                 — so you can focus on making content that actually moves your
                 audience.
               </p>
 
               {/* CTA buttons */}
-              <div className="cr-hero-in flex flex-wrap items-center gap-4">
+              <div className="cr-fade flex flex-wrap items-center gap-4">
                 <Link href="/talents/apply" className="btn-primary group">
                   Apply as talent
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -1064,11 +567,11 @@ export const CreatorsPage = () => {
               </div>
 
               {/* Stat pills */}
-              <div className="cr-hero-in cr-stat-row">
+              <div className="cr-fade grid grid-cols-3 gap-3 max-w-[28rem]">
                 {[
                   { value: "10K+", label: "Talents", tone: "cream" },
-                  { value: "$10M+", label: "Earnings", tone: "pink" },
-                  { value: "4.8★", label: "Rating", tone: "accent" },
+                  { value: "48h", label: "Payouts", tone: "pink" },
+                  { value: "90%", label: "Yours", tone: "accent" },
                 ].map((s) => (
                   <div
                     key={s.label}
@@ -1087,507 +590,197 @@ export const CreatorsPage = () => {
             </div>
           </div>
 
-          {/* Right — creator mosaic */}
-          <div className="hidden lg:flex flex-col border-l border-(--color-border)">
-            <div className="mosaic-top flex-1">
-              <div className="mosaic-cell gradient-warm border-r border-(--color-border)/40">
-                <div>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.22em] mb-0.5"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Books
-                  </p>
-                  <p
-                    className="font-display text-xl leading-none"
-                    style={{ color: "rgba(0,0,0,0.8)" }}
-                  >
-                    Maya R.
-                  </p>
-                </div>
-                <div
-                  className="absolute top-4 right-4 font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                  style={{
-                    background: "rgba(255,255,255,0.6)",
-                    color: "rgba(0,0,0,0.55)",
-                  }}
-                >
-                  412K
-                </div>
-              </div>
-              <div className="mosaic-cell gradient-cool">
-                <div>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.22em] mb-0.5"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Travel
-                  </p>
-                  <p
-                    className="font-display text-xl leading-none"
-                    style={{ color: "rgba(0,0,0,0.8)" }}
-                  >
-                    Kai L.
-                  </p>
-                </div>
-                <div
-                  className="absolute top-4 right-4 font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                  style={{
-                    background: "rgba(255,255,255,0.6)",
-                    color: "rgba(0,0,0,0.55)",
-                  }}
-                >
-                  1.2M
-                </div>
-              </div>
-            </div>
-            <div className="mosaic-bottom flex-1">
-              <div className="mosaic-cell gradient-accent border-r border-(--color-border)/40">
-                <div>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.22em] mb-0.5"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Beauty
-                  </p>
-                  <p
-                    className="font-display text-xl leading-none"
-                    style={{ color: "rgba(0,0,0,0.8)" }}
-                  >
-                    Priya N.
-                  </p>
-                </div>
-                <div
-                  className="absolute top-4 right-4 font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                  style={{
-                    background: "rgba(255,255,255,0.6)",
-                    color: "rgba(0,0,0,0.55)",
-                  }}
-                >
-                  289K
-                </div>
-              </div>
-              <div className="mosaic-cell gradient-mono">
-                <div>
-                  <p
-                    className="font-mono text-[9px] uppercase tracking-[0.22em] mb-0.5"
-                    style={{ color: "rgba(0,0,0,0.45)" }}
-                  >
-                    Fitness
-                  </p>
-                  <p
-                    className="font-display text-xl leading-none"
-                    style={{ color: "rgba(0,0,0,0.8)" }}
-                  >
-                    Theo W.
-                  </p>
-                </div>
-                <div
-                  className="absolute top-4 right-4 font-mono text-[9px] tracking-[0.15em] px-2 py-0.5 rounded-full"
-                  style={{
-                    background: "rgba(255,255,255,0.6)",
-                    color: "rgba(0,0,0,0.55)",
-                  }}
-                >
-                  640K
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+          {/* Right — a creator's payday, with roster faces floating over it */}
+          <div className="relative hidden lg:block border-l border-(--color-border) overflow-hidden min-h-[640px]" style={{ background: "#0a0a0a" }}>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/assets/talents/nia.webp"
+              className="absolute inset-0 w-full h-full object-cover"
+            >
+              <source src="/assets/talents/hero-creator.mp4" type="video/mp4" />
+            </video>
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{ background: "linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 45%, transparent 75%, rgba(10,10,10,0.35) 100%)" }}
+            />
 
-      {/* ── POWER STRIP — dark inverted KPIs ─────────────────────── */}
-      <section
-        style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}
-      >
-        <div className="ps-grid max-w-7xl mx-auto px-8 md:px-14">
-          {[
-            {
-              value: "$2,400",
-              label: "Average campaign payout",
-              sub: "vs $680 industry avg",
-            },
-            {
-              value: "48 hrs",
-              label: "Time to first payment",
-              sub: "not 30 to 90 days",
-            },
-            {
-              value: "0%",
-              label: "Commission we ever take",
-              sub: "you keep everything",
-            },
-          ].map(({ value, label, sub }) => (
-            <div key={label} className="ps-cell ps-reveal">
-              <div
-                className="font-display leading-none mb-3"
-                style={{
-                  fontSize: "clamp(3rem,6vw,5.5rem)",
-                  color: "var(--color-bg)",
-                }}
-              >
-                {value}
-              </div>
-              <div
-                className="text-base font-medium mb-1.5"
-                style={{ color: "var(--color-bg)" }}
-              >
-                {label}
-              </div>
-              <div
-                className="font-mono text-[10px] uppercase tracking-[0.25em]"
-                style={{
-                  color: "color-mix(in srgb, var(--color-bg) 45%, transparent)",
-                }}
-              >
-                {sub}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Handles marquee ─────────────────────────────────────── */}
-      <section
-        className="relative overflow-hidden py-8 border-b border-(--color-border)"
-        style={{ background: "var(--color-panel)" }}
-      >
-        <div className="cr-marquee flex items-center gap-10 whitespace-nowrap w-max">
-          {[...handles, ...handles].map((h, i) => (
-            <span key={i} className="flex items-center gap-10">
-              {i % 3 === 0 ? (
-                <span
-                  className="font-display text-5xl md:text-6xl leading-none"
-                  style={{ color: "var(--color-accent)" }}
-                >
-                  {h}
-                </span>
-              ) : (
-                <span
-                  className="font-display text-5xl md:text-6xl leading-none"
-                  style={{
-                    WebkitTextStroke: "1px var(--fg)",
-                    WebkitTextFillColor: "transparent",
-                    opacity: 0.3,
-                  }}
-                >
-                  {h}
-                </span>
-              )}
-              <Sparkles
-                className="w-4 h-4 shrink-0 text-(--color-accent)"
-                style={{ opacity: i % 3 === 0 ? 0.9 : 0.4 }}
-              />
+            <span className="cr-fade absolute top-6 left-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.25em] backdrop-blur-md" style={{ background: "rgba(10,10,10,0.45)", color: "#f5f1ea" }}>
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#3ddc84" }} />
+              Payout sent · 48 hrs
             </span>
-          ))}
+
+            <div
+              className="cr-fade absolute top-24 right-6 w-56 rounded-2xl border-2 p-4 backdrop-blur-md"
+              style={{ background: "rgba(245,241,234,0.82)", borderColor: "#0a0a0a", color: "#0a0a0a", boxShadow: "5px 5px 0 0 #0a0a0a" }}
+            >
+              <p className="font-mono text-[9px] uppercase tracking-[0.2em] opacity-60 mb-2">Campaign payout</p>
+              <p className="font-display italic text-4xl leading-none">$2,400</p>
+              <p className="font-mono text-[9px] uppercase tracking-[0.2em] mt-1.5 opacity-60">Up to 90% yours</p>
+            </div>
+
+            <div
+              className="cr-fade absolute bottom-8 left-6 flex items-center gap-3 rounded-full border-2 py-2 pl-2 pr-5 backdrop-blur-md"
+              style={{ background: "rgba(245,241,234,0.82)", borderColor: "#0a0a0a", color: "#0a0a0a", boxShadow: "5px 5px 0 0 #0a0a0a" }}
+            >
+              <div className="flex -space-x-3">
+                {["maya", "kai", "priya", "theo"].map((n) => (
+                  <img key={n} src={`/assets/talents/${n}.webp`} alt="" className="w-10 h-10 rounded-full object-cover border-2" style={{ borderColor: "#f5f1ea" }} />
+                ))}
+              </div>
+              <div>
+                <p className="font-display text-base leading-none">10K+ talents</p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] mt-1 opacity-60">getting paid on time</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── Creator showcase ────────────────────────────────────── */}
-      <section className="border-t border-(--color-border)">
-        {/* Header */}
-        <div className="px-6 md:px-10 py-14 md:py-20 border-b border-(--color-border)">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div>
-              <div className="cr-reveal mb-5">
-                <SectionLabel>On the platform</SectionLabel>
-              </div>
-              <h2 className="cr-reveal font-display text-4xl md:text-6xl leading-[0.95]">
-                A roster of voices,
-                <br />
-                not influencers.
-              </h2>
-            </div>
-            <p className="cr-reveal hidden md:block font-mono text-[12px] tracking-wide text-(--color-muted-fg) max-w-xs leading-relaxed self-end">
-              Every talent is verified for audience quality, engagement, and
-              brand-safety.
-            </p>
-          </div>
-        </div>
+      <Marquee items={handles} accentEvery={3} label="Creators on Icons" />
 
-        {/* Search + filter bar */}
-        <div className="px-6 md:px-10 py-4 border-b border-(--color-border) flex flex-col gap-3">
-          {/* Search row */}
-          <div className="max-w-7xl mx-auto w-full">
-            <div className="cr-search-wrap max-w-sm">
-              <Search className="cr-search-icon w-3.5 h-3.5" aria-hidden />
+      {/* ── Numbers ───────────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-20 md:py-24">
+        <div className="max-w-[80rem] mx-auto">
+          <StatStickers
+            reveal="cr-reveal"
+            items={[
+              { value: "$2,400", label: "Average campaign payout", sub: "vs $680 industry avg", tone: "pink" },
+              { value: "48h", label: "Time to first payment", sub: "not 30 to 90 days", tone: "accent" },
+              { value: "90%", label: "Of every deal, at top tier", sub: "free to join, always", tone: "cream" },
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* ── Roster ────────────────────────────────────────────────── */}
+      <section id="roster" className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame scroll-mt-24">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead
+            reveal="cr-reveal"
+            eyebrow="On the platform"
+            title={<>A roster of voices, <span className="text-(--accent2)">not influencers.</span></>}
+            side="Every talent is verified for audience quality, engagement and brand safety."
+          />
+
+          {/* Search + filters */}
+          <div className="cr-reveal flex flex-col lg:flex-row lg:items-center gap-4 mb-10">
+            <label className="relative flex items-center lg:w-[20rem] shrink-0">
+              <Search className="absolute left-4 w-4 h-4 opacity-50 pointer-events-none" aria-hidden />
               <input
                 ref={searchRef}
                 type="search"
-                className="cr-search-input"
-                placeholder="Search by name, niche, platform…"
+                className="w-full rounded-full border-2 border-(--color-fg) bg-(--color-panel) pl-11 pr-10 py-2.5 font-sans text-[0.95rem] outline-none focus:shadow-[3px_3px_0_0_var(--color-accent)] [&::-webkit-search-cancel-button]:hidden"
+                placeholder="Search name, niche, platform…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search talent"
               />
               {searchQuery && (
-                <button
-                  className="cr-search-clear"
-                  onClick={() => { setSearchQuery(""); searchRef.current?.focus(); }}
-                  aria-label="Clear search"
-                >
-                  <X className="w-3 h-3" />
+                <button className="absolute right-3 p-1 rounded-full opacity-60 hover:opacity-100 cursor-pointer" onClick={() => { setSearchQuery(""); searchRef.current?.focus(); }} aria-label="Clear search">
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
+            </label>
+            <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] pb-1" role="group" aria-label="Filter talent by category">
+              {CATEGORIES.map((cat) => {
+                const on = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    aria-pressed={on}
+                    onClick={() => setActiveCategory(cat)}
+                    className="shrink-0 rounded-full border-2 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors duration-150 cursor-pointer"
+                    style={on ? { background: "var(--color-accent)", color: "#0a0a0a", borderColor: "var(--color-fg)" } : { borderColor: "var(--color-border)" }}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Filter pills */}
-          <div className="relative">
-            {/* right-fade hint for horizontal scroll on mobile */}
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 md:hidden"
-              style={{ background: "linear-gradient(to right, transparent, var(--color-bg))" }} />
-            <div className="cr-filter-bar max-w-7xl mx-auto" role="group" aria-label="Filter talent by category">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  className="cr-filter-pill"
-                  data-active={activeCategory === cat ? "true" : "false"}
-                  aria-pressed={activeCategory === cat}
-                  onClick={() => setActiveCategory(cat)}
-                >
-                  {activeCategory === cat && <span className="mr-1.5" aria-hidden>✦</span>}
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Grid */}
-        <div ref={gridRef}>
-          <div className="creators-grid">
+          <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredCreators.length > 0 ? (
-              filteredCreators.map((c, i) => (
-                <CreatorCard key={c.slug} c={c} index={i} locked={i >= FREE_PREVIEW} />
-              ))
+              filteredCreators.map((c, i) => <CreatorCard key={c.slug} c={c} locked={i >= FREE_PREVIEW} />)
             ) : (
-              <div className="col-span-full py-28 flex flex-col items-center gap-6 text-center px-6">
-                <Sparkle size={52} fill="var(--color-fg)" className="opacity-10" />
-                <div className="flex flex-col gap-2">
-                  <p className="font-display italic text-3xl md:text-4xl" style={{ color: "var(--color-fg)", opacity: 0.3 }}>
-                    {q ? `No results for "${searchQuery}".` : `No ${activeCategory.toLowerCase()} talent yet.`}
-                  </p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-(--color-muted-fg)">
-                    {creators.length}+ total talents across all categories
-                  </p>
-                </div>
-                <button
-                  onClick={() => { setActiveCategory("All"); setSearchQuery(""); }}
-                  className="btn-primary"
-                >
+              <div className="col-span-full rounded-[24px] border-2 border-dashed border-(--color-border) py-20 flex flex-col items-center gap-5 text-center px-6">
+                <p className="font-display italic text-[clamp(1.75rem,3vw,2.5rem)] opacity-60">
+                  {q ? `No results for "${searchQuery}".` : `No ${activeCategory.toLowerCase()} talent yet.`}
+                </p>
+                <button onClick={() => { setActiveCategory("All"); setSearchQuery(""); }} className="btn-primary">
                   Show all talent
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
             )}
           </div>
-        </div>
 
-        {/* Unlock CTA banner */}
-        <div className="px-6 md:px-10 py-12 border-t-2 border-(--color-fg)" style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}>
-          <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-60 mb-2">
-                <Lock className="w-3 h-3 inline-block mr-1.5 -mt-0.5" />
-                {filteredCreators.length - FREE_PREVIEW}+ profiles locked
-              </p>
-              <h3 className="font-display italic text-2xl md:text-3xl leading-tight">
-                Unlock the full roster.
-              </h3>
-              <p className="font-sans text-[13px] leading-relaxed opacity-60 mt-2 max-w-md">
-                Subscribe to access full creator profiles, engagement stats, contact details, and direct booking.
-              </p>
+          {/* Unlock + count */}
+          <div className="cr-reveal mt-12 rounded-[24px] border-2 border-(--color-fg) bg-(--color-panel) p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6" style={{ boxShadow: "6px 6px 0 0 var(--color-fg)" }}>
+            <div className="flex items-start gap-4">
+              <span className="w-12 h-12 shrink-0 rounded-full border-2 border-(--color-fg) bg-(--color-accent) text-[#0a0a0a] flex items-center justify-center">
+                <Lock className="w-5 h-5" strokeWidth={2.5} />
+              </span>
+              <div>
+                <p className="font-display italic text-[clamp(1.4rem,2.2vw,1.9rem)] leading-tight">Brands: unlock the full roster.</p>
+                <p className="font-sans text-[0.95rem] text-(--color-muted-fg) mt-1">
+                  {lockedCount > 0 ? `${lockedCount} profiles here are locked. ` : ""}Plans include full profiles, engagement stats and direct booking.
+                </p>
+              </div>
             </div>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] px-6 py-3 rounded-full shrink-0 transition-all"
-              style={{ background: "var(--color-accent)", color: "var(--color-fg)", border: "2px solid var(--color-accent)" }}
-            >
-              View plans <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link href="/pricing" className="btn-primary">
+                View plans <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link href="/talents/apply" className="btn-ghost">
+                Join the roster <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-        </div>
-
-        {/* Show more CTA */}
-        <div className="px-6 md:px-10 py-14 border-t border-(--color-border) flex flex-col sm:flex-row items-center justify-between gap-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-(--color-muted-fg)">
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-(--color-muted-fg)" aria-live="polite">
             {q
               ? `${filteredCreators.length} result${filteredCreators.length !== 1 ? "s" : ""} for "${searchQuery}"`
               : activeCategory === "All"
-              ? `Showing ${Math.min(PREVIEW_COUNT, filteredCreators.length)} of ${creators.length}+ talents`
-              : `${filteredCreators.length} talent${filteredCreators.length !== 1 ? "s" : ""} in ${activeCategory}`}
+                ? `Showing ${Math.min(PREVIEW_COUNT, filteredCreators.length)} of ${creators.length}+ talents`
+                : `${filteredCreators.length} talent${filteredCreators.length !== 1 ? "s" : ""} in ${activeCategory}`}
           </p>
-          <Link href="/talents/apply" className="btn-primary group cr-reveal">
-            Join the roster
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
         </div>
       </section>
 
-      {/* ── How it works ────────────────────────────────────────── */}
-      <SectionShell
-        eyebrow="How it works"
-        title="Three steps. No agency in the middle."
-        className="bracket-frame"
-      >
-        <div className="steps-grid pb-3 pr-3">
-          {[
-            {
-              n: "01",
-              title: "Build your profile",
-              body: "— showcase your niche, audience, and content style in under 10 minutes.",
-              tone: "cream",
-            },
-            {
-              n: "02",
-              title: "Get matched",
-              body: "— our AI surfaces brands that genuinely align with your values and feed.",
-              tone: "pink",
-            },
-            {
-              n: "03",
-              title: "Create & get paid",
-              body: "— collaborate on your terms. Payouts within 48 hours of delivery.",
-              tone: "accent",
-            },
-          ].map(({ n, title, body, tone }) => (
-            <article
-              key={n}
-              className="step-card sx-reveal sticker flex flex-col gap-5 p-8"
-              data-tone={tone}
-            >
-              <span
-                className="step-num font-display italic leading-none opacity-20"
-                style={{ fontSize: "clamp(4rem,8vw,6rem)" }}
-              >
-                {n}
-              </span>
-              <div className="font-mono text-[10px] uppercase tracking-[0.28em] opacity-60">
-                Step {n}
-              </div>
-              <h3 className="font-display italic text-xl md:text-2xl leading-tight">
-                {title}
-              </h3>
-              <p className="font-script text-lg leading-snug opacity-70">
-                {body}
-              </p>
-            </article>
-          ))}
+      {/* ── How it works ──────────────────────────────────────────── */}
+      <section id="how-it-works" className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead reveal="cr-reveal" eyebrow="How it works" title={<>Three steps. <span className="text-(--accent2)">No agency.</span></>} side="Apply in minutes, get matched with brands that fit, get paid in 48 hours." />
+          <StepCards
+            reveal="cr-reveal"
+            items={[
+              { img: "/assets/talents/step-profile.webp", alt: "Creator setting up a profile on a laptop", title: "Build your profile", body: "Show your niche, audience and content style in under 10 minutes.", stat: "10 min", tone: "cream" },
+              { img: "/assets/talents/step-matched.webp", alt: "Creator reviewing a brand match on a phone", title: "Get matched", body: "We surface brands that genuinely fit your values and your feed.", stat: "12+ briefs / mo", tone: "pink" },
+              { img: "/assets/talents/step-paid.webp", alt: "Creator celebrating a payout notification", title: "Create & get paid", body: "Collaborate on your terms. Payouts within 48 hours of approval.", stat: "48h payout", tone: "accent" },
+            ]}
+          />
         </div>
-      </SectionShell>
+      </section>
 
-      {/* ── Earnings comparison ─────────────────────────────────── */}
-      <section className="border-t border-(--color-border) px-6 md:px-10 py-20 md:py-28 bracket-frame">
-        <style>{`
-          .earnings-cols { display: grid; grid-template-columns: 1fr; gap: 0; }
-          @media (min-width: 768px) { .earnings-cols { grid-template-columns: 3fr 1.6fr 1.6fr 1.4fr; } }
-        `}</style>
-        <div className="max-w-7xl mx-auto">
-          {/* Section header */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
-            <div>
-              <div className="cr-reveal mb-5">
-                <SectionLabel>The numbers</SectionLabel>
-              </div>
-              <h2 className="cr-reveal font-display text-4xl md:text-6xl leading-[0.95] max-w-xl">
-                Icons vs.
-                <br />
-                the market.
-              </h2>
-            </div>
-            <p className="cr-reveal hidden md:block font-mono text-[12px] tracking-wide text-(--color-muted-fg) max-w-xs leading-relaxed self-end">
-              An honest side-by-side against typical influencer agencies and
-              brand marketplaces.
-            </p>
-          </div>
-
-          {/* Table */}
-          <div className="earnings-table">
-            {/* Column headers */}
-            <div
-              className="earnings-cols items-center border-b-2 pb-4 mb-0"
-              style={{ borderColor: "var(--color-fg)" }}
-            >
-              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-(--color-muted-fg) hidden md:block">
-                Metric
-              </div>
-              {/* Icons column — highlighted */}
-              <div className="hidden md:flex items-center gap-2">
-                <span
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] font-bold"
-                  style={{
-                    background: "var(--color-accent)",
-                    color: "rgba(0,0,0,0.85)",
-                    borderRadius: "var(--radius-sm)",
-                  }}
-                >
-                  ✦ Icons
-                </span>
-              </div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-(--color-muted-fg) hidden md:block">
-                Typical
-              </div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-(--color-muted-fg) text-right hidden md:block">
-                Difference
-              </div>
-            </div>
-
-            {/* Rows */}
-            {earnings.map((e, i) => (
-              <div
-                key={e.metric}
-                className="earnings-row earnings-cols items-center border-b border-(--color-border) py-7 group transition-colors duration-300 hover:bg-(--color-panel) -mx-6 md:-mx-0 px-6 md:px-0"
-              >
-                {/* Metric */}
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-(--color-muted-fg) mb-1 md:hidden">
-                    Metric
-                  </p>
-                  <span className="text-base md:text-lg font-medium">
-                    {e.metric}
-                  </span>
+      {/* ── Icons vs the market ───────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead reveal="cr-reveal" eyebrow="The numbers" title={<>Icons vs. <span className="text-(--accent2)">the market.</span></>} side="An honest side-by-side against typical influencer agencies and brand marketplaces." />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            {earnings.map((e) => (
+              <div key={e.metric} className="cr-reveal rounded-[20px] border-2 border-(--color-fg) bg-(--color-panel) overflow-hidden flex flex-col" style={{ boxShadow: "5px 5px 0 0 var(--color-fg)" }}>
+                <div className="p-6 flex-1">
+                  <p className="font-sans text-[1rem] font-medium leading-snug min-h-[2.75em]">{e.metric}</p>
+                  <p className="font-display italic text-[clamp(2.5rem,3.6vw,3.25rem)] leading-none mt-5">{e.icons}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] mt-2 opacity-60">with Icons</p>
                 </div>
-
-                {/* Icons value */}
-                <div className="flex flex-row md:flex-col gap-3 md:gap-0 items-baseline md:items-start mt-4 md:mt-0">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-(--color-muted-fg) md:hidden">
-                    Icons
-                  </p>
-                  <span
-                    className="earnings-value font-display leading-none"
-                    style={{
-                      fontSize: "clamp(2rem,4vw,3rem)",
-                      color: "var(--color-accent)",
-                    }}
-                  >
-                    {e.icons}
-                  </span>
-                </div>
-
-                {/* Typical value */}
-                <div className="flex flex-row md:flex-col gap-3 md:gap-0 items-baseline md:items-start mt-2 md:mt-0">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-(--color-muted-fg) md:hidden">
-                    Typical
-                  </p>
-                  <span className="font-mono text-sm md:text-base text-(--color-muted-fg) line-through decoration-1">
-                    {e.others}
-                  </span>
-                </div>
-
-                {/* Delta */}
-                <div className="flex justify-start md:justify-end mt-3 md:mt-0">
-                  <span
-                    className="inline-flex items-center px-4 py-2 font-mono text-[11px] uppercase tracking-[0.15em] font-bold"
-                    style={{
-                      background: "var(--color-accent)",
-                      color: "rgba(0,0,0,0.85)",
-                      borderRadius: "var(--radius-sm)",
-                    }}
-                  >
-                    {e.delta}
-                  </span>
+                <div className="flex items-center justify-between gap-3 px-6 py-4 border-t-2 border-(--color-fg) bg-(--color-accent) text-[#0a0a0a]">
+                  <span className="font-mono text-[11px] tracking-[0.1em]">Typical: <s>{e.others}</s></span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] font-bold">{e.delta}</span>
                 </div>
               </div>
             ))}
@@ -1595,249 +788,39 @@ export const CreatorsPage = () => {
         </div>
       </section>
 
-      {/* ── Why Icons — editorial horizontal list ───────────────── */}
-      <section className="border-t border-(--color-border) bracket-frame">
-        {/* Section header */}
-        <div className="px-6 md:px-10 py-16 md:py-20 border-b border-(--color-border)">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-            <div>
-              <div className="cr-reveal mb-5">
-                <SectionLabel>Why Icons</SectionLabel>
-              </div>
-              <h2 className="cr-reveal font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] max-w-2xl">
-                Built around how
-                <br />
-                you actually work.
-              </h2>
-            </div>
-            <p className="cr-reveal hidden md:block font-mono text-[12px] tracking-wide text-(--color-muted-fg) max-w-xs leading-relaxed self-end">
-              Four things we got right that every talent platform gets wrong.
-            </p>
-          </div>
-        </div>
-
-        {/* Benefit rows */}
-        <div className="benefits-list max-w-7xl mx-auto">
-          {[
-            {
-              Mark: PayMark,
-              num: "01",
-              title: "Fair, fast pay",
-              body: "No chasing invoices. Direct deposit within 48 hours of delivery.",
-              iconBg: "var(--cr-purple)",
-              iconColor: "var(--cr-purple-ink)",
-            },
-            {
-              Mark: MatchMark,
-              num: "02",
-              title: "Matched opportunities",
-              body: "Stop cold-pitching. We surface deals relevant to your niche.",
-              iconBg: "var(--cr-green)",
-              iconColor: "var(--cr-green-ink)",
-            },
-            {
-              Mark: CreativeMark,
-              num: "03",
-              title: "Creative control",
-              body: "Your voice, your style. Brands respect your creative process.",
-              iconBg: "var(--cr-peach)",
-              iconColor: "var(--cr-peach-ink)",
-            },
-            {
-              Mark: CommunityMark,
-              num: "04",
-              title: "A real community",
-              body: "Workshops, peer groups, and direct access to a team in your corner.",
-              iconBg: "var(--cr-yellow)",
-              iconColor: "var(--cr-yellow-ink)",
-            },
-          ].map(({ Mark, num, title, body, iconBg, iconColor }) => (
-            <div
-              key={title}
-              className="benefit-row group relative border-b border-(--color-border) overflow-hidden cursor-default"
-              style={{ clipPath: "inset(0 0 0% 0)" }}
-            >
-              {/* Hover fill */}
-              <div
-                aria-hidden
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ background: iconBg }}
-              />
-
-              <div className="relative z-10 flex items-center gap-6 md:gap-10 px-6 md:px-10 py-9 md:py-11">
-                {/* Number */}
-                <span className="font-mono text-[10px] tracking-[0.32em] text-(--color-muted-fg) w-6 shrink-0">
-                  {num}
-                </span>
-
-                {/* Custom mark */}
-                <div
-                  className="benefit-icon w-12 h-12 shrink-0 flex items-center justify-center transition-transform duration-400 group-hover:scale-110"
-                  style={{
-                    background: iconBg,
-                    borderRadius: "var(--radius-md)",
-                  }}
-                >
-                  <Mark color={iconColor} />
-                </div>
-
-                {/* Text */}
-                <div className="flex-1 min-w-0 flex flex-col md:flex-row md:items-baseline md:gap-12">
-                  <h3 className="font-display text-3xl md:text-5xl lg:text-[3.5rem] leading-none shrink-0">
-                    {title}
-                  </h3>
-                  <p className="font-mono text-[12px] tracking-wide text-(--color-muted-fg) leading-relaxed mt-2 md:mt-0 max-w-sm transition-colors duration-400 group-hover:text-(--color-fg)">
-                    {body}
-                  </p>
-                </div>
-
-                {/* Arrow */}
-                <ArrowUpRight className="w-5 h-5 shrink-0 text-(--color-accent) opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-              </div>
-            </div>
-          ))}
+      {/* ── Why Icons ─────────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <SectionHead reveal="cr-reveal" eyebrow="Why Icons" title={<>Built around how <span className="text-(--accent2)">you work.</span></>} side="Four things we got right that most talent platforms get wrong." />
+          <BenefitCards reveal="cr-reveal" items={BENEFITS} />
         </div>
       </section>
 
-      {/* ── Quote — full inverted editorial ─────────────────────── */}
-      <section
-        className="relative overflow-hidden px-8 md:px-14 py-28 md:py-44"
-        style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}
-      >
-        {/* Accent glow */}
-        <div
-          aria-hidden
-          className="absolute top-0 left-0 w-[600px] h-[600px] rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, var(--color-accent) 0%, transparent 70%)",
-            opacity: 0.06,
-            transform: "translate(-30%, -40%)",
-          }}
-        />
-
-        <div className="max-w-5xl mx-auto relative">
-          <div className="cr-reveal flex items-center gap-3 mb-12">
-            <span
-              className="font-mono text-[10px] uppercase tracking-[0.35em]"
-              style={{
-                color: "color-mix(in srgb, var(--color-bg) 50%, transparent)",
-              }}
-            >
-              ✦ Talent story
-            </span>
-          </div>
-
-          {/* Giant quote mark */}
-          <div
-            className="cr-reveal font-display leading-none mb-6 select-none"
-            style={{
-              fontSize: "clamp(5rem,12vw,10rem)",
-              color: "var(--color-fg)",
-              opacity: 0.15,
-              lineHeight: 0.7,
-            }}
-          >
-            "
-          </div>
-
-          <blockquote
-            className="cr-reveal font-display leading-[1.05] mb-14"
-            style={{
-              fontSize: "clamp(1.75rem,4vw,3.5rem)",
-              color: "var(--color-bg)",
-            }}
-          >
-            The first platform that paid me on time, every time — and let me say
-            no to a brand that didn&apos;t fit. That alone changed everything.
-          </blockquote>
-
-          <footer className="cr-reveal flex items-center gap-5">
-            <div
-              className="w-14 h-14 rounded-full gradient-accent flex items-center justify-center font-display text-xl"
-              style={{ opacity: 0.85 }}
-            >
-              <span style={{ color: "rgba(0,0,0,0.6)" }}>M</span>
-            </div>
-            <div>
-              <div
-                className="font-medium text-base"
-                style={{ color: "var(--color-bg)" }}
-              >
-                Maya R.
-              </div>
-              <div
-                className="font-mono text-[11px] tracking-[0.15em] mt-1"
-                style={{
-                  color: "color-mix(in srgb, var(--color-bg) 50%, transparent)",
-                }}
-              >
-                @mayareads · 412K followers · Books &amp; culture
-              </div>
-            </div>
-          </footer>
-        </div>
-      </section>
-
-      {/* ── Final CTA — PricingPage-style dark sticker ──────────── */}
-      <section
-        className="relative py-24 px-6 md:px-12 dot-grid bracket-frame"
-        style={{ background: "var(--color-bg)" }}
-      >
-        <div className="max-w-4xl mx-auto relative">
-          <Sparkle
-            size={56}
-            fill="var(--accent2)"
-            className="absolute -top-4 -left-4 md:-left-10 -rotate-12 pointer-events-none"
+      {/* ── Talent story ──────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border)">
+        <div className="max-w-[72rem] mx-auto">
+          <QuoteCard
+            reveal="cr-reveal"
+            img="/assets/talents/maya.webp"
+            alt="Maya R."
+            quote="The first platform that paid me on time, every time, and let me say no to a brand that didn't fit. That alone changed everything."
+            name="Maya R."
+            role="@mayareads · 412K followers · Books & culture"
           />
-          <Sparkle
-            size={44}
-            fill="var(--accent3)"
-            className="absolute -bottom-4 -right-4 md:-right-10 rotate-12 pointer-events-none"
-          />
-
-          <div
-            className="cr-reveal sticker p-10 md:p-16 text-center flex flex-col items-center gap-8"
-            data-tone="ink"
-          >
-            <div className="font-mono text-[11px] tracking-[0.32em] uppercase opacity-60 flex items-center gap-2">
-              <span>✦</span>
-              <span>ready when you are</span>
-              <span>✦</span>
-            </div>
-
-            <h2 className="font-display italic text-[clamp(2.2rem,6vw,5rem)] leading-[0.92] tracking-[-0.03em]">
-              Apply in 5 minutes.
-              <br />
-              Get paid in 48.
-            </h2>
-
-            <p className="font-script text-2xl md:text-3xl opacity-70">
-              — we review every application within 48 hours
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/talents/apply" className="btn-primary">
-                Apply as talent
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/about"
-                className="btn-ghost"
-                style={{
-                  background: "transparent",
-                  color: "var(--color-bg)",
-                  borderColor: "var(--color-bg)",
-                  boxShadow: "4px 4px 0 0 var(--color-accent)",
-                }}
-              >
-                How payouts work
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
+
+      <SideCta
+        reveal="cr-reveal"
+        eyebrow="now casting"
+        title={<>Apply in 5 minutes.<br />Get paid in 48.</>}
+        line="We review every application within 48 hours. Always free for creators."
+        href="/talents/apply"
+        cta="Apply as talent"
+        img="/assets/talents/step-paid.webp"
+        bg="var(--accent2)"
+        fg="#fff"
+      />
     </div>
   );
 };

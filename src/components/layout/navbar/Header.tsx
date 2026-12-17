@@ -7,7 +7,6 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { cn } from "@/lib/utils";
 import { IconsLogo, StarMark } from "@/components/shared/IconsLogo";
-import { useAuthStore } from "@/stores/auth.store";
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -65,13 +64,6 @@ const Header = () => {
   const headerRef = React.useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
-
-  // Auth state from the NextAuth-backed store. `mounted` guards against an
-  // SSR/CSR mismatch (the persisted store hydrates on the client).
-  const authStatus = useAuthStore((s) => s.status);
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
-  const loggedIn = mounted && authStatus === "authenticated";
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -144,18 +136,22 @@ const Header = () => {
       {/* ── Main nav bar ───────────────────────────────────────────── */}
       <div
         className={cn(
-          "transition-all duration-300 px-3 md:px-6",
+          "hdr-morph px-3 md:px-6",
           scrolled ? "pt-3" : "pt-4",
         )}
       >
         <div
           className={cn(
-            "hdr-bar mx-auto max-w-7xl flex items-center justify-between gap-3 rounded-full border-2 border-(--color-fg) transition-all duration-300",
-            scrolled ? "py-1.5 pl-2 pr-1.5" : "py-2 pl-3 pr-2",
+            "hdr-bar hdr-morph mx-auto flex items-center justify-between gap-3 rounded-full border-2 border-(--color-fg)",
+            scrolled
+              ? "max-w-[72rem] py-1.5 pl-2 pr-1.5 backdrop-blur-md"
+              : "max-w-[100%] py-2.5 pl-4 pr-2.5",
           )}
           style={{
-            background: "var(--bg)",
-            boxShadow: "5px 5px 0 0 var(--fg)",
+            background: scrolled
+              ? "color-mix(in srgb, var(--bg) 82%, transparent)"
+              : "var(--bg)",
+            boxShadow: scrolled ? "3px 3px 0 0 var(--fg)" : "5px 5px 0 0 var(--fg)",
           }}
         >
           {/* Logo lockup */}
@@ -166,7 +162,10 @@ const Header = () => {
           >
             <IconsLogo size={scrolled ? 30 : 34} />
             <span
-              className="hidden md:inline-flex items-center gap-1.5 ml-1 px-2 py-0.5 rounded-full border-[1.5px] border-(--color-fg) font-mono text-[9px] tracking-[0.3em] uppercase"
+              className={cn(
+                "items-center gap-1.5 ml-1 px-2 py-0.5 rounded-full border-[1.5px] border-(--color-fg) font-mono text-[9px] tracking-[0.3em] uppercase",
+                scrolled ? "hidden" : "hidden lg:inline-flex",
+              )}
               style={{ background: "var(--accent)" }}
             >
               ✦ talent · 2026
@@ -179,7 +178,7 @@ const Header = () => {
               const isActive = router.pathname === item.href;
               return (
                 <div key={item.href} className="flex items-center">
-                  {i > 0 && (
+                  {i > 0 && !scrolled && (
                     <span
                       aria-hidden
                       className="px-1 opacity-50 font-mono text-[10px]"
@@ -190,7 +189,9 @@ const Header = () => {
                   <Link
                     href={item.href}
                     className={cn(
-                      "hdr-item relative px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-[0.22em] uppercase font-semibold border-[1.5px] transition-all duration-200",
+                      "hdr-item relative py-1.5 rounded-full",
+                      scrolled ? "px-2.5" : "px-3.5",
+                      "font-mono text-[11px] tracking-[0.22em] uppercase font-semibold border-[1.5px] transition-all duration-200",
                       isActive
                         ? "border-(--color-fg) text-(--color-fg)"
                         : "border-transparent text-(--color-fg) hover:border-(--color-fg)",
@@ -216,16 +217,6 @@ const Header = () => {
 
             {/* Theme toggle — always visible */}
             <ThemeToggle />
-
-            {/* Demo shortcut — only when not logged in */}
-            {!loggedIn && (
-              <Link
-                href="/demo"
-                className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] px-3 py-1.5 rounded-full border border-(--color-fg) hover:bg-(--color-fg) hover:text-(--color-bg) transition-colors duration-150"
-              >
-                Try demo
-              </Link>
-            )}
 
             {/* Log in */}
             <Link href="/login" className="hdr-login-btn">
@@ -275,7 +266,7 @@ const Header = () => {
         aria-hidden={!mobileOpen}
       >
         <div
-          className="absolute inset-0 dot-grid"
+          className="absolute inset-0"
           style={{ background: "var(--bg)" }}
           onClick={() => setMobileOpen(false)}
         />
@@ -345,11 +336,6 @@ const Header = () => {
               Log in
             </Link>
             <div className="flex items-center gap-3">
-              {!loggedIn && (
-                <Link href="/demo" className="font-mono text-[10px] uppercase tracking-[0.22em] px-3 py-2 rounded-full border-2 border-(--color-fg) hover:bg-(--color-fg) hover:text-(--color-bg) transition-colors">
-                  Try demo
-                </Link>
-              )}
               <Link href="/contact" className="btn-primary">
                 Apply now
                 <ArrowUpRight className="w-4 h-4" />

@@ -83,22 +83,30 @@ const STYLES = `
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0 3rem;
+    gap: 0.25rem 1.5rem;
   }
   @media (min-width: 768px) { .bsp-logo-row { gap: 0 4rem; flex-wrap: nowrap; } }
 
-  .bsp-logo:hover { color: var(--color-bg) !important; }
+  .bsp-logo:hover { color: var(--color-fg) !important; }
+
+  .bsp-cta .btn-ghost {
+    color: var(--color-fg);
+    border-color: var(--color-fg);
+  }
+  .bsp-cta .btn-ghost:hover {
+    box-shadow: 6px 6px 0 0 var(--color-fg);
+  }
 
   .bsp-quote-card {
     position: relative;
     border: 2px solid var(--color-fg);
-    border-radius: 20px;
-    padding: 2.5rem 3rem;
+    border-radius: 24px;
+    padding: 1.5rem 1.25rem;
     max-width: 56rem;
     margin: 0 auto;
-    box-shadow: 6px 6px 0 0 var(--color-fg);
+    box-shadow: 4px 4px 0 0 var(--color-fg);
   }
-  @media (min-width: 768px) { .bsp-quote-card { padding: 3rem 4rem; } }
+  @media (min-width: 768px) { .bsp-quote-card { padding: 3rem 4rem; box-shadow: 6px 6px 0 0 var(--color-fg); } }
 `;
 
 export const BrandSocialProof = () => {
@@ -137,16 +145,16 @@ export const BrandSocialProof = () => {
     <section
       ref={ref}
       className="relative border-y border-(--color-border) overflow-hidden"
-      style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}
+      style={{ background: "var(--color-bg)", color: "var(--color-fg)" }}
     >
       <style>{STYLES}</style>
 
       {/* ── Logos strip ────────────────────────────────────────── */}
-      <div className="px-8 md:px-14 pt-14 pb-10 border-b border-bg/10">
+      <div className="px-8 md:px-14 pt-14 pb-10 border-b border-fg/10">
         <p
           className="font-mono font-semibold text-xs uppercase tracking-[0.32em] mb-10 text-center"
           style={{
-            color: "color-mix(in srgb, var(--color-bg) 45%, transparent)",
+            color: "color-mix(in srgb, var(--color-fg) 45%, transparent)",
           }}
         >
           Trusted by category-defining brands
@@ -158,7 +166,7 @@ export const BrandSocialProof = () => {
               className="bsp-logo whitespace-nowrap py-2"
               style={{
                 ...logo.style,
-                color: "color-mix(in srgb, var(--color-bg) 55%, transparent)",
+                color: "color-mix(in srgb, var(--color-fg) 55%, transparent)",
                 transition: "color 0.2s",
                 cursor: "default",
               }}
@@ -189,10 +197,10 @@ export const BrandSocialProof = () => {
             "
           </span>
 
-          <div className="relative z-10">
+          <div className="relative z-10 max-w-prose">
               <p
                 className="font-display italic leading-[1.1] mb-6"
-                style={{ fontSize: "clamp(1.35rem, 2.8vw, 2rem)" }}
+                style={{ fontSize: "clamp(1.25rem, 3.5vw, 2rem)" }}
               >
                 Icons delivered content that outperformed anything we&apos;d
                 done in-house. Zero agency overhead, zero ambiguity on who
@@ -206,7 +214,7 @@ export const BrandSocialProof = () => {
           </div>
         </div>
 
-        <div className="bsp-cta mt-10 flex flex-wrap gap-4 justify-center">
+        <div className="bsp-cta mt-8 md:mt-10 flex flex-wrap gap-3 md:gap-4 items-center justify-center">
           <Link href="/talents" className="btn-primary">
             Join as talent
             <ArrowUpRight className="w-4 h-4" />

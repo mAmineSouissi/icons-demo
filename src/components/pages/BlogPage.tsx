@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { SectionLabel } from "@/components/shared/PagePrimitives";
 import { Sparkle } from "@/components/ui/Sparkle";
 import { blogPosts } from "@/data/blog-posts";
@@ -13,181 +13,23 @@ import { ease } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/* ── Bespoke card star (kept for VISUALS configs) ────────────── */
+/* ── Category → chip tone ────────────────────────────────────── */
 
-function CardSparkle({ size = 20, color = "#F5C518", style }: { size?: number; color?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} style={style} aria-hidden>
-      <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z" fill={color} />
-    </svg>
-  );
-}
-
-function BigStar({ fill = "#F5C518", size = 110, style }: { fill?: string; size?: number; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 300 300" width={size} height={size} style={style} aria-hidden>
-      <path
-        d="M150 10 C150 10 170 120 260 150 C170 180 150 290 150 290 C150 290 130 180 40 150 C130 120 150 10 150 10Z"
-        fill={fill} stroke="#000" strokeWidth="9" strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/* ── Card visual configs ─────────────────────────────────────── */
-
-type CardVisuals = {
-  bg: string;
-  dark?: boolean;
-  dots?: boolean;
-  accent: string;
-  headline: ReactNode;
-  sub?: string;
-  deco?: ReactNode;
+const TONE: Record<string, string> = {
+  "Creator Tips": "accent",
+  "Brand Strategy": "pink",
+  "Industry News": "blue",
+  "Case Studies": "yellow",
+};
+const TOPICS = Object.keys(TONE);
+const TILE: Record<string, { bg: string; fg: string }> = {
+  "Creator Tips": { bg: "var(--accent)", fg: "#0a0a0a" },
+  "Brand Strategy": { bg: "var(--accent2)", fg: "#fff" },
+  "Industry News": { bg: "var(--accent3)", fg: "#fff" },
+  "Case Studies": { bg: "var(--accent4)", fg: "#0a0a0a" },
 };
 
-const VISUALS: Record<string, CardVisuals> = {
-  "creator-commerce": {
-    headline: <>the future of <span style={{ color: "#F5C518" }}>creator commerce</span> is here.</>,
-    sub: "— and it's not what you expected",
-    bg: "radial-gradient(ellipse at 50% 40%, #2a1a4a 0%, #0a0812 100%)",
-    dark: true,
-    accent: "#F5C518",
-    deco: (
-      <>
-        <BigStar fill="#F5C518" size={120} style={{ position: "absolute", top: "50%", left: "55%", transform: "translate(-50%,-60%)", zIndex: 1, opacity: 0.85 }} />
-        <CardSparkle size={18} color="#FF3EB5" style={{ position: "absolute", top: 28, left: 48, zIndex: 3 }} />
-        <CardSparkle size={13} color="#3B9EFF" style={{ position: "absolute", top: 60, left: 220, zIndex: 3 }} />
-      </>
-    ),
-  },
-  "brand-brief": {
-    headline: <>how to write a <span style={{ color: "#FF3EB5" }}>brand brief</span> that gets you booked.</>,
-    bg: "#C8F135",
-    dots: true,
-    accent: "#FF3EB5",
-    deco: <BigStar fill="#F5C518" size={95} style={{ position: "absolute", bottom: -16, right: -16, zIndex: 1 }} />,
-  },
-  "influencer-campaign": {
-    headline: <>why your last <span style={{ color: "#FF3EB5" }}>influencer campaign</span> failed.</>,
-    sub: "— and how to fix it",
-    bg: "#F0EBE0",
-    accent: "#C8F135",
-    deco: (
-      <>
-        <CardSparkle size={20} color="#C8F135" style={{ position: "absolute", top: 14, right: 18, zIndex: 3 }} />
-        <CardSparkle size={13} color="#FF3EB5" style={{ position: "absolute", bottom: 18, right: 56, zIndex: 3 }} />
-      </>
-    ),
-  },
-  glowbeauty: {
-    headline: <>glowbeauty&apos;s <span style={{ color: "#FF3EB5" }}>full story.</span></>,
-    sub: "3M impressions → real revenue.",
-    bg: "linear-gradient(110deg, #FF3EB5 0%, #FF3EB5 46%, #F0EBE0 46%, #F0EBE0 100%)",
-    accent: "#C8F135",
-    deco: (
-      <>
-        <CardSparkle size={16} color="#C8F135" style={{ position: "absolute", top: 14, right: 90, zIndex: 3 }} />
-        <div aria-hidden className="font-display absolute right-5 top-1/2 -translate-y-1/2" style={{ fontSize: "clamp(2rem,5vw,3.2rem)", fontStyle: "italic", color: "#0d0d0d", opacity: 0.1, zIndex: 1 }}>3M</div>
-      </>
-    ),
-  },
-  negotiate: {
-    headline: <>negotiate like a <span style={{ color: "#C8F135" }}>pro.</span></>,
-    sub: "getting paid exactly what you're worth.",
-    bg: "#0d0d0d",
-    dark: true,
-    accent: "#C8F135",
-    deco: (
-      <div aria-hidden className="absolute right-5 top-1/2 -translate-y-1/2 text-right" style={{ zIndex: 2 }}>
-        <div className="font-mono" style={{ fontSize: 7, color: "rgba(255,255,255,0.28)", marginBottom: 2 }}>YOUR RATE</div>
-        <div className="font-display" style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontStyle: "italic", color: "#C8F135", lineHeight: 1 }}>$∞</div>
-      </div>
-    ),
-  },
-  algorithm: {
-    headline: <>algo<span style={{ color: "#C8F135" }}>rithm</span> changes: what creators need to know now.</>,
-    sub: "// v4.7.2 → v5.0.0 detected",
-    bg: "#0d0d0d",
-    dark: true,
-    accent: "#C8F135",
-    deco: (
-      <div aria-hidden className="absolute right-0 top-0 bottom-0 overflow-hidden flex flex-col justify-center p-3" style={{ width: "52%", zIndex: 2, opacity: 0.5 }}>
-        {["const engagement = posts", "  .filter(p => p.format", "   === 'video').reduce(sum);", "platform.feed.weights = {", "  video: 0.72, carousel: 0.18", "};"].map((line, i) => (
-          <div key={i} className="font-mono whitespace-nowrap" style={{ fontSize: 7.5, color: "#C8F135", lineHeight: 1.95 }}>{line}</div>
-        ))}
-      </div>
-    ),
-  },
-  roster: {
-    headline: <>build your <span style={{ color: "#FF3EB5" }}>roster.</span></>,
-    sub: "a full year of creators — planned & paid.",
-    bg: "#C8F135",
-    dots: true,
-    accent: "#FF3EB5",
-    deco: (
-      <div aria-hidden className="absolute right-3 bottom-3 grid grid-cols-4 gap-0.5" style={{ zIndex: 2, opacity: 0.55 }}>
-        {["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG"].map((m) => (
-          <div key={m} className="font-mono text-center px-0.5 py-0.5 rounded-sm" style={{ fontSize: 5.5, background: "rgba(0,0,0,0.18)" }}>{m}</div>
-        ))}
-      </div>
-    ),
-  },
-};
-
-/* ── CardVisual — visual only, no link ───────────────────────── */
-
-function CardVisual({ slug, category, readTime, height = 200 }: { slug: string; category: string; readTime: string; height?: number }) {
-  const v = VISUALS[slug];
-  if (!v) return null;
-  const bdr = v.dark ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.3)";
-  const fg  = v.dark ? "#fff" : "#000";
-  const dim = v.dark ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.38)";
-  return (
-    <div className="relative overflow-hidden w-full" style={{ height: height ?? "100%", minHeight: height ? undefined : 280, background: v.bg }}>
-      {v.dots && (
-        <div aria-hidden className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.13) 1.5px, transparent 1.5px)", backgroundSize: "15px 15px" }} />
-      )}
-      <div aria-hidden className="absolute top-2 left-2 w-3 h-3" style={{ borderTop: `1px solid ${bdr}`, borderLeft: `1px solid ${bdr}` }} />
-      <div aria-hidden className="absolute top-2 right-2 w-3 h-3" style={{ borderTop: `1px solid ${bdr}`, borderRight: `1px solid ${bdr}` }} />
-      <div aria-hidden className="absolute bottom-2 left-2 w-3 h-3" style={{ borderBottom: `1px solid ${bdr}`, borderLeft: `1px solid ${bdr}` }} />
-      <div aria-hidden className="absolute bottom-2 right-2 w-3 h-3" style={{ borderBottom: `1px solid ${bdr}`, borderRight: `1px solid ${bdr}` }} />
-      <div className="absolute top-3 left-3 right-3 flex justify-between items-center" style={{ zIndex: 5 }}>
-        <span className="font-mono text-[8px] uppercase tracking-[0.18em]" style={{ color: dim }}>{category}</span>
-        <span className="font-mono text-[8px]" style={{ color: dim }}>{readTime}</span>
-      </div>
-      <div className="absolute inset-x-4 top-8 bottom-8 flex flex-col justify-center" style={{ zIndex: 4 }}>
-        <div className="font-display leading-[0.88]" style={{ fontSize: "clamp(1rem,2vw,1.6rem)", color: fg, fontStyle: "italic", textTransform: "lowercase" }}>
-          {v.headline}
-        </div>
-        {v.sub && <p className="font-mono mt-2" style={{ fontSize: 8, color: dim }}>{v.sub}</p>}
-      </div>
-      {v.deco}
-    </div>
-  );
-}
-
-/* ── BlogCard — CardVisual + link + hover cue ────────────────── */
-
-function BlogCard({ slug, category, readTime }: { slug: string; category: string; readTime: string }) {
-  const v = VISUALS[slug];
-  return (
-    <Link href={`/blog/${slug}`} className="block group">
-      <div className="relative overflow-hidden">
-        <CardVisual slug={slug} category={category} readTime={readTime} height={200} />
-        <div className="absolute inset-0 flex items-end justify-end p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ zIndex: 10 }}>
-          <span className="font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-full" style={{ background: v?.accent ?? "#C8F135", color: "#000" }}>
-            read →
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-/* ── Category filter ─────────────────────────────────────────── */
-
-const CATEGORIES = ["All", "Creator Tips", "Brand Strategy", "Industry News", "Case Studies"];
+const initialsOf = (name: string) => name.split(" ").map((w) => w[0]).join("");
 
 /* ── Page ────────────────────────────────────────────────────── */
 
@@ -200,220 +42,236 @@ export const BlogPage = () => {
   const featured = blogPosts[0];
   const rest = blogPosts.slice(1);
   const filtered = activeCategory === "All" ? rest : rest.filter((p) => p.category === activeCategory);
+  // Widen the first card so the last grid row is never a lonely orphan (3-col desktop grid)
+  const wide = filtered.length % 3 === 1 ? "full" : filtered.length % 3 === 2 ? "two" : null;
 
   useGSAP(
     () => {
       const tl = gsap.timeline({ delay: 0.15 });
-      tl.fromTo(".hero-word",    { opacity: 0, y: 48, rotate: 2 }, { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: "power4.out", stagger: 0.07, overwrite: "auto", clearProps: "transform,opacity" });
-      tl.fromTo(".hero-eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: ease.out, overwrite: "auto" }, "-=0.55");
-      tl.fromTo(".hero-meta",    { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: ease.out, overwrite: "auto" }, "-=0.5");
-      tl.fromTo(".hero-lede",    { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6,  ease: ease.out, overwrite: "auto" }, "-=0.45");
-      tl.fromTo(".hero-stat",    { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: ease.out, stagger: 0.09, overwrite: "auto" }, "-=0.4");
-      tl.fromTo(".hero-ticker",  { opacity: 0 },        { opacity: 1, duration: 0.5, ease: ease.out, overwrite: "auto" }, "-=0.4");
-
-      gsap.utils.toArray<Element>(".bl-reveal").forEach((el) => {
-        gsap.fromTo(el,
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.85, ease: ease.out, overwrite: "auto",
-            scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none reverse" } },
-        );
-      });
+      tl.fromTo(".hero-word",  { opacity: 0, y: 48, rotate: 2 }, { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: ease.cinematic, stagger: 0.07, overwrite: "auto", clearProps: "transform,opacity" });
+      tl.fromTo(".hero-fade",  { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: ease.out, stagger: 0.08, overwrite: "auto" }, "-=0.5");
+      tl.fromTo(".hero-cover", { opacity: 0, y: 40, rotate: 2 }, { opacity: 1, y: 0, rotate: 0, duration: 1, ease: ease.out, overwrite: "auto" }, 0.2);
     },
     { scope: ref },
   );
 
-  const featuredInitials = featured.author.split(" ").map((w) => w[0]).join("");
+  // re-runs when the filter swaps cards, so new cards get their reveal
+  useGSAP(
+    () => {
+      gsap.utils.toArray<Element>(".bl-reveal").forEach((el) => {
+        gsap.fromTo(el,
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, ease: ease.out, overwrite: "auto",
+            scrollTrigger: { trigger: el, start: "top 92%", toggleActions: "play none none reverse" } },
+        );
+      });
+
+      gsap.utils.toArray<Element>(".bl-photo").forEach((el) => {
+        gsap.fromTo(el.querySelector(".bl-photo-img"),
+          { scale: 1.18 },
+          { scale: 1, ease: ease.scrub, scrollTrigger: { trigger: el, start: "top bottom", end: "center center", scrub: true } },
+        );
+      });
+    },
+    { scope: ref, dependencies: [activeCategory], revertOnUpdate: true },
+  );
 
   return (
     <div ref={ref} className="min-h-screen bg-(--color-bg) text-(--color-fg)">
 
-      {/* ── Hero ───────────────────────────────────────────────── */}
-      <section className="relative pt-32 overflow-hidden bracket-frame dot-grid" style={{ background: "var(--color-bg)" }}>
-        <style>{`
-          @keyframes hero-ticker  { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
-        `}</style>
+      {/* ── Hero: masthead left, featured cover right ─────────── */}
+      <section className="relative pt-32 md:pt-36 pb-20 md:pb-28 px-6 md:px-10 overflow-hidden bracket-frame">
+        <Sparkle size={48} fill="var(--accent2)" className="absolute top-28 left-[46%] rotate-12 opacity-70 pointer-events-none hidden lg:block" />
 
-        <Sparkle size={52} fill="var(--accent2)" className="absolute top-24 right-[8%] rotate-12 opacity-55 pointer-events-none" />
-        <Sparkle size={36} fill="var(--accent4)" className="absolute top-1/3 left-[5%] -rotate-6 opacity-45 pointer-events-none" />
-
-        <div className="px-6 md:px-10 flex items-center justify-between pb-10 border-b border-(--color-border)">
-          <span className="hero-eyebrow"><SectionLabel>Journal</SectionLabel></span>
-          <div className="hero-meta hidden md:flex items-center gap-5 text-[10px] uppercase tracking-[0.22em] text-(--color-muted-fg)">
-            <span>Vol. I</span>
-            <span className="w-1 h-1 rounded-full bg-(--color-border)" />
-            <span>MMXXVI</span>
-            <span className="w-1 h-1 rounded-full bg-(--color-border)" />
-            <span>Published Weekly</span>
-          </div>
-        </div>
-
-        <div className="relative px-6 md:px-10 pt-12 pb-12">
-          <span aria-hidden className="absolute bottom-0 right-4 md:right-8 font-display leading-none select-none pointer-events-none" style={{ fontSize: "clamp(8rem, 24vw, 28rem)", color: "transparent", WebkitTextStroke: "1px color-mix(in srgb, var(--color-fg) 6%, transparent)", letterSpacing: "-0.04em" }}>048</span>
-          <h1 className="relative z-10 font-display italic leading-[0.88] tracking-tight" aria-label="Stories & Insights." style={{ fontSize: "clamp(3.5rem, 10.5vw, 12rem)" }}>
-            <span className="hero-word inline-block align-bottom mr-[0.14em]">Stories</span>
-            <span className="hero-word inline-block align-bottom mr-[0.14em] text-(--color-accent)">&amp;</span>
-            <span className="hero-word inline-block align-bottom">Insights.</span>
-          </h1>
-        </div>
-
-        <div className="hero-ticker overflow-hidden border-t border-(--color-border) py-3">
-          <div className="flex" style={{ animation: "hero-ticker 22s linear infinite", width: "max-content" }}>
-            {[0, 1].map((i) => (
-              <div key={i} className="flex items-center gap-6 pr-6">
-                {([ ["Creator Tips","accent"], ["Brand Strategy","pink"], ["Industry News","blue"], ["Case Studies","yellow"], ["Creator Tips","accent"], ["Brand Strategy","pink"], ["Industry News","blue"], ["Case Studies","yellow"] ] as [string,string][]).map(([label, tone], j) => (
-                  <span key={j} className="flex items-center gap-6">
-                    <span className="chip !text-[10px] !px-3 !py-1" data-tone={tone}>{label}</span>
-                    <span className="text-(--color-border) text-sm select-none">·</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="border-t border-(--color-border) px-6 md:px-10 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <p className="hero-lede lg:col-span-7 font-script text-2xl md:text-3xl opacity-65">
-            — field notes from the creator economy. what's working, what's not, and what's next.
-          </p>
-          <div className="lg:col-span-5 flex items-center gap-8 lg:justify-end">
-            {([ ["14.2K","Readers","text-(--color-accent)"], ["48","Issues","text-(--color-accent-2)"], ["4 min","Avg. Read","text-(--color-accent-3)"] ] as [string,string,string][]).map(([val, label, color]) => (
-              <div key={label} className="hero-stat flex flex-col items-center text-center">
-                <span className={`font-display italic text-2xl md:text-4xl leading-none tabular-nums ${color}`}>{val}</span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.22em] mt-1.5 opacity-50">{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Featured post ─────────────────────────────────────── */}
-      <section className="border-t border-(--color-border) px-6 md:px-10 py-14 md:py-20">
-        <style>{`
-          .blog-featured-grid { display: grid; grid-template-columns: 1fr; }
-          @media (min-width: 768px) { .blog-featured-grid { grid-template-columns: 1fr 1fr; } }
-          .blog-articles-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-          @media (min-width: 640px)  { .blog-articles-grid { grid-template-columns: repeat(2, 1fr); } }
-          @media (min-width: 1024px) { .blog-articles-grid { grid-template-columns: repeat(3, 1fr); } }
-        `}</style>
-        <div className="max-w-7xl mx-auto">
-          <div className="bl-reveal flex items-end justify-between mb-8">
-            <SectionLabel>Featured</SectionLabel>
-            <span className="font-mono text-[10px] uppercase tracking-widest text-(--color-muted-fg)">Latest issue</span>
-          </div>
-
-          <Link href={`/blog/${featured.slug}`} className="bl-reveal group block">
-            <div className="blog-featured-grid border-2 border-(--color-border) rounded-2xl overflow-hidden hover:border-(--color-fg) transition-colors duration-300" style={{ boxShadow: "4px 4px 0 0 var(--color-border)" }}>
-              {/* Visual */}
-              <div className="overflow-hidden" style={{ minHeight: 280 }}>
-                <div className="h-full transition-transform duration-500 group-hover:scale-[1.02]">
-                  <CardVisual slug={featured.slug} category={featured.category} readTime={featured.readTime} height={undefined} />
-                </div>
-              </div>
-              {/* Metadata */}
-              <div className="flex flex-col justify-between p-8 md:p-10 bg-(--color-panel)">
-                <div className="flex flex-col gap-4">
-                  <span className="chip !text-[9px] !px-3 !py-1 self-start">{featured.category}</span>
-                  <h2 className="font-display text-2xl md:text-3xl lg:text-[2.2rem] leading-[1.05] group-hover:text-(--color-accent) transition-colors duration-300">
-                    {featured.title}
-                  </h2>
-                  <p className="text-sm text-(--color-muted-fg) leading-relaxed">
-                    {featured.excerpt}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between pt-6 mt-6 border-t border-(--color-border)">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-full gradient-warm flex items-center justify-center font-display text-xs text-(--color-fg)/60 shrink-0 border border-(--color-border)">
-                      {featuredInitials}
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium leading-tight">{featured.author}</div>
-                      <div className="text-[9px] uppercase tracking-widest text-(--color-muted-fg)">{featured.readTime} · {featured.date}</div>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-(--color-accent) group-hover:gap-3 transition-all duration-300">
-                    Read
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </div>
+        <div className="max-w-[80rem] mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-14 lg:gap-16 items-center">
+          <div>
+            <div className="hero-fade flex items-center gap-4 mb-8">
+              <SectionLabel>The Icons Journal</SectionLabel>
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-(--color-muted-fg)">Vol. I · Weekly</span>
             </div>
-          </Link>
-        </div>
-      </section>
 
-      {/* ── All articles ──────────────────────────────────────── */}
-      <section className="border-t border-(--color-border) px-6 md:px-10 py-14 md:py-20">
-        <div className="max-w-7xl mx-auto">
+            <h1 className="font-display italic leading-[0.88] tracking-tight" aria-label="Stories & Insights." style={{ fontSize: "clamp(3.25rem, 7.5vw, 7.5rem)" }}>
+              <span className="hero-word inline-block align-bottom mr-[0.14em]">Stories</span>
+              <span className="hero-word inline-block align-bottom text-(--color-accent)">&amp;</span>
+              <br />
+              <span className="hero-word inline-block align-bottom">Insights.</span>
+            </h1>
 
-          {/* Header + filter */}
-          <div className="bl-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
-            <div>
-              <SectionLabel>All Articles</SectionLabel>
-              <p className="text-sm text-(--color-muted-fg) mt-1.5">
-                {filtered.length} article{filtered.length !== 1 ? "s" : ""}
-                {activeCategory !== "All" ? ` in ${activeCategory}` : " published"}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className="font-mono text-[10px] uppercase tracking-[0.18em] px-3.5 py-1.5 rounded-full border transition-all duration-200 cursor-pointer"
-                  style={{
-                    background: activeCategory === cat ? "var(--color-fg)" : "transparent",
-                    color: activeCategory === cat ? "var(--color-bg)" : "var(--color-muted-fg)",
-                    borderColor: activeCategory === cat ? "var(--color-fg)" : "var(--color-border)",
-                  }}
-                >
-                  {cat}
-                </button>
+            <p className="hero-fade mt-8 text-[clamp(1.05rem,1.5vw,1.3rem)] leading-relaxed text-(--color-muted-fg) max-w-[36ch]">
+              Field notes from the creator economy: what&apos;s working, what&apos;s not, and what&apos;s next.
+            </p>
+
+            <dl className="hero-fade mt-10 pt-6 border-t-2 border-(--color-fg) grid grid-cols-3 gap-4 max-w-[30rem]">
+              {([ ["14.2K", "Readers"], ["48", "Issues"], ["4 min", "Avg. read"] ] as [string, string][]).map(([val, label]) => (
+                <div key={label}>
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="font-display italic text-[clamp(1.6rem,2.6vw,2.25rem)] leading-none tabular-nums">{val}</dd>
+                  <dd className="font-mono text-[10px] uppercase tracking-[0.22em] mt-2 text-(--color-muted-fg)" aria-hidden>{label}</dd>
+                </div>
               ))}
+            </dl>
+          </div>
+
+          {/* Featured cover */}
+          <div className="hero-cover relative">
+            <div aria-hidden className="absolute inset-0 rounded-[24px] border-2 border-(--color-fg) bg-(--accent4) rotate-[3deg] translate-x-3 translate-y-2" />
+            <Link
+              href={`/blog/${featured.slug}`}
+              className="bl-photo group relative isolate flex flex-col justify-end overflow-hidden rounded-[24px] border-2 border-(--color-fg) min-h-[480px] lg:min-h-[580px] p-7 md:p-9 transition-transform duration-300 hover:-translate-x-1 hover:-translate-y-1"
+              style={{ boxShadow: "8px 8px 0 0 var(--color-fg)", color: "#f5f1ea" }}
+            >
+              <img src={featured.img} alt="" className="bl-photo-img absolute inset-0 -z-10 w-full h-full object-cover" />
+              <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.45) 38%, rgba(10,10,10,0) 58%)" }} />
+              <div className="absolute top-6 left-6 flex gap-2">
+                <span className="chip !text-[10px] !px-3 !py-1" data-tone="ink">✦ Featured</span>
+                <span className="chip !text-[10px] !px-3 !py-1" data-tone={TONE[featured.category]}>{featured.category}</span>
+              </div>
+              <h2 className="font-display text-[clamp(1.75rem,3vw,2.6rem)] leading-[1.02] max-w-[22ch]">{featured.title}</h2>
+              <p className="mt-3 text-[1rem] leading-relaxed opacity-80 max-w-[48ch] line-clamp-2">{featured.excerpt}</p>
+              <div className="mt-6 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded-full border-2 border-[#f5f1ea]/60 flex items-center justify-center font-display text-[0.8rem]">{initialsOf(featured.author)}</span>
+                  <span className="leading-tight">
+                    <span className="block text-[0.9rem] font-medium">{featured.author}</span>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] opacity-70">{featured.readTime} · {featured.date}</span>
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#0a0a0a] bg-(--color-accent) px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]" style={{ boxShadow: "3px 3px 0 0 #0a0a0a" }}>
+                  Read the story
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Topics (the filter) + articles ───────────────────── */}
+      <section id="articles" className="border-t border-(--color-border) px-6 md:px-10 py-20 md:py-28">
+        <div className="max-w-[80rem] mx-auto">
+
+          <div className="bl-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <SectionLabel>Browse by topic</SectionLabel>
+              <h2 className="mt-4 font-display italic text-[clamp(2.25rem,5vw,4rem)] leading-[0.92] tracking-[-0.03em]">
+                {activeCategory === "All" ? "Everything we've written." : activeCategory + "."}
+              </h2>
             </div>
+            <div className="flex items-center gap-4" aria-live="polite">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-(--color-muted-fg)">
+                {filtered.length} {filtered.length === 1 ? "story" : "stories"}
+              </span>
+              {activeCategory !== "All" && (
+                <button
+                  onClick={() => setActiveCategory("All")}
+                  className="rounded-full border-2 border-(--color-fg) px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors duration-200 hover:bg-(--color-fg) hover:text-(--color-bg) cursor-pointer"
+                >
+                  Show all ×
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Topic tiles */}
+          <div className="bl-reveal grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-5 gap-y-14 pt-10 mb-14">
+            {TOPICS.map((topic) => {
+              const posts = rest.filter((p) => p.category === topic);
+              const on = activeCategory === topic;
+              const dim = activeCategory !== "All" && !on;
+              return (
+                <button
+                  key={topic}
+                  aria-pressed={on}
+                  onClick={() => setActiveCategory(on ? "All" : topic)}
+                  className="group relative h-[170px] md:h-[190px] text-left cursor-pointer [perspective:900px] transition-opacity duration-300"
+                  style={{ opacity: dim ? 0.55 : 1 }}
+                >
+                  {/* Folder back + tab */}
+                  <span aria-hidden className="absolute left-0 top-0 h-6 w-[44%] rounded-t-[12px] border-2 border-b-0 border-(--color-fg) brightness-[0.82]" style={{ background: TILE[topic].bg }} />
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 top-[22px] rounded-[16px] rounded-tl-none border-2 border-(--color-fg) brightness-[0.82]" style={{ background: TILE[topic].bg }} />
+
+                  {/* Stories inside: slide up when the folder opens */}
+                  {posts.slice(0, 2).map((p, k) => (
+                    <img
+                      key={p.slug}
+                      src={p.img}
+                      alt=""
+                      loading="lazy"
+                      className={`absolute bottom-7 w-[46%] aspect-[4/3] object-cover rounded-[8px] border-2 border-(--color-fg) transition-[translate,rotate] duration-500 ease-[cubic-bezier(.2,.9,.3,1.25)] motion-reduce:transition-none ${k ? "left-[44%] delay-75" : "left-[12%]"} ${
+                        on
+                          ? `-translate-y-[85%] ${k ? "rotate-[7deg]" : "-rotate-[6deg]"}`
+                          : `translate-y-0 group-hover:-translate-y-[85%] ${k ? "rotate-[2deg] group-hover:rotate-[7deg]" : "-rotate-[2deg] group-hover:-rotate-[6deg]"}`
+                      }`}
+                    />
+                  ))}
+
+                  {/* Front flap: tips forward from its bottom edge */}
+                  <span
+                    className={`absolute inset-x-0 bottom-0 h-[74%] rounded-[16px] border-2 border-(--color-fg) p-4 md:p-5 flex flex-col justify-between origin-bottom transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.2,.9,.3,1.1)] motion-reduce:transition-none ${
+                      on ? "[transform:rotateX(-32deg)]" : "group-hover:[transform:rotateX(-32deg)]"
+                    }`}
+                    style={{
+                      background: TILE[topic].bg,
+                      color: TILE[topic].fg,
+                      boxShadow: on ? "6px 6px 0 0 var(--color-fg)" : "3px 3px 0 0 var(--color-fg)",
+                    }}
+                  >
+                    <span className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+                      <span className="tabular-nums">{posts.length} {posts.length === 1 ? "story" : "stories"}</span>
+                      <span className="w-7 h-7 rounded-full border-2 border-current flex items-center justify-center">
+                        {on ? <Check className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
+                      </span>
+                    </span>
+                    <span className="font-display italic text-[clamp(1.3rem,2.2vw,1.9rem)] leading-[0.95]">{topic}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Grid */}
           {filtered.length > 0 ? (
-            <div className="blog-articles-grid">
-              {filtered.map((post) => {
-                const initials = post.author.split(" ").map((w) => w[0]).join("");
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filtered.map((post, i) => {
+                const span = i === 0 && wide ? (wide === "full" ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-2") : "";
+                const row = i === 0 && wide ? "lg:flex-row" : "";
                 return (
-                  <article key={post.slug} className="bl-reveal flex flex-col group">
-                    {/* Card art */}
-                    <div className="overflow-hidden rounded-xl border border-(--color-border) mb-4">
-                      <div className="transition-transform duration-500 group-hover:scale-[1.03]">
-                        <BlogCard slug={post.slug} category={post.category} readTime={post.readTime} />
-                      </div>
+                  <Link key={post.slug} href={`/blog/${post.slug}`} className={`bl-reveal group flex flex-col ${row} ${span} rounded-[20px] border-2 border-(--color-fg) overflow-hidden bg-(--color-panel) transition-transform duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5`} style={{ boxShadow: "6px 6px 0 0 var(--color-fg)" }}>
+                    {/* Photo */}
+                    <div className={`bl-photo relative aspect-[4/3] overflow-hidden border-b-2 border-(--color-fg) ${row ? "lg:aspect-auto lg:w-[55%] lg:min-h-[340px] lg:border-b-0 lg:border-r-2" : ""}`}>
+                      <img src={post.img} alt="" loading="lazy" className="bl-photo-img absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
+                      <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45), transparent 50%)" }} />
+                      <span className="chip absolute top-4 left-4 !text-[9px] !px-2.5 !py-1" data-tone={TONE[post.category]}>{post.category}</span>
+                      <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-(--color-accent) text-[#0a0a0a] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                        Read <ArrowUpRight className="w-3 h-3" />
+                      </span>
                     </div>
                     {/* Meta */}
-                    <div className="flex flex-col gap-2 flex-1">
-                      <span className="chip !text-[8px] !px-2.5 !py-0.5 self-start">{post.category}</span>
-                      <Link href={`/blog/${post.slug}`}>
-                        <h3 className="font-display text-lg leading-snug group-hover:text-(--color-accent) transition-colors duration-200 cursor-pointer">
-                          {post.title}
-                        </h3>
-                      </Link>
-                      <p className="text-xs text-(--color-muted-fg) leading-relaxed line-clamp-2 flex-1">
+                    <div className={`flex flex-col gap-2.5 flex-1 p-5 ${row ? "lg:p-9 lg:justify-center lg:gap-4" : ""}`}>
+                      <h3 className={`font-display leading-[1.15] group-hover:text-(--color-accent) transition-colors duration-200 ${row ? "text-[clamp(1.25rem,2.4vw,2.1rem)]" : "text-[1.25rem]"}`}>
+                        {post.title}
+                      </h3>
+                      <p className={`text-[0.9rem] text-(--color-muted-fg) leading-relaxed ${row ? "lg:text-[1.05rem]" : "line-clamp-2"}`}>
                         {post.excerpt}
                       </p>
-                      <div className="flex items-center justify-between pt-3 mt-auto border-t border-(--color-border)">
+                      <div className={`flex items-center justify-between pt-3 border-t border-(--color-border) ${row ? "mt-2" : "mt-auto"}`}>
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full gradient-cool flex items-center justify-center font-display text-[9px] text-(--color-fg)/60 border border-(--color-border) shrink-0">
-                            {initials}
+                          <div className="w-7 h-7 rounded-full gradient-cool flex items-center justify-center font-display text-[10px] text-(--color-fg)/60 border border-(--color-border) shrink-0">
+                            {initialsOf(post.author)}
                           </div>
-                          <span className="text-[10px] text-(--color-muted-fg)">{post.author.split(" ")[0]}</span>
+                          <span className="text-[11px] text-(--color-muted-fg)">{post.author}</span>
                         </div>
-                        <span className="text-[10px] text-(--color-muted-fg)">{post.readTime}</span>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-(--color-muted-fg)">{post.readTime}</span>
                       </div>
                     </div>
-                  </article>
+                  </Link>
                 );
               })}
             </div>
           ) : (
             <div className="text-center py-24 border border-(--color-border) rounded-2xl">
-              <p className="font-display text-2xl mb-2">Nothing here yet.</p>
-              <p className="text-sm text-(--color-muted-fg) mb-6">Try a different category.</p>
+              <p className="font-display text-[1.5rem] mb-2">Nothing here yet.</p>
+              <p className="text-[0.875rem] text-(--color-muted-fg) mb-6">Try a different category.</p>
               <button
                 onClick={() => setActiveCategory("All")}
                 className="font-mono text-[10px] uppercase tracking-widest px-4 py-2 rounded-full border border-(--color-fg) hover:bg-(--color-fg) hover:text-(--color-bg) transition-all duration-200 cursor-pointer"
@@ -426,13 +284,15 @@ export const BlogPage = () => {
       </section>
 
       {/* ── Newsletter + CTA ──────────────────────────────────── */}
-      <section className="relative py-24 px-6 md:px-12 dot-grid bracket-frame border-t border-(--color-border)"
+      <section className="relative py-24 px-6 md:px-12 bracket-frame border-t border-(--color-border)"
         style={{ background: "var(--color-bg)" }}>
-        <div className="max-w-4xl mx-auto relative">
+        <div className="max-w-[56rem] mx-auto relative">
           <Sparkle size={56} fill="var(--accent2)" className="absolute -top-4 -left-4 md:-left-10 -rotate-12 pointer-events-none" />
           <Sparkle size={44} fill="var(--accent4)" className="absolute -bottom-4 -right-4 md:-right-10 rotate-12 pointer-events-none" />
 
-          <div className="bl-reveal sticker p-10 md:p-16 flex flex-col gap-8" data-tone="ink">
+          <div className="bl-reveal sticker relative isolate overflow-hidden p-10 md:p-16 flex flex-col gap-8" data-tone="ink" style={{ color: "#f5f1ea" }}>
+            <img src="/assets/blog/roster.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover -z-10" />
+            <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "linear-gradient(100deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.7) 55%, rgba(10,10,10,0.35) 100%)" }} />
             <div className="font-mono text-[11px] tracking-[0.32em] uppercase opacity-60 flex items-center gap-2">
               <span>✦</span><span>weekly dispatch</span><span>✦</span>
             </div>
@@ -442,7 +302,7 @@ export const BlogPage = () => {
                 <h2 className="font-display italic text-[clamp(2rem,5vw,4rem)] leading-[0.92] tracking-[-0.03em]">
                   Read what the industry won&apos;t tell you.
                 </h2>
-                <p className="font-script text-xl md:text-2xl opacity-70">
+                <p className="font-script text-[1.25rem] md:text-[1.5rem] opacity-70">
                   — free. no spam. unsubscribe in one click.
                 </p>
                 <div className="flex flex-wrap gap-2 mt-2">
@@ -455,24 +315,24 @@ export const BlogPage = () => {
               <div className="w-full md:w-80 shrink-0">
                 {subscribed ? (
                   <div className="sticker p-8 flex flex-col items-center text-center gap-4" data-tone="accent">
-                    <span className="font-display italic text-5xl leading-none" style={{ color: "var(--color-fg)" }}>✓</span>
+                    <span className="font-display italic text-[3rem] leading-none" style={{ color: "var(--color-fg)" }}>✓</span>
                     <div>
-                      <p className="font-display italic text-2xl mb-1">You&apos;re on the list.</p>
-                      <p className="font-script text-lg opacity-65">— watch your inbox every week.</p>
+                      <p className="font-display italic text-[1.5rem] mb-1">You&apos;re on the list.</p>
+                      <p className="font-script text-[1.125rem] opacity-65">— watch your inbox every week.</p>
                     </div>
                   </div>
                 ) : (
                   <form onSubmit={(e) => { e.preventDefault(); if (email) setSubscribed(true); }} className="flex flex-col gap-3">
                     <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: "color-mix(in srgb, var(--color-bg) 50%, transparent)" }} />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: "rgba(245,241,234,0.5)" }} />
                       <input
                         type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@studio.com"
-                        className="w-full pl-11 pr-4 py-4 rounded-xl text-sm focus:outline-none transition-all duration-300"
+                        className="w-full pl-11 pr-4 py-4 rounded-xl text-[0.875rem] focus:outline-none transition-all duration-300"
                         style={{
-                          background: "color-mix(in srgb, var(--color-bg) 15%, transparent)",
-                          border: "1.5px solid color-mix(in srgb, var(--color-bg) 30%, transparent)",
-                          color: "var(--color-bg)",
+                          background: "rgba(245,241,234,0.12)",
+                          border: "1.5px solid rgba(245,241,234,0.35)",
+                          color: "#f5f1ea",
                         }}
                       />
                     </div>
@@ -482,7 +342,7 @@ export const BlogPage = () => {
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
                     <p className="font-mono text-[9px] uppercase tracking-widest text-center"
-                      style={{ color: "color-mix(in srgb, var(--color-bg) 40%, transparent)" }}>
+                      style={{ color: "rgba(245,241,234,0.55)" }}>
                       joined by 14,200 creators &amp; operators
                     </p>
                   </form>

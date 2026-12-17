@@ -1,24 +1,22 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
-import { Sparkle } from "@/components/ui/Sparkle";
-import { useEntrance, useHorizontalPin, useIdleLoop } from "@/hooks/animations";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { useEntrance, useIdleLoop } from "@/hooks/animations";
 import { dur, ease } from "@/lib/motion";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Step = {
   no: string;
   badge: string;
   title: string;
-  intro: string;
-  bullets: string[];
-  scriptLine: string;
-  bg: string;
-  numberTint: string;
-  bulletStroke: string;
-  textColor: string;
-  mediaBg: string;
-  mediaStars: { fill: string; size: number; cls: string }[];
-  mediaImage: { src: string; alt: string };
-  mediaAccent: string;
+  line: string;
+  tags: string[];
+  accent: string;
+  accentText: string;
+  img: string;
+  alt: string;
 };
 
 const STEPS: Step[] = [
@@ -26,140 +24,55 @@ const STEPS: Step[] = [
     no: "01",
     badge: "Apply in 60 seconds",
     title: "Show us the vibe, skip the resume",
-    intro:
-      "Drop a clip, your handles, and the niche you live in. No portfolio drama — we read the vibe, not the bullet points.",
-    bullets: [
-      "One reel + your three best posts",
-      "Your handles + the niche you live in",
-      "Approved in under 48 hours",
-    ],
-    scriptLine: "— no portfolio needed, promise",
-    bg: "oklch(0.7823 0.0488 220.2338)",
-    numberTint: "#c8e4f5",
-    bulletStroke: "#0a0a0a",
-    textColor: "#0a0a0a",
-    mediaBg: "#0a0a0a",
-    mediaAccent: "oklch(0.7823 0.0488 220.2338)",
-    mediaImage: {
-      src: "/cards/apply_in_seconds.jpg",
-      alt: "Apply in 60 seconds — vibe-first talent application",
-    },
-    mediaStars: [
-      { fill: "#f5c518", size: 44, cls: "top-4 right-4 rotate-12" },
-      {
-        fill: "oklch(0.7823 0.0488 220.2338)",
-        size: 34,
-        cls: "bottom-16 left-4 -rotate-12",
-      },
-    ],
+    line: "A clip, your handles and your niche. That's the whole application.",
+    tags: ["No portfolio", "1 reel + 3 posts", "Approved in 48h"],
+    accent: "oklch(0.7823 0.0488 220.2338)",
+    accentText: "#0a0a0a",
+    img: "/assets/step1-apply.png",
+    alt: "Creator applying from her phone",
   },
   {
     no: "02",
     badge: "Get matched to brands",
     title: "Real briefs. Real rates. Public.",
-    intro:
-      "Our team pairs you with paid campaigns that actually fit your audience. You see the brief, the rate, the deadline — accept or skip.",
-    bullets: [
-      "Rates posted up-front, no DMs to negotiate",
-      "Briefs hand-picked for your niche",
-      "Skip anything that's not your vibe — zero penalty",
-    ],
-    scriptLine: "— your inbox, but make it lucrative",
-    bg: "#ff3d8b",
-    numberTint: "#ff9ec3",
-    bulletStroke: "#0a0a0a",
-    textColor: "#0a0a0a",
-    mediaBg: "#0a0a0a",
-    mediaAccent: "#ff3d8b",
-    mediaImage: {
-      src: "/cards/get_matched.webp",
-      alt: "Get matched to brands — paid campaigns hand-picked for your niche",
-    },
-    mediaStars: [
-      { fill: "#ff3d8b", size: 44, cls: "top-4 left-4 -rotate-12" },
-      { fill: "#f5c518", size: 34, cls: "bottom-16 right-4 rotate-12" },
-    ],
+    line: "Paid campaigns picked for your audience. Accept or skip.",
+    tags: ["Rates up-front", "Niche-matched", "Zero penalty to skip"],
+    accent: "#ff3d8b",
+    accentText: "#0a0a0a",
+    img: "/assets/step2-match.png",
+    alt: "Moodboard of a brand brief",
   },
   {
     no: "03",
     badge: "Ship it & get paid",
     title: "Money hits before the algorithm cools",
-    intro:
-      "Film it your way, upload, get reviewed in 48h. Money hits your account on approval — no chasing invoices, no 30-day waits.",
-    bullets: [
-      "48-hour reviews from a real human",
-      "Paid on approval, not on invoice cycles",
-      "Performance bonuses on viral hits",
-    ],
-    scriptLine: "— ship it, get paid, repeat",
-    bg: "#2d6cff",
-    numberTint: "#a8c4ff",
-    bulletStroke: "#ffffff",
-    textColor: "#ffffff",
-    mediaBg: "#0a0a0a",
-    mediaAccent: "#2d6cff",
-    mediaImage: {
-      src: "/cards/get_paid.jpg",
-      alt: "Ship it & get paid — money hits in 48 hours, not 30-day invoice cycles",
-    },
-    mediaStars: [
-      { fill: "#2d6cff", size: 44, cls: "top-4 right-4 rotate-12" },
-      { fill: "#f5c518", size: 34, cls: "bottom-16 left-4 -rotate-12" },
-    ],
+    line: "Film it your way. Paid the moment it's approved.",
+    tags: ["48h reviews", "Paid on approval", "Viral bonuses"],
+    accent: "#2560e6",
+    accentText: "#ffffff",
+    img: "/assets/step3-create.png",
+    alt: "Creator filming content",
   },
   {
     no: "04",
     badge: "Grow with us",
     title: "Your roster grows, your rate grows",
-    intro:
-      "Every shipped campaign unlocks the next tier — higher rates, exclusive briefs, real-life Icons events, and a manager when you're ready.",
-    bullets: [
-      "Tier-based rate bumps after each campaign",
-      "Invite-only briefs once you hit Icon tier",
-      "IRL meetups, drops, and collabs",
-    ],
-    scriptLine: "— the glow-up is built in",
-    bg: "#0a0a0a",
-    numberTint: "#2a2a2a",
-    bulletStroke: "oklch(0.7823 0.0488 220.2338)",
-    textColor: "#f5f1ea",
-    mediaBg: "#0a0a0a",
-    mediaAccent: "#f5c518",
-    mediaImage: {
-      src: "/cards/grow_with_us.jpg",
-      alt: "Grow with us — tier-based rate bumps, invite-only briefs, IRL meetups",
-    },
-    mediaStars: [
-      { fill: "#f5c518", size: 44, cls: "top-4 right-4 rotate-12" },
-      {
-        fill: "oklch(0.7823 0.0488 220.2338)",
-        size: 34,
-        cls: "bottom-16 left-4 -rotate-12",
-      },
-    ],
+    line: "Every campaign unlocks the next tier.",
+    tags: ["Rate bumps", "Invite-only briefs", "IRL events"],
+    accent: "#f5c518",
+    accentText: "#0a0a0a",
+    img: "/assets/step4-grow.png",
+    alt: "Creators at an Icons meetup",
   },
 ];
+
+// sticky offset below the navbar; each later card sits a little lower so the stack edges peek out
+const TOP = 110;
+const PEEK = 22;
 
 export const HowSticker = () => {
   const ref = React.useRef<HTMLElement>(null);
 
-  const { pin, stage, track } = useHorizontalPin<
-    HTMLDivElement,
-    HTMLDivElement,
-    HTMLDivElement
-  >({
-    scrub: 1.5,
-  });
-
-  // Heading intros
-  useEntrance({
-    scope: ref,
-    selector: ".how-eyebrow",
-    x: -20,
-    duration: dur.fast + 0.15,
-    ease: ease.out,
-    scrollTrigger: { start: "top 80%" },
-  });
   useEntrance({
     scope: ref,
     selector: ".how-headline",
@@ -169,179 +82,115 @@ export const HowSticker = () => {
     scrollTrigger: { start: "top 75%" },
   });
 
-  // Idle badge wiggle
-  useIdleLoop({
-    scope: ref,
-    selector: ".stack-badge",
-    rotate: "+=3",
-    duration: 2.2,
-  });
+  useIdleLoop({ scope: ref, selector: ".stack-badge", rotate: "+=3", duration: 2.2 });
 
-  // Idle sparkle drift — direction alternates by index via stagger from random
-  useIdleLoop({
-    scope: ref,
-    selector: ".stack-spark",
-    y: "+=14",
-    rotate: "+=8",
-    duration: 2.6,
-    stagger: { each: 0.2, from: "random" },
-  });
+  useGSAP(
+    () => {
+      const cards = gsap.utils.toArray<HTMLElement>(".how-card");
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        cards.forEach((card, i) => {
+          // the photo drifts inside its frame while the card is on screen
+          gsap.fromTo(
+            card.querySelector(".how-photo-img"),
+            { yPercent: -6 },
+            { yPercent: 6, ease: ease.scrub, scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } },
+          );
+          const next = cards[i + 1];
+          if (!next) return;
+          // as the next card slides over, this one sinks back
+          gsap.to(card.querySelector(".how-card-body"), {
+            scale: 1 - (cards.length - i) * 0.03,
+            ease: ease.scrub,
+            scrollTrigger: { trigger: next, start: "top 70%", end: `top ${TOP + (i + 1) * PEEK}px`, scrub: true },
+          });
+        });
+      });
+    },
+    { scope: ref },
+  );
 
   return (
-    <section
-      ref={ref}
-      className="relative dot-grid"
-      style={{ background: "var(--bg)" }}
-    >
-      {/* Heading — scrolls normally above the pin */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-9">
-        <div className="flex items-end justify-between gap-6 flex-wrap">
-          <h2 className="how-headline font-display italic text-[clamp(2.25rem,6vw,5rem)] leading-[0.95] tracking-[-0.03em] max-w-4xl">
-            Your creators go <br />
-            through&nbsp;
-            <span className="relative inline-block">
-              <span className="relative z-10">this.</span>
-              <span
-                aria-hidden
-                className="absolute inset-x-0 bottom-1 h-3 z-0"
-                style={{ background: "var(--accent)" }}
-              />
-            </span>
-          </h2>
+    <section ref={ref} className="relative px-4 md:px-12 pt-16 pb-[12vh]" style={{ background: "var(--color-bg)" }}>
+      <div className="max-w-6xl mx-auto">
+        <h2 className="how-headline font-display italic text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.03em] max-w-4xl mb-10 md:mb-14">
+          Your creators go through&nbsp;
+          <span className="relative inline-block">
+            <span className="relative z-10">this.</span>
+            <span aria-hidden className="absolute inset-x-0 bottom-1 h-3 z-0" style={{ background: "var(--accent)" }} />
+          </span>
+        </h2>
 
-        </div>
-      </div>
-
-      {/* Pin container */}
-      <div ref={pin} className="relative">
-        <div ref={stage} className="relative w-full h-screen overflow-hidden">
-          {/* Horizontal track */}
-          <div
-            ref={track}
-            className="flex items-center h-full gap-5 pl-[5vw] pr-[5vw]"
-            style={{ willChange: "transform" }}
-          >
-            {STEPS.map((step) => (
-              <article
-                key={step.no}
-                className="stack-card shrink-0 rounded-[28px] border-2 border-(--color-fg) overflow-hidden"
-                style={{
-                  width: "min(85vw, 960px)",
-                  minHeight: "min(76vh, 620px)",
-                  background: step.bg,
-                  color: step.textColor,
-                  boxShadow: "10px 10px 0 0 var(--color-fg)",
-                }}
+        <div className="flex flex-col gap-[8vh]">
+          {STEPS.map((step, i) => (
+            <article key={step.no} className="how-card sticky" style={{ top: TOP + i * PEEK }}>
+              <div
+                className="how-card-body relative origin-top rounded-[24px] border-2 border-(--color-fg) overflow-hidden"
+                style={{ background: "#0a0a0a", boxShadow: "10px 10px 0 0 var(--color-fg)" }}
               >
-                <div className="stack-card-grid relative h-full grid gap-4 md:gap-6 p-5 md:p-6 lg:p-8 overflow-y-auto md:overflow-hidden">
-                  {/* LEFT — text column */}
-                  <div className="relative flex flex-col gap-3 min-w-0 overflow-hidden">
-                    {/* Badge */}
-                    <div className="flex items-start gap-3">
-                      <div
-                        className="stack-badge inline-block px-4 py-1.5 rounded-full border-2 border-(--color-fg) font-mono text-xs tracking-[0.25em] uppercase -rotate-3 shrink-0"
-                        style={{
-                          background: "#ffffff",
-                          color: "#0a0a0a",
-                          boxShadow: "3px 3px 0 0 #0a0a0a",
-                        }}
+                {/* backdrop: same photo, heavily blurred and tinted with the step colour */}
+                <img
+                  src={step.img}
+                  alt=""
+                  aria-hidden
+                  className="absolute inset-0 w-full h-full object-cover scale-125"
+                  style={{ filter: "blur(28px) saturate(1.3)" }}
+                />
+                <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(110deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.6) 55%, rgba(10,10,10,0.35) 100%)" }} />
+                <div aria-hidden className="absolute -left-24 -bottom-24 w-[28rem] h-[28rem] rounded-full opacity-35" style={{ background: step.accent, filter: "blur(90px)" }} />
+
+                <div className="relative grid md:grid-cols-[1.15fr_1fr] gap-8 md:gap-12 items-center p-6 md:p-12 md:min-h-[min(64vh,560px)]" style={{ color: "#f5f1ea" }}>
+                  <div className="flex flex-col gap-5 order-2 md:order-1">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="stack-badge inline-block px-4 py-1.5 rounded-full border-2 font-mono text-xs tracking-[0.25em] uppercase -rotate-3"
+                        style={{ background: step.accent, color: step.accentText, borderColor: "#0a0a0a", boxShadow: "3px 3px 0 0 #0a0a0a" }}
                       >
                         {step.badge}
-                      </div>
+                      </span>
+                      <span className="font-mono text-[11px] tracking-[0.25em] uppercase opacity-60">
+                        {step.no} / {String(STEPS.length).padStart(2, "0")}
+                      </span>
                     </div>
-
-                    <h3 className="font-display italic text-[clamp(1.2rem,2.2vw,1.75rem)] leading-[1.05] tracking-[-0.02em] mt-1">
+                    <h3 className="font-display italic text-[clamp(1.9rem,3.6vw,3.25rem)] leading-[1.0] tracking-[-0.02em]">
                       {step.title}
                     </h3>
-
-                    <p className="text-sm md:text-[15px] leading-relaxed font-sans opacity-95">
-                      {step.intro}
+                    <p className="font-sans text-base md:text-lg leading-relaxed max-w-md" style={{ color: "rgba(245,241,234,0.8)" }}>
+                      {step.line}
                     </p>
-
-                    <ul className="space-y-1.5 mt-auto">
-                      {step.bullets.map((b) => (
+                    <ul className="flex flex-wrap gap-2">
+                      {step.tags.map((t) => (
                         <li
-                          key={b}
-                          className="flex items-start gap-2 font-sans text-sm leading-snug"
+                          key={t}
+                          className="font-mono text-[11px] tracking-[0.12em] uppercase px-3 py-1.5 rounded-full border"
+                          style={{ borderColor: "rgba(245,241,234,0.3)", background: "rgba(245,241,234,0.08)" }}
                         >
-                          <ArrowRight
-                            className="shrink-0 mt-0.5"
-                            width={18}
-                            height={18}
-                            strokeWidth={2.4}
-                            color={step.bulletStroke}
-                          />
-                          <span>{b}</span>
+                          {t}
                         </li>
                       ))}
                     </ul>
-
-                    <div className="font-script text-xl pt-1">
-                      {step.scriptLine}
-                    </div>
                   </div>
 
-                  {/* RIGHT — image column */}
-                  <div className="relative w-full h-full min-h-0">
-                    <div
-                      className="relative w-full h-full rounded-[18px] border-[5px] overflow-hidden"
-                      style={{
-                        background: step.mediaBg,
-                        borderColor: "#0a0a0a",
-                        boxShadow: "6px 6px 0 0 #0a0a0a",
-                      }}
+                  {/* sharp photo, presented as a tilted print with the big step number tucked behind */}
+                  <div className="relative order-1 md:order-2 flex justify-center">
+                    <span
+                      aria-hidden
+                      className="absolute -top-6 right-0 md:-right-2 font-display italic leading-none text-[clamp(6rem,14vw,11rem)] select-none"
+                      style={{ color: step.accent, opacity: 0.9 }}
                     >
-                      <img
-                        src={step.mediaImage.src}
-                        alt={step.mediaImage.alt}
-                        loading="lazy"
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute inset-2 rounded-[14px] border-2"
-                        style={{
-                          borderColor: step.mediaAccent,
-                          boxShadow: "inset 0 0 0 2px #0a0a0a",
-                        }}
-                      />
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3"
-                        style={{
-                          background:
-                            "linear-gradient(to top, rgba(10,10,10,0.55), transparent)",
-                        }}
-                      />
-                      {step.mediaStars.map((s, idx) => (
-                        <span
-                          key={idx}
-                          className={`stack-spark absolute z-10 ${s.cls}`}
-                        >
-                          <Sparkle
-                            size={s.size}
-                            fill={s.fill}
-                            stroke="#0a0a0a"
-                            strokeWidth={6}
-                          />
-                        </span>
-                      ))}
-                      <div
-                        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full border-2 border-(--color-fg) font-mono text-xs tracking-[0.28em] uppercase whitespace-nowrap"
-                        style={{
-                          background: "#ffffff",
-                          color: "#0a0a0a",
-                          boxShadow: "2px 2px 0 0 #0a0a0a",
-                        }}
-                      >
-                        ✦ step {step.no} preview
-                      </div>
-                    </div>
+                      {step.no}
+                    </span>
+                    <figure
+                      className={`relative w-[62%] md:w-[78%] max-w-[340px] aspect-[4/5] rounded-[18px] overflow-hidden border-[3px] ${i % 2 ? "rotate-2" : "-rotate-2"}`}
+                      style={{ borderColor: "#f5f1ea", boxShadow: `8px 8px 0 0 ${step.accent}, 0 30px 60px -20px rgba(0,0,0,0.6)` }}
+                    >
+                      <img src={step.img} alt={step.alt} loading="lazy" className="how-photo-img absolute inset-0 w-full h-[112%] -top-[6%] object-cover" />
+                    </figure>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

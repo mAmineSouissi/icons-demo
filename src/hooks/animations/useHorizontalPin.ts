@@ -45,6 +45,7 @@ export function useHorizontalPin<
     pinSpacing = true,
     onProgress,
     invalidateOnRefresh = true,
+    snap,
   } = options;
 
   useGSAP(
@@ -54,9 +55,8 @@ export function useHorizontalPin<
       const trackEl = track.current;
       if (!pinEl || !stageEl || !trackEl) return;
 
-      // Reduced motion: drop the pin entirely. The cards become a normal
-      // horizontally-scrollable row (user can swipe / shift+wheel).
-      if (prefersReducedMotion()) {
+      // Reduced motion or small screen: drop the pin entirely.
+      if (prefersReducedMotion() || !window.matchMedia("(min-width: 768px)").matches) {
         stageEl.style.overflowX = "auto";
         return;
       }
@@ -74,6 +74,7 @@ export function useHorizontalPin<
           pin: stageEl,
           pinSpacing,
           scrub,
+          snap,
           invalidateOnRefresh,
           onUpdate: onProgress
             ? (self) => onProgress(self.progress, self)

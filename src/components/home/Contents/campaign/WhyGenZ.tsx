@@ -68,8 +68,9 @@ export const WhyGenZ = () => {
     <div ref={pinRef}>
       <section
         ref={stageRef}
-        className="relative min-h-screen flex items-center justify-center px-6 md:px-12 overflow-hidden"
-        style={{ background: "var(--accent)", color: "var(--fg)" }}
+        className="relative min-h-screen flex items-center justify-center px-5 md:px-12 overflow-hidden"
+        // accent stays light in both themes, so text stays ink
+        style={{ background: "var(--accent)", color: "#0a0a0a" }}
       >
         <h2 className="sr-only">Why Gen-Z talent?</h2>
         <div className="max-w-4xl mx-auto text-center relative">
@@ -87,7 +88,7 @@ export const WhyGenZ = () => {
             className="font-display italic text-[clamp(2rem,5.5vw,4.5rem)] leading-[1.05] tracking-[-0.02em] invisible"
             aria-hidden
           >
-            {ARGUMENTS[0]}
+            {ARGUMENTS[2]}
           </p>
         </div>
       </section>

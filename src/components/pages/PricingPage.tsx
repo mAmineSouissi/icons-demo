@@ -5,8 +5,10 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, Check, ChevronDown, Lock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Lock } from "lucide-react";
 import { Sparkle } from "@/components/ui/Sparkle";
+import { FaqCards } from "@/components/shared/FaqCards";
+import { PickYourSide } from "@/components/shared/PickYourSide";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,7 +59,7 @@ const BRAND_PLANS = [
     price: "Custom",
     period: "",
     badge: "Agencies & large teams",
-    tone: "ink",
+    tone: "blue",
     highlight: false,
     trial: "Tailored onboarding",
     unlocks: "Full roster — unlimited",
@@ -119,7 +121,7 @@ const CREATOR_TIERS = [
     commission: "10%",
     keep: "90%",
     unlock: "50+ campaigns · top performer",
-    tone: "ink",
+    tone: "blue",
     perks: [
       "Everything in Elite",
       "Custom rate negotiations",
@@ -157,51 +159,29 @@ const FAQS = [
 ];
 
 const LOCKED_CREATORS = [
-  { init: "M", tone: "gradient-warm",   followers: "412K",  platform: "Instagram" },
-  { init: "K", tone: "gradient-cool",   followers: "1.2M",  platform: "YouTube"   },
-  { init: "P", tone: "gradient-accent", followers: "289K",  platform: "Instagram" },
-  { init: "T", tone: "gradient-mono",   followers: "640K",  platform: "TikTok"    },
-  { init: "N", tone: "gradient-warm",   followers: "186K",  platform: "YouTube"   },
-  { init: "D", tone: "gradient-cool",   followers: "523K",  platform: "Instagram" },
-  { init: "S", tone: "gradient-accent", followers: "94K",   platform: "TikTok"    },
-  { init: "L", tone: "gradient-mono",   followers: "1.8M",  platform: "YouTube"   },
+  { img: "/assets/talents/maya.webp",   followers: "412K",  platform: "Instagram" },
+  { img: "/assets/talents/kai.webp",   followers: "1.2M",  platform: "YouTube"   },
+  { img: "/assets/talents/priya.webp", followers: "289K",  platform: "Instagram" },
+  { img: "/assets/talents/theo.webp",   followers: "640K",  platform: "TikTok"    },
+  { img: "/assets/talents/nia.webp",   followers: "186K",  platform: "YouTube"   },
+  { img: "/assets/talents/diego.webp",   followers: "523K",  platform: "Instagram" },
+  { img: "/assets/talents/sasha.webp", followers: "94K",   platform: "TikTok"    },
+  { img: "/assets/talents/linh.webp",   followers: "1.8M",  platform: "YouTube"   },
 ];
 
-/* ─── Locked roster styles ───────────────────────────────────────── */
-const LOCKED_STYLES = `
-  .pr-locked-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--color-border); }
-  @media (min-width: 640px)  { .pr-locked-grid { grid-template-columns: repeat(4, 1fr); } }
-  @media (min-width: 1024px) { .pr-locked-grid { grid-template-columns: repeat(8, 1fr); } }
-  .pr-locked-card { aspect-ratio: 1/1.4; position: relative; overflow: hidden; }
-`;
 
-/* ─── FAQ Item ───────────────────────────────────────────────────── */
-const FaqItem = ({ q, a }: { q: string; a: string }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-b-2" style={{ borderColor: "var(--color-fg)" }}>
-      <button
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="w-full flex items-center justify-between gap-4 py-5 text-left"
-      >
-        <span className="font-display italic text-lg md:text-xl leading-snug">{q}</span>
-        <ChevronDown
-          aria-hidden
-          className="shrink-0 transition-transform duration-300"
-          style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
-          width={20} height={20}
-        />
-      </button>
-      <div
-        className="overflow-hidden transition-all duration-300"
-        style={{ maxHeight: open ? "200px" : "0px" }}
-        aria-hidden={!open}
-      >
-        <p className="font-sans text-base leading-relaxed pb-5 opacity-70">{a}</p>
-      </div>
-    </div>
-  );
+const STATS = [
+  { value: "$12M+", label: "Paid to creators", tone: "accent" },
+  { value: "10K+", label: "Verified creators", tone: "cream" },
+  { value: "48h", label: "Delivery to payout", tone: "pink" },
+  { value: "94", label: "Creator NPS", tone: "blue" },
+];
+
+// CTA colours that read on each sticker tone
+const CTA_STYLE: Record<string, React.CSSProperties> = {
+  cream: { background: "var(--color-fg)", color: "var(--color-bg)", borderColor: "var(--color-fg)" },
+  accent: { background: "#0a0a0a", color: "var(--color-accent)", borderColor: "#0a0a0a" },
+  blue: { background: "#f5f1ea", color: "#0a0a0a", borderColor: "#0a0a0a" },
 };
 
 /* ─── Page ───────────────────────────────────────────────────────── */
@@ -209,423 +189,320 @@ export const PricingPage = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [audience, setAudience] = useState<"brands" | "creators">("brands");
 
+  const pick = (a: "brands" | "creators") => {
+    setAudience(a);
+    const el = document.getElementById("plans");
+    // Lenis ignores scrollIntoView
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
+  };
+
+  // Hero intro: runs once
   useGSAP(
     () => {
-      gsap.fromTo(".pricing-word > span",
-        { opacity: 0, y: 48, rotate: 4 },
-        { opacity: 1, y: 0, rotate: 0, duration: 0.85, ease: "power3.out", stagger: 0.07, delay: 0.1, overwrite: "auto", clearProps: "transform,opacity" },
-      );
-
-      gsap.fromTo(".pricing-sub",
+      gsap.fromTo(".pr-word > span",
+        { opacity: 0, yPercent: 60, rotate: 4 },
+        { opacity: 1, yPercent: 0, rotate: 0, duration: 0.85, ease: "power3.out", stagger: 0.07, delay: 0.1, clearProps: "transform,opacity" });
+      gsap.fromTo(".pr-fade",
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", delay: 0.55 },
-      );
-
-      gsap.fromTo(".pricing-toggle",
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", delay: 0.7 },
-      );
-
-      gsap.fromTo(".pr-locked-card",
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.05,
-          scrollTrigger: { trigger: ".pr-locked-section", start: "top 95%", once: true } },
-      );
-
-      gsap.fromTo(".pricing-card",
-        { opacity: 0, y: 60, scale: 0.94 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: "back.out(1.6)", stagger: 0.1,
-          scrollTrigger: { trigger: ".pricing-cards", start: "top 95%", once: true } },
-      );
-
-      gsap.fromTo(".pricing-faq-item",
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.08,
-          scrollTrigger: { trigger: ".pricing-faq", start: "top 95%", once: true } },
-      );
-
-      gsap.fromTo(".pricing-cta",
-        { opacity: 0, y: 40, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out",
-          scrollTrigger: { trigger: ".pricing-cta", start: "top 95%", once: true } },
-      );
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.08, delay: 0.5, clearProps: "transform,opacity" });
+      gsap.fromTo(".pr-cover",
+        { opacity: 0, y: 40, rotate: 3 },
+        { opacity: 1, y: 0, rotate: 0, duration: 1, ease: "power3.out", delay: 0.3, clearProps: "transform,opacity" });
     },
     { scope: ref },
+  );
+
+  // Scroll reveals: rerun when the plan set swaps
+  useGSAP(
+    () => {
+      gsap.utils.toArray<HTMLElement>(".pr-reveal").forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, y: 36 }, {
+          opacity: 1, y: 0, duration: 0.7, ease: "power3.out", clearProps: "transform,opacity",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        });
+      });
+    },
+    { scope: ref, dependencies: [audience], revertOnUpdate: true },
   );
 
   const headline = ["Simple", "pricing.", "No", "surprises."];
 
   return (
     <div ref={ref} className="relative">
-      <style>{LOCKED_STYLES}</style>
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
-      <section
-        className="relative py-32 px-6 md:px-12 overflow-hidden bracket-frame dot-grid"
-        style={{ background: "var(--color-bg)" }}
-      >
-        <Sparkle size={52} fill="var(--accent2)" className="absolute top-16 right-[10%] rotate-12 opacity-60 pointer-events-none" />
-        <Sparkle size={40} fill="var(--accent4)" className="absolute bottom-16 left-[8%] -rotate-6 opacity-60 pointer-events-none" />
+      <section className="relative px-6 md:px-12 pt-36 pb-20 md:pb-28 bracket-frame">
+        <div className="max-w-[80rem] mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-20 items-center">
+          <div>
+            <div className="pr-fade font-mono text-[12px] tracking-[0.32em] uppercase mb-8 opacity-50">
+              Pricing · billed monthly · cancel anytime
+            </div>
+            <h1 className="font-display italic leading-[0.9] tracking-[-0.03em] mb-8 text-[clamp(3rem,6.5vw,6.25rem)]">
+              {headline.map((word, i) => (
+                <span key={i} className="pr-word inline-block overflow-hidden align-bottom mr-[0.22em] last:mr-0 pb-[0.06em]">
+                  <span className={`inline-block ${i % 2 ? "text-(--color-accent)" : ""}`}>{word}</span>
+                </span>
+              ))}
+            </h1>
+            <p className="pr-fade font-sans text-[clamp(1rem,1.3vw,1.15rem)] leading-relaxed text-(--color-muted-fg) max-w-[44ch] mb-10">
+              Brands pay a flat monthly plan. Creators join free and keep up to 90% of every deal. No agency markup on either side.
+            </p>
 
-        <div className="max-w-7xl mx-auto">
-          <div className="font-mono text-[12px] tracking-[0.32em] uppercase mb-8 opacity-50">
-            pricing
+            {/* Two doors: each picks the audience and jumps to the plans */}
+            <div className="grid sm:grid-cols-2 gap-4 max-w-[36rem]">
+              {([
+                { a: "brands", label: "For brands", price: "From $299", note: "/mo · 14-day trial", bg: "var(--color-accent)", fg: "#0a0a0a" },
+                { a: "creators", label: "For creators", price: "Free", note: "keep up to 90%", bg: "var(--accent2)", fg: "#fff" },
+              ] as const).map((d) => (
+                <button
+                  key={d.a}
+                  onClick={() => pick(d.a)}
+                  aria-pressed={audience === d.a}
+                  className="pr-fade group text-left rounded-[18px] border-2 border-(--color-fg) p-5 transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer"
+                  style={{ background: d.bg, color: d.fg, boxShadow: "5px 5px 0 0 var(--color-fg)" }}
+                >
+                  <span className="flex items-center justify-between font-mono text-[11px] tracking-[0.22em] uppercase opacity-80">
+                    {d.label}
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </span>
+                  <span className="block font-display italic text-[2.25rem] leading-none mt-4">{d.price}</span>
+                  <span className="block font-mono text-[11px] tracking-[0.16em] uppercase opacity-75 mt-1.5">{d.note}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
-          <h1
-            className="font-display italic leading-[0.88] tracking-[-0.03em] mb-8"
-            style={{ fontSize: "clamp(3rem,8vw,7rem)" }}
-          >
-            {headline.map((word, i) => (
-              <span
-                key={i}
-                className="pricing-word inline-block align-bottom mr-[0.22em] last:mr-0"
+          {/* Framed video with the Growth plan card pinned on it */}
+          <div className="pr-cover relative">
+            <div aria-hidden className="absolute inset-0 rounded-[28px] border-2 border-(--color-fg) bg-(--accent4) rotate-[3deg] translate-x-3 translate-y-3" />
+            <div className="relative rounded-[28px] border-2 border-(--color-fg) overflow-hidden aspect-[4/5] lg:aspect-auto lg:h-[600px] bg-(--color-panel)">
+              <video autoPlay muted loop playsInline poster="/assets/brands/step-brief.webp" className="absolute inset-0 w-full h-full object-cover">
+                <source src="/assets/pricing/hero-deal.mp4" type="video/mp4" />
+              </video>
+              <div aria-hidden className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to top, rgba(10,10,10,0.55) 0%, transparent 40%)" }} />
+              <div
+                className="absolute bottom-5 left-5 w-60 rounded-2xl border-2 p-4 backdrop-blur-md"
+                style={{ background: "rgba(245,241,234,0.88)", borderColor: "#0a0a0a", color: "#0a0a0a", boxShadow: "5px 5px 0 0 #0a0a0a" }}
               >
-                <span
-                  className="inline-block"
-                  style={i === 1 || i === 3 ? { color: "var(--color-accent)" } : undefined}
-                >
-                  {word}
-                </span>
-              </span>
-            ))}
-          </h1>
-
-          <p className="pricing-sub font-script text-2xl md:text-3xl opacity-65 mb-16">
-            — transparent rates for creators and brands alike
-          </p>
-
-          {/* Audience toggle */}
-          <div
-            role="group"
-            aria-label="View pricing for"
-            className="pricing-toggle inline-flex items-center gap-1 p-1 rounded-full border-2"
-            style={{
-              borderColor: "var(--color-fg)",
-              background: "var(--color-bg)",
-              boxShadow: "4px 4px 0 0 var(--color-fg)",
-            }}
-          >
-            {(["brands", "creators"] as const).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setAudience(tab)}
-                aria-pressed={audience === tab}
-                className="px-6 py-2 rounded-full font-mono text-[11px] tracking-[0.22em] uppercase transition-all duration-200"
-                style={
-                  audience === tab
-                    ? { background: "var(--color-fg)", color: "var(--color-bg)" }
-                    : { background: "transparent", color: "var(--color-fg)", opacity: 0.5 }
-                }
-              >
-                For {tab}
-              </button>
-            ))}
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-60 mb-2">Growth plan</p>
+                <p className="font-display italic text-[2.25rem] leading-none">$799<span className="font-mono not-italic text-[0.75rem] opacity-60">/mo</span></p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] mt-1.5 opacity-60">30 creators per brief</p>
+              </div>
+            </div>
+            <Sparkle size={52} fill="var(--accent2)" className="absolute -top-6 -right-4 rotate-12 pointer-events-none" />
           </div>
         </div>
       </section>
 
-      {/* ── Locked creator teaser — brands only ───────────────────── */}
-      {audience === "brands" && (
-        <section className="pr-locked-section relative overflow-hidden border-t border-b border-(--color-border)">
-          {/* Blurred grid */}
-          <div className="pr-locked-grid" style={{ filter: "blur(4px) brightness(0.6)", userSelect: "none" }}>
-            {LOCKED_CREATORS.map((c, i) => (
-              <div key={i} className="pr-locked-card">
-                <div className={`${c.tone} absolute inset-0`} />
-                <div aria-hidden className="absolute inset-0 pointer-events-none"
-                  style={{ backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
-                <span aria-hidden className="font-display absolute inset-0 flex items-center justify-center select-none"
-                  style={{ fontSize: "4.5rem", opacity: 0.1, color: "var(--color-fg)", fontStyle: "italic" }}>
-                  {c.init}
-                </span>
-                <div className="absolute top-3 right-3 font-mono text-[9px] px-2 py-0.5 rounded-full"
-                  style={{ background: "rgba(255,255,255,0.7)", color: "rgba(0,0,0,0.7)" }}>
-                  {c.followers}
-                </div>
-                <div className="absolute bottom-3 left-3">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] mb-0.5"
-                    style={{ color: "rgba(0,0,0,0.45)" }}>{c.platform}</p>
-                  <p className="font-display text-base leading-none" style={{ color: "rgba(0,0,0,0.6)" }}>████</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Centered lock overlay */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 pointer-events-none"
-            style={{ background: "rgba(0,0,0,0.42)", backdropFilter: "blur(3px)" }}>
-            <div
-              className="w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ background: "var(--color-accent)", boxShadow: "0 0 0 8px color-mix(in srgb, var(--color-accent) 20%, transparent)" }}
-            >
-              <Lock className="w-6 h-6" style={{ color: "rgba(0,0,0,0.85)" }} strokeWidth={2.5} />
-            </div>
-            <div className="text-center px-6">
-              <p className="font-display italic text-2xl md:text-3xl text-white leading-tight mb-2">
-                10,000+ creator profiles
-              </p>
-              <p className="font-script text-lg md:text-xl" style={{ color: "rgba(255,255,255,0.65)" }}>
-                — unlocked the moment your plan is active
-              </p>
-            </div>
-            <div className="flex items-center gap-6 mt-2">
-              {["Audience analytics", "Past campaigns", "Contact details", "Brand-safety score"].map(item => (
-                <span key={item} className="hidden md:flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em]"
-                  style={{ color: "rgba(255,255,255,0.5)" }}>
-                  <Lock className="w-2.5 h-2.5" strokeWidth={2.5} />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── Plans / Tiers ─────────────────────────────────────────── */}
-      <section
-        className="pricing-cards relative py-24 px-6 md:px-12 bracket-frame"
-        style={{ background: "var(--color-panel)" }}
-      >
-        <div className="max-w-7xl mx-auto">
-
-          {/* ── Brand plans ── */}
-          {audience === "brands" && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {BRAND_PLANS.map((plan) => (
-                <div
-                  key={plan.name}
-                  className="pricing-card sticker flex flex-col gap-0 overflow-hidden"
-                  data-tone={plan.tone}
+      <section id="plans" className="relative px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
+            <div>
+              <div className="font-mono text-[12px] tracking-[0.32em] uppercase mb-4 opacity-50">
+                {audience === "brands" ? "plans" : "creator tiers"}
+              </div>
+              <h2 className="font-display italic text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.92] tracking-[-0.03em]">
+                {audience === "brands" ? <>Pick a plan. <span className="text-(--color-accent)">Brief today.</span></> : <>Free to join. <span className="text-(--accent2)">Always.</span></>}
+              </h2>
+            </div>
+            <div
+              role="group"
+              aria-label="View pricing for"
+              className="inline-flex self-start md:self-auto items-center gap-1 p-1 rounded-full border-2 border-(--color-fg) bg-(--color-panel)"
+              style={{ boxShadow: "4px 4px 0 0 var(--color-fg)" }}
+            >
+              {(["brands", "creators"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setAudience(tab)}
+                  aria-pressed={audience === tab}
+                  className="px-6 py-2.5 rounded-full font-mono text-[11px] tracking-[0.22em] uppercase transition-colors duration-200 cursor-pointer"
+                  style={audience === tab ? { background: "var(--color-accent)", color: "#0a0a0a" } : { opacity: 0.6 }}
                 >
-                  {/* Top row */}
-                  <div className="flex items-start justify-between gap-3 p-8 md:p-10 pb-0">
-                    <div>
-                      <div className="font-mono text-[10px] tracking-[0.28em] uppercase mb-2 opacity-60">
-                        {plan.badge}
-                      </div>
-                      <div
-                        className="font-display italic leading-none tracking-tight"
-                        style={{ fontSize: "clamp(1.6rem,3vw,2.25rem)" }}
-                      >
-                        {plan.name}
-                      </div>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="font-display italic leading-none" style={{ fontSize: "clamp(2rem,4vw,3rem)" }}>
-                        {plan.price}
-                      </span>
-                      {plan.period && (
-                        <span className="font-mono text-xs opacity-50 ml-1">{plan.period}</span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Trial note */}
-                  <div className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-55 px-8 md:px-10 pt-4">
-                    {plan.trial}
-                  </div>
-
-                  {/* Unlock callout */}
-                  <div className="mx-8 md:mx-10 mt-5 mb-0 flex items-center gap-2 px-3 py-2.5 rounded-md"
-                    style={{ background: "rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.08)" }}>
-                    <Lock className="w-3.5 h-3.5 shrink-0 opacity-60" strokeWidth={2.5} />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-70">
-                      Unlocks {plan.unlocks}
-                    </span>
-                  </div>
-
-                  {/* Features */}
-                  <ul className="flex flex-col gap-2.5 flex-1 p-8 md:p-10 pt-5">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 font-sans text-sm leading-snug">
-                        <Check width={15} height={15} strokeWidth={2.5} className="shrink-0 mt-0.5" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA */}
-                  <div className="px-8 md:px-10 pb-8 md:pb-10">
-                    <Link
-                      href={plan.href}
-                      className="btn-primary mt-2 justify-center"
-                      style={
-                        plan.tone === "ink"
-                          ? { background: "var(--color-accent)", color: "#0a0a0a", borderColor: "var(--color-bg)", boxShadow: "4px 4px 0 0 var(--color-bg)" }
-                          : plan.tone === "cream"
-                          ? { background: "var(--color-fg)", color: "var(--color-bg)", borderColor: "var(--color-fg)" }
-                          : undefined
-                      }
-                    >
-                      {plan.cta}
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
+                  For {tab}
+                </button>
               ))}
             </div>
-          )}
+          </div>
 
-          {/* ── Creator tiers ── */}
-          {audience === "creators" && (
-            <div>
-              {/* Free to join callout */}
-              <div
-                className="pricing-card sticker p-6 md:p-8 mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
-                data-tone="accent"
-              >
-                <div>
-                  <div className="font-mono text-[10px] tracking-[0.28em] uppercase mb-1 opacity-70">
-                    no upfront cost
-                  </div>
-                  <h2
-                    className="font-display italic leading-none tracking-tight"
-                    style={{ fontSize: "clamp(1.8rem,4vw,3rem)" }}
-                  >
-                    Free to join. Always.
-                  </h2>
-                </div>
-                <p className="font-script text-xl md:text-2xl opacity-75 max-w-sm">
-                  — we only earn when you earn. platform fee comes from your payout, not your pocket.
-                </p>
-              </div>
-
-              {/* Tier cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {CREATOR_TIERS.map((tier, i) => (
-                  <div
-                    key={tier.tier}
-                    className="pricing-card sticker flex flex-col gap-5 p-7"
-                    data-tone={tier.tone}
-                  >
-                    <div>
-                      <div className="font-mono text-[10px] tracking-[0.28em] uppercase mb-2 opacity-60">
-                        {tier.unlock}
+          {audience === "brands" ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch pt-4">
+                {BRAND_PLANS.map((plan) => (
+                  <div key={plan.name} className={`pr-reveal ${plan.highlight ? "md:-translate-y-4" : ""}`}>
+                    <div className="sticker relative h-full flex flex-col p-8 md:p-9" data-tone={plan.tone}>
+                      {plan.highlight && (
+                        <span className="absolute -top-4 left-8 rounded-full border-2 border-[#0a0a0a] bg-[#0a0a0a] text-(--color-accent) px-3.5 py-1 font-mono text-[10px] tracking-[0.22em] uppercase">
+                          ✦ Most popular
+                        </span>
+                      )}
+                      <div className="font-mono text-[10px] tracking-[0.28em] uppercase opacity-65 mb-3">{plan.highlight ? "Best for growing teams" : plan.badge}</div>
+                      <div className="font-display italic text-[clamp(1.75rem,2.6vw,2.25rem)] leading-none">{plan.name}</div>
+                      <div className="flex items-baseline gap-1.5 mt-6">
+                        <span className="font-display italic text-[clamp(3rem,5vw,4.25rem)] leading-none tracking-tight">{plan.price}</span>
+                        {plan.period && <span className="font-mono text-[0.8rem] opacity-60">{plan.period}</span>}
                       </div>
-                      <div
-                        className="font-display italic leading-none tracking-tight"
-                        style={{ fontSize: "clamp(1.5rem,2.5vw,2rem)" }}
-                      >
-                        {tier.tier}
+                      <div className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-65 mt-2">{plan.trial}</div>
+
+                      <div className="flex items-center gap-2 mt-6 px-3 py-2.5 rounded-xl border-2 border-current/25">
+                        <Lock className="w-3.5 h-3.5 shrink-0" strokeWidth={2.5} />
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em]">Unlocks {plan.unlocks}</span>
                       </div>
-                    </div>
 
-                    {/* Commission rate */}
-                    <div className="flex items-baseline gap-2">
-                      <span
-                        className="font-display italic leading-none"
-                        style={{ fontSize: "clamp(2.5rem,4vw,3.5rem)" }}
-                      >
-                        {tier.keep}
-                      </span>
-                      <span className="font-mono text-xs opacity-55">yours</span>
-                    </div>
+                      <ul className="flex flex-col gap-3 mt-6 mb-8 flex-1">
+                        {plan.features.map((f) => (
+                          <li key={f} className="flex items-start gap-2.5 font-sans text-[0.95rem] leading-snug">
+                            <Check width={16} height={16} strokeWidth={2.5} className="shrink-0 mt-0.5" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
 
-                    <div className="font-mono text-[10px] tracking-[0.2em] uppercase opacity-50">
-                      {tier.commission} platform fee
-                    </div>
-
-                    <ul className="flex flex-col gap-2 mt-auto">
-                      {tier.perks.map((p) => (
-                        <li key={p} className="flex items-start gap-2 font-sans text-xs leading-snug">
-                          <Check width={13} height={13} strokeWidth={2.5} className="shrink-0 mt-0.5" />
-                          <span>{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {i === 0 && (
-                      <Link href="/talents/apply" className="btn-primary mt-2 justify-center text-sm">
-                        Apply now
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      <Link href={plan.href} className="btn-primary justify-center" style={CTA_STYLE[plan.tone]}>
+                        {plan.cta}
+                        <ArrowUpRight className="w-4 h-4" />
                       </Link>
-                    )}
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <p className="font-mono text-[10px] tracking-[0.2em] uppercase mt-6 opacity-40 text-center">
-                Tiers unlock automatically based on delivered campaigns — no applications required.
-              </p>
-            </div>
+              {/* What the plan unlocks: blurred roster peek, no dark band */}
+              <div className="pr-reveal mt-16 md:mt-20 rounded-[24px] border-2 border-(--color-fg) bg-(--color-panel) overflow-hidden grid lg:grid-cols-[1fr_1.2fr]" style={{ boxShadow: "6px 6px 0 0 var(--color-fg)" }}>
+                <div className="p-8 md:p-10 flex flex-col justify-center">
+                  <span className="w-12 h-12 rounded-full border-2 border-(--color-fg) bg-(--color-accent) text-[#0a0a0a] flex items-center justify-center mb-6">
+                    <Lock className="w-5 h-5" strokeWidth={2.5} />
+                  </span>
+                  <h3 className="font-display italic text-[clamp(1.75rem,3vw,2.5rem)] leading-[0.95] mb-3">10,000+ creator profiles.</h3>
+                  <p className="font-sans text-[1rem] leading-relaxed text-(--color-muted-fg) max-w-[38ch] mb-6">
+                    Unlocked the moment your plan is active. Gated so creators get qualified offers, not spam.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {["Audience analytics", "Past campaigns", "Contact details", "Brand-safety score"].map((t) => (
+                      <span key={t} className="rounded-full border-2 border-(--color-fg) px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em]">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-4 gap-2 p-2 lg:border-l-2 border-t-2 lg:border-t-0 border-(--color-fg)">
+                  {LOCKED_CREATORS.map((c, i) => (
+                    <div key={i} className="relative aspect-[3/4] rounded-xl overflow-hidden select-none" aria-hidden>
+                      <img src={c.img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover blur-[5px] scale-110" />
+                      <span className="absolute top-2 left-2 rounded-full bg-[#f5f1ea]/90 text-[#0a0a0a] px-2 py-0.5 font-mono text-[9px] tracking-[0.1em]">{c.followers}</span>
+                      <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white drop-shadow">{c.platform}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Tier ladder: what you keep grows as you deliver */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+                {CREATOR_TIERS.map((tier, i) => (
+                  <div key={tier.tier} className="pr-reveal">
+                    <div className="sticker h-full flex flex-col p-7" data-tone={tier.tone}>
+                      <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.24em] uppercase opacity-70">
+                        <span>Tier {i + 1}</span>
+                        <span>{tier.commission} fee</span>
+                      </div>
+                      <div className="font-display italic text-[clamp(1.6rem,2.4vw,2rem)] leading-none mt-4">{tier.tier}</div>
+                      <div className="flex items-baseline gap-2 mt-5">
+                        <span className="font-display italic text-[clamp(3rem,4.5vw,4rem)] leading-none tracking-tight">{tier.keep}</span>
+                        <span className="font-mono text-[0.75rem] opacity-70">yours</span>
+                      </div>
+                      {/* keep-meter */}
+                      <div className="h-2 rounded-full border-2 border-current mt-4 overflow-hidden">
+                        <div className="h-full bg-current" style={{ width: tier.keep }} />
+                      </div>
+                      <div className="font-mono text-[10px] tracking-[0.18em] uppercase opacity-70 mt-3">{tier.unlock}</div>
+                      <ul className="flex flex-col gap-2.5 mt-6 pt-5 border-t-2 border-current/20">
+                        {tier.perks.map((p) => (
+                          <li key={p} className="flex items-start gap-2 font-sans text-[0.9rem] leading-snug">
+                            <Check width={14} height={14} strokeWidth={2.5} className="shrink-0 mt-0.5" />
+                            <span>{p}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="pr-reveal mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-[24px] border-2 border-(--color-fg) bg-(--color-panel) p-6 md:p-8" style={{ boxShadow: "6px 6px 0 0 var(--color-fg)" }}>
+                <p className="font-sans text-[1rem] leading-relaxed max-w-[52ch]">
+                  <strong className="font-display italic font-normal text-[1.35rem]">No upfront cost.</strong>{" "}
+                  The platform fee comes from your payout, never your pocket. Tiers unlock automatically as you deliver.
+                </p>
+                <Link href="/talents/apply" className="btn-primary shrink-0">
+                  Apply now
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </>
           )}
         </div>
       </section>
 
-      {/* ── FAQ ───────────────────────────────────────────────────── */}
-      <section
-        className="pricing-faq relative py-24 px-6 md:px-12 bracket-frame"
-        style={{ background: "var(--color-bg)" }}
-      >
-        <div className="max-w-3xl mx-auto">
-          <div className="font-mono text-[12px] tracking-[0.32em] uppercase mb-4 opacity-50">
-            faq
-          </div>
-          <h2 className="font-display italic text-[clamp(2rem,5vw,4rem)] leading-[0.95] tracking-[-0.03em] mb-14">
-            Common questions.
-          </h2>
+      {/* ── Proof ─────────────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-stretch">
+          <figure className="pr-reveal rounded-[24px] border-2 border-(--color-fg) bg-(--color-panel) overflow-hidden grid sm:grid-cols-[0.8fr_1fr]" style={{ boxShadow: "6px 6px 0 0 var(--color-fg)" }}>
+            <img src="/assets/pricing/portrait-growth.webp" alt="Head of Growth at a Series B DTC brand" loading="lazy" className="w-full h-full min-h-[260px] object-cover sm:border-r-2 border-b-2 sm:border-b-0 border-(--color-fg)" />
+            <div className="p-7 md:p-8 flex flex-col">
+              <span aria-hidden className="font-display italic text-[4.5rem] leading-[0.6] text-(--color-accent)">&ldquo;</span>
+              <blockquote className="font-display italic text-[clamp(1.25rem,1.8vw,1.6rem)] leading-snug mt-4">
+                We switched from an agency model to Icons and cut our cost-per-acquisition by 60%.
+              </blockquote>
+              <figcaption className="mt-auto pt-6 font-mono text-[11px] tracking-[0.16em] uppercase opacity-60">
+                Head of Growth · Series B DTC brand
+              </figcaption>
+            </div>
+          </figure>
 
-          <div className="border-t-2" style={{ borderColor: "var(--color-fg)" }}>
-            {FAQS.map((faq) => (
-              <div key={faq.q} className="pricing-faq-item">
-                <FaqItem q={faq.q} a={faq.a} />
+          <div className="grid grid-cols-2 gap-5">
+            {STATS.map((s) => (
+              <div key={s.label} className="pr-reveal sticker flex flex-col justify-between p-6 min-h-[150px]" data-tone={s.tone}>
+                <span className="font-display italic text-[clamp(2.5rem,4vw,3.5rem)] leading-none">{s.value}</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] opacity-75 mt-4">{s.label}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Final CTA ─────────────────────────────────────────────── */}
-      <section
-        className="relative py-24 px-6 md:px-12 dot-grid bracket-frame"
-        style={{ background: "var(--color-bg)" }}
-      >
-        <div className="max-w-4xl mx-auto relative">
-          <Sparkle size={56} fill="var(--accent2)" className="absolute -top-4 -left-4 md:-left-10 -rotate-12 pointer-events-none" />
-          <Sparkle size={44} fill="var(--accent3)" className="absolute -bottom-4 -right-4 md:-right-10 rotate-12 pointer-events-none" />
-
-          <div
-            className="pricing-cta sticker p-10 md:p-16 text-center flex flex-col items-center gap-8"
-            data-tone="ink"
-          >
-            <div className="font-mono text-[11px] tracking-[0.32em] uppercase opacity-60 flex items-center gap-2">
-              <span>✦</span>
-              <span>ready when you are</span>
-              <span>✦</span>
+      {/* ── FAQ ───────────────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 py-24 md:py-32 border-t border-(--color-border) bracket-frame">
+        <div className="max-w-[80rem] mx-auto grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20">
+          <div className="lg:sticky lg:top-32 self-start flex flex-col gap-8">
+            <div className="pr-reveal">
+              <div className="font-mono text-[12px] tracking-[0.32em] uppercase mb-4 opacity-50">faq</div>
+              <h2 className="font-display italic text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.92] tracking-[-0.03em]">
+                Money <span className="text-(--color-accent)">questions.</span>
+              </h2>
+              <p className="mt-5 text-[1.05rem] leading-relaxed text-(--color-muted-fg) max-w-[34ch]">
+                Trials, payouts, fees and cancelling, answered straight.
+              </p>
             </div>
-
-            <h2 className="font-display italic text-[clamp(2.2rem,6vw,5rem)] leading-[0.92] tracking-[-0.03em]">
-              Start today.<br />Pay when it works.
-            </h2>
-
-            <p className="font-script text-2xl md:text-3xl opacity-70">
-              — no agency, no lock-in, no surprises
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/brief-builder" className="btn-primary">
-                Post a brief
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/talents/apply"
-                className="btn-ghost"
-                style={{
-                  background: "transparent",
-                  color: "var(--color-bg)",
-                  borderColor: "var(--color-bg)",
-                  boxShadow: "4px 4px 0 0 var(--color-accent)",
-                }}
-              >
-                Join as creator
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
+            <Link
+              href="/contact"
+              className="pr-reveal group flex items-center gap-4 rounded-[18px] border-2 border-(--color-fg) bg-(--color-panel) p-5 transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"
+              style={{ boxShadow: "5px 5px 0 0 var(--color-fg)" }}
+            >
+              <span className="w-12 h-12 shrink-0 rounded-full border-2 border-(--color-fg) bg-(--accent3) text-white flex items-center justify-center">
+                <Sparkle size={20} fill="currentColor" />
+              </span>
+              <span className="flex-1">
+                <span className="block font-display italic text-[1.25rem] leading-tight">Need a custom plan?</span>
+                <span className="block text-[0.9rem] text-(--color-muted-fg)">Agencies and large teams, talk to us.</span>
+              </span>
+              <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
+          <FaqCards items={FAQS} idPrefix="pr-faq" revealClassName="pr-reveal" />
         </div>
       </section>
 
+      <PickYourSide revealClassName="pr-reveal" />
     </div>
   );
 };
