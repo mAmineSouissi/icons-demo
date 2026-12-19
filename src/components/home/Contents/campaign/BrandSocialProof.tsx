@@ -1,6 +1,6 @@
-"use client";
-
 import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useEntrance } from "@/hooks/animations";
 import { dur, ease } from "@/lib/motion";
 
@@ -83,20 +83,30 @@ const STYLES = `
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0 3rem;
+    gap: 0.25rem 1.5rem;
   }
   @media (min-width: 768px) { .bsp-logo-row { gap: 0 4rem; flex-wrap: nowrap; } }
+
+  .bsp-logo:hover { color: var(--color-fg) !important; }
+
+  .bsp-cta .btn-ghost {
+    color: var(--color-fg);
+    border-color: var(--color-fg);
+  }
+  .bsp-cta .btn-ghost:hover {
+    box-shadow: 6px 6px 0 0 var(--color-fg);
+  }
 
   .bsp-quote-card {
     position: relative;
     border: 2px solid var(--color-fg);
-    border-radius: 20px;
-    padding: 2.5rem 3rem;
+    border-radius: 24px;
+    padding: 1.5rem 1.25rem;
     max-width: 56rem;
     margin: 0 auto;
-    box-shadow: 6px 6px 0 0 var(--color-fg);
+    box-shadow: 4px 4px 0 0 var(--color-fg);
   }
-  @media (min-width: 768px) { .bsp-quote-card { padding: 3rem 4rem; } }
+  @media (min-width: 768px) { .bsp-quote-card { padding: 3rem 4rem; box-shadow: 6px 6px 0 0 var(--color-fg); } }
 `;
 
 export const BrandSocialProof = () => {
@@ -112,7 +122,6 @@ export const BrandSocialProof = () => {
     scrollTrigger: { start: "top 85%", once: true },
   });
 
-  // Quote card: cinematic clip-path wipe up
   useEntrance({
     scope: ref,
     selector: ".bsp-quote-card",
@@ -123,20 +132,29 @@ export const BrandSocialProof = () => {
     scrollTrigger: { start: "top 88%", once: true },
   });
 
+  useEntrance({
+    scope: ref,
+    selector: ".bsp-cta",
+    y: 20,
+    duration: dur.base,
+    ease: ease.out,
+    scrollTrigger: { start: "top 95%", once: true },
+  });
+
   return (
     <section
       ref={ref}
       className="relative border-y border-(--color-border) overflow-hidden"
-      style={{ background: "var(--color-fg)", color: "var(--color-bg)" }}
+      style={{ background: "var(--color-bg)", color: "var(--color-fg)" }}
     >
       <style>{STYLES}</style>
 
       {/* ── Logos strip ────────────────────────────────────────── */}
-      <div className="px-8 md:px-14 pt-14 pb-10 border-b border-bg/10">
+      <div className="px-8 md:px-14 pt-14 pb-10 border-b border-fg/10">
         <p
-          className="font-mono font-semibold text-[10px] uppercase tracking-[0.32em] mb-10 text-center"
+          className="font-mono font-semibold text-xs uppercase tracking-[0.32em] mb-10 text-center"
           style={{
-            color: "color-mix(in srgb, var(--color-bg) 45%, transparent)",
+            color: "color-mix(in srgb, var(--color-fg) 45%, transparent)",
           }}
         >
           Trusted by category-defining brands
@@ -148,18 +166,10 @@ export const BrandSocialProof = () => {
               className="bsp-logo whitespace-nowrap py-2"
               style={{
                 ...logo.style,
-                color: "color-mix(in srgb, var(--color-bg) 55%, transparent)",
+                color: "color-mix(in srgb, var(--color-fg) 55%, transparent)",
                 transition: "color 0.2s",
                 cursor: "default",
               }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "var(--color-bg)")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "color-mix(in srgb, var(--color-bg) 55%, transparent)")
-              }
             >
               {logo.name}
             </span>
@@ -187,65 +197,32 @@ export const BrandSocialProof = () => {
             "
           </span>
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-end gap-8">
-            <div className="flex-1">
+          <div className="relative z-10 max-w-prose">
               <p
                 className="font-display italic leading-[1.1] mb-6"
-                style={{ fontSize: "clamp(1.35rem, 2.8vw, 2rem)" }}
+                style={{ fontSize: "clamp(1.25rem, 3.5vw, 2rem)" }}
               >
-                Icons delivered{" "}
-                <span style={{ color: "var(--color-accent)" }}>
-                  3× our normal engagement rate
-                </span>{" "}
-                in the first week. Zero agency overhead, zero ambiguity on who
-                owns the creative. We briefed on Monday — content was live by
+                Icons delivered content that outperformed anything we&apos;d
+                done in-house. Zero agency overhead, zero ambiguity on who
+                owns the creative. We briefed on Monday, content was live by
                 Wednesday.
               </p>
 
-              <div className="flex items-center gap-3">
-                {/* Avatar initials */}
-                <div
-                  className="w-10 h-10 rounded-full shrink-0 flex items-center justify-center font-display italic text-base border-2 border-(--color-fg)"
-                  style={{ background: "var(--color-accent)" }}
-                  aria-hidden
-                >
-                  E
-                </div>
-                <div>
-                  <p className="font-mono font-semibold text-[12px] tracking-wide">
-                    Emma W.
-                  </p>
-                  <p className="font-mono text-[12px] opacity-30 tracking-wide mt-0.5">
-                    VP Marketing · Glossier
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Stats sidebar */}
-            <div className="flex md:flex-col gap-8 md:gap-4 shrink-0 md:text-right">
-              {[
-                { value: "3×", label: "engagement lift" },
-                { value: "48h", label: "campaign go-live" },
-                { value: "$0", label: "agency markup" },
-              ].map(({ value, label }) => (
-                <div key={label}>
-                  <p
-                    className="font-display italic leading-none"
-                    style={{
-                      fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
-                      color: "var(--color-accent)",
-                    }}
-                  >
-                    {value}
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] opacity-30 mt-0.5">
-                    {label}
-                  </p>
-                </div>
-              ))}
-            </div>
+              <p className="font-mono font-semibold text-xs tracking-wide opacity-50">
+                — what your next campaign brief delivers
+              </p>
           </div>
+        </div>
+
+        <div className="bsp-cta mt-8 md:mt-10 flex flex-wrap gap-3 md:gap-4 items-center justify-center">
+          <Link href="/talents" className="btn-primary">
+            Join as talent
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+          <Link href="/brands" className="btn-ghost">
+            Post a brief
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

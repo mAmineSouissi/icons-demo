@@ -17,7 +17,7 @@ function Application({ className, Component, pageProps }: ApplicationProps) {
   return (
     <div
       className={cn(
-        "min-h-screen relative overflow-hidden bg-(--color-bg) text-(--color-fg) transition-colors duration-500",
+        "min-h-screen relative overflow-clip bg-(--color-bg) text-(--color-fg) transition-colors duration-500",
         className,
       )}
     >

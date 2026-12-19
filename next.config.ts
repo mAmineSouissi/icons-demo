@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   reactStrictMode: false,
   devIndicators: false,
+  turbopack: {
+    root: __dirname,
+  },
 };
 
 export default nextConfig;

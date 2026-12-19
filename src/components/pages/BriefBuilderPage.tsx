@@ -110,8 +110,6 @@ const PAGE_STYLES = `
   /* Main area */
   .bb-main {
     padding: 3.5rem 2.5rem 6rem;
-    background-image: radial-gradient(circle, color-mix(in srgb, var(--color-fg) 8%, transparent) 1px, transparent 1px);
-    background-size: 22px 22px;
   }
   @media (min-width: 768px) { .bb-main { padding: 4.5rem 5rem 8rem; } }
 

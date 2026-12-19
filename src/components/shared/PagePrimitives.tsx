@@ -227,7 +227,7 @@ export const SectionShell = ({
         className,
       )}
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[80rem] mx-auto">
         {(eyebrow || title || description) && (
           <header className="mb-14 md:mb-20 grid grid-cols-1 md:grid-cols-12 gap-8">
             <div className="md:col-span-4 sx-reveal">
@@ -235,12 +235,12 @@ export const SectionShell = ({
             </div>
             <div className="md:col-span-8">
               {title && (
-                <h2 className="sx-reveal font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] mb-6 max-w-3xl">
+                <h2 className="sx-reveal font-display text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[0.95] mb-6 max-w-[48rem]">
                   {title}
                 </h2>
               )}
               {description && (
-                <p className="sx-reveal text-base md:text-lg text-(--color-muted-fg) max-w-2xl leading-relaxed">
+                <p className="sx-reveal text-[clamp(1rem,1.3vw,1.125rem)] text-(--color-muted-fg) max-w-[42rem] leading-relaxed">
                   {description}
                 </p>
               )}

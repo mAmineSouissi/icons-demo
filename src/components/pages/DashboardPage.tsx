@@ -11,7 +11,7 @@ import {
   Settings, LogOut, Bell, ChevronRight, BarChart2, Menu, X,
   CheckCircle2, Clock, Zap, Upload, Check, TrendingUp, Send,
   ExternalLink, CreditCard, Mail, Smartphone, Globe, Star, UserCheck,
-  MessageSquare, ArrowLeft,
+  MessageSquare, ArrowLeft, UploadCloud, Inbox, Paperclip, RefreshCw, Plus, Trash2,
 } from "lucide-react";
 import { Sparkle } from "@/components/ui/Sparkle";
 import { ease, dur, stagger } from "@/lib/motion";
@@ -34,6 +34,12 @@ import {
 } from "@api/chat";
 import { notificationsApi, type AppNotification } from "@api/notifications";
 import { collaborationsApi, type Collaboration } from "@api/collaborations";
+import {
+  contentApi,
+  type Deliverable,
+  type DeliverableStatus,
+  type DeliverableAsset,
+} from "@api/content";
 import { io, type Socket } from "socket.io-client";
 import { useAuthActions } from "@/hooks/useAuthActions";
 import { useCurrentUser, type CurrentUserView } from "@/hooks/useCurrentUser";
@@ -718,20 +724,22 @@ function SidebarContent({ mode, active, onNav, onClose, onSignOut, user }: {
   user: CurrentUserView | null;
 }) {
   const creatorNav = [
-    { id: "overview",  label: "Overview",  icon: LayoutDashboard },
-    { id: "campaigns", label: "Campaigns", icon: FileText        },
-    { id: "messages",  label: "Messages",  icon: MessageSquare   },
-    { id: "earnings",  label: "Earnings",  icon: DollarSign      },
-    { id: "profile",   label: "Profile",   icon: Users           },
-    { id: "settings",  label: "Settings",  icon: Settings        },
+    { id: "overview",     label: "Overview",     icon: LayoutDashboard },
+    { id: "campaigns",    label: "Campaigns",    icon: FileText        },
+    { id: "deliverables", label: "Deliverables", icon: UploadCloud     },
+    { id: "messages",     label: "Messages",     icon: MessageSquare   },
+    { id: "earnings",     label: "Earnings",     icon: DollarSign      },
+    { id: "profile",      label: "Profile",      icon: Users           },
+    { id: "settings",     label: "Settings",     icon: Settings        },
   ];
   const brandNav = [
-    { id: "overview",  label: "Overview",  icon: LayoutDashboard },
-    { id: "campaigns", label: "Campaigns", icon: FileText        },
-    { id: "messages",  label: "Messages",  icon: MessageSquare   },
-    { id: "creators",  label: "Creators",  icon: Users           },
-    { id: "analytics", label: "Analytics", icon: BarChart2       },
-    { id: "settings",  label: "Settings",  icon: Settings        },
+    { id: "overview",    label: "Overview",    icon: LayoutDashboard },
+    { id: "campaigns",   label: "Campaigns",   icon: FileText        },
+    { id: "submissions", label: "Submissions", icon: Inbox           },
+    { id: "messages",    label: "Messages",    icon: MessageSquare   },
+    { id: "creators",    label: "Creators",    icon: Users           },
+    { id: "analytics",   label: "Analytics",   icon: BarChart2       },
+    { id: "settings",    label: "Settings",    icon: Settings        },
   ];
   const nav = mode === "creator" ? creatorNav : brandNav;
 
@@ -1372,6 +1380,339 @@ function BrandCreatorsPanel() {
   );
 }
 
+/* ── Deliverables (content loop) ─────────────────────────────── */
+
+const DELIVERABLE_META: Record<DeliverableStatus, { label: string; tone: string }> = {
+  submitted:          { label: "In review",          tone: "review"  },
+  approved:           { label: "Approved",           tone: "active"  },
+  revision_requested: { label: "Revision requested", tone: "pending" },
+};
+
+function DeliverableChip({ status }: { status: DeliverableStatus }) {
+  const { label, tone } = DELIVERABLE_META[status];
+  const s = STATUS_STYLES[tone] ?? STATUS_STYLES.pending;
+  return (
+    <span className="db-status-chip" style={{ background: s.bg, color: s.color, borderColor: s.border }}>
+      <span className="w-1.5 h-1.5 rounded-full" style={{ background: s.dot }} />
+      {label}
+    </span>
+  );
+}
+
+function AssetLinks({ assets }: { assets: DeliverableAsset[] }) {
+  if (!assets?.length) return null;
+  return (
+    <div className="flex flex-wrap gap-2 mt-3">
+      {assets.map((a, i) => (
+        <a key={i} href={a.url} target="_blank" rel="noreferrer"
+          className="inline-flex items-center gap-1.5 font-mono text-[10px] px-2.5 py-1 rounded-full border-2 border-(--color-border) hover:bg-(--color-panel) transition-colors cursor-pointer">
+          <Paperclip className="w-3 h-3 opacity-60" />
+          <span className="max-w-[16ch] truncate">{a.name || a.url}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** Creator: submit content against accepted campaigns; resubmit on revision. */
+function CreatorDeliverablesPanel() {
+  const emptyForm = { campaignId: "", title: "", note: "", assets: [{ name: "", url: "" }] };
+  const [items, setItems] = React.useState<Deliverable[]>([]);
+  const [collabs, setCollabs] = React.useState<Collaboration[]>([]);
+  const [form, setForm] = React.useState(emptyForm);
+  const [resubmitId, setResubmitId] = React.useState<string | null>(null);
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+
+  const load = React.useCallback(() => { contentApi.mine().then(setItems).catch(() => {}); }, []);
+  React.useEffect(() => {
+    load();
+    collaborationsApi.mine().then(setCollabs).catch(() => {});
+  }, [load]);
+
+  const accepted = collabs.filter((c) => c.status === "accepted");
+  const setAsset = (i: number, k: "name" | "url", v: string) =>
+    setForm((f) => ({ ...f, assets: f.assets.map((a, j) => (j === i ? { ...a, [k]: v } : a)) }));
+  const addAsset = () => setForm((f) => ({ ...f, assets: [...f.assets, { name: "", url: "" }] }));
+  const removeAsset = (i: number) =>
+    setForm((f) => ({ ...f, assets: f.assets.length > 1 ? f.assets.filter((_, j) => j !== i) : f.assets }));
+
+  const reset = () => { setForm(emptyForm); setResubmitId(null); setError(null); };
+
+  const startResubmit = (d: Deliverable) => {
+    setResubmitId(d.id);
+    setForm({ campaignId: d.campaignId, title: d.title, note: d.note ?? "", assets: [{ name: "", url: "" }] });
+    setError(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const submit = async () => {
+    const assets = form.assets
+      .filter((a) => a.url.trim())
+      .map((a) => ({ name: a.name.trim() || a.url.trim(), url: a.url.trim() }));
+    if (!form.title.trim()) return setError("Give your submission a title.");
+    if (assets.length === 0) return setError("Add at least one asset link.");
+    if (!resubmitId && !form.campaignId) return setError("Pick a campaign to submit to.");
+    setBusy(true); setError(null);
+    try {
+      if (resubmitId) {
+        await contentApi.resubmit(resubmitId, { title: form.title.trim(), note: form.note.trim() || undefined, assets });
+      } else {
+        await contentApi.submit({ campaignId: form.campaignId, title: form.title.trim(), note: form.note.trim() || undefined, assets });
+      }
+      reset(); load();
+    } catch {
+      setError("Submission failed. Make sure you're an accepted collaborator on this campaign.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const inputCls =
+    "w-full font-mono text-[12px] px-3 py-2 rounded-lg border-2 border-(--color-border) bg-(--color-bg) focus:border-(--color-fg) outline-none transition-colors";
+
+  return (
+    <div className="db-tab-section">
+      <div className="mb-10">
+        <p className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-60 mb-2">✦ deliverables</p>
+        <h2 className="font-display italic leading-[0.95]" style={{ fontSize: "clamp(2rem,4vw,3.2rem)" }}>
+          Submit your work.
+        </h2>
+      </div>
+
+      {/* Submission / resubmission form */}
+      <div className="sticker p-6 md:p-8 mb-10" data-tone="cream">
+        <div className="flex items-center justify-between gap-3 mb-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] font-semibold">
+            {resubmitId ? "Resubmit a new version" : "New submission"}
+          </p>
+          {resubmitId && (
+            <button onClick={reset} type="button"
+              className="font-mono text-[10px] uppercase tracking-[0.12em] opacity-60 hover:opacity-100 cursor-pointer">
+              Cancel
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-3">
+          {!resubmitId && (
+            <label className="block">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-60 mb-1.5 block">Campaign</span>
+              {accepted.length === 0 ? (
+                <p className="font-mono text-[11px] opacity-55">
+                  No accepted campaigns yet — accept an invite under Campaigns first.
+                </p>
+              ) : (
+                <select className={inputCls} value={form.campaignId}
+                  onChange={(e) => setForm((f) => ({ ...f, campaignId: e.target.value }))}>
+                  <option value="">Select a campaign…</option>
+                  {accepted.map((c) => (
+                    <option key={c.id} value={c.campaignId}>
+                      {c.campaign?.brandName ?? "Campaign"} — {c.campaign?.campaignType ?? ""}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </label>
+          )}
+
+          <label className="block">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-60 mb-1.5 block">Title</span>
+            <input className={inputCls} value={form.title} placeholder="e.g. Hero cut v1"
+              onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
+          </label>
+
+          <label className="block">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-60 mb-1.5 block">Note <span className="opacity-40">(optional)</span></span>
+            <textarea className={inputCls} rows={2} value={form.note} placeholder="Anything the brand should know…"
+              onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} />
+          </label>
+
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-60 mb-1.5 block">Asset links</span>
+            <div className="flex flex-col gap-2">
+              {form.assets.map((a, i) => (
+                <div key={i} className="flex gap-2">
+                  <input className={inputCls + " flex-[2]"} value={a.url} placeholder="https://… (file or share link)"
+                    onChange={(e) => setAsset(i, "url", e.target.value)} />
+                  <input className={inputCls + " flex-1"} value={a.name} placeholder="label"
+                    onChange={(e) => setAsset(i, "name", e.target.value)} />
+                  <button type="button" onClick={() => removeAsset(i)} title="Remove"
+                    className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg border-2 border-(--color-border) hover:bg-(--color-panel) transition-colors cursor-pointer disabled:opacity-30"
+                    disabled={form.assets.length === 1}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <button type="button" onClick={addAsset}
+              className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] px-3 py-1.5 rounded-full border-2 border-(--color-border) hover:bg-(--color-panel) transition-colors cursor-pointer">
+              <Plus className="w-3 h-3" /> Add link
+            </button>
+            <p className="font-mono text-[9px] opacity-40 mt-2">
+              Paste a share link (Drive, Dropbox, WeTransfer…). Direct file upload lands with the storage service.
+            </p>
+          </div>
+
+          {error && <p className="font-mono text-[10px]" style={{ color: "var(--color-accent-2)" }}>{error}</p>}
+
+          <div className="flex items-center gap-3 mt-1">
+            <button type="button" onClick={submit} disabled={busy}
+              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] font-semibold px-5 py-2.5 rounded-full border-2 border-(--color-fg) bg-(--color-fg) text-(--color-bg) hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer">
+              {resubmitId ? <RefreshCw className="w-3.5 h-3.5" /> : <Upload className="w-3.5 h-3.5" />}
+              {busy ? "Sending…" : resubmitId ? "Resubmit" : "Submit content"}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Existing submissions */}
+      <p className="font-mono text-[10px] uppercase tracking-[0.28em] opacity-60 mb-5">Your submissions</p>
+      {items.length === 0 ? (
+        <EmptyState icon={<UploadCloud />} title="Nothing submitted yet"
+          caption="Content you submit for your campaigns shows up here with its review status." />
+      ) : (
+        <div className="flex flex-col gap-3">
+          {items.map((d) => (
+            <div key={d.id} className="border-2 border-(--color-border) rounded-xl p-4 md:p-5">
+              <div className="flex items-start justify-between gap-3 flex-wrap">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <p className="font-display italic text-lg leading-tight">{d.title}</p>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] opacity-45">v{d.version}</span>
+                  </div>
+                  <p className="font-mono text-[10px] opacity-55 mt-0.5">
+                    {d.campaign?.brandName ?? "Campaign"}
+                  </p>
+                </div>
+                <DeliverableChip status={d.status} />
+              </div>
+
+              {d.note && <p className="font-sans text-[13px] opacity-70 mt-2">{d.note}</p>}
+              <AssetLinks assets={d.assets} />
+
+              {d.status === "revision_requested" && (
+                <div className="mt-3 p-3 rounded-lg border-2 border-dashed" style={{ borderColor: "var(--color-border)" }}>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] opacity-55 mb-1">Revision requested</p>
+                  <p className="font-sans text-[13px] mb-3">{d.revisionNote}</p>
+                  <button type="button" onClick={() => startResubmit(d)}
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border-2 border-(--color-fg) hover:bg-(--color-fg) hover:text-(--color-bg) transition-colors cursor-pointer">
+                    <RefreshCw className="w-3 h-3" /> Resubmit
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Brand: review inbox — approve or request a revision on each submission. */
+function BrandSubmissionsPanel() {
+  const [items, setItems] = React.useState<Deliverable[]>([]);
+  const [busy, setBusy] = React.useState<string | null>(null);
+  const [revising, setRevising] = React.useState<string | null>(null);
+  const [note, setNote] = React.useState("");
+
+  const load = React.useCallback(() => { contentApi.received().then(setItems).catch(() => {}); }, []);
+  React.useEffect(() => { load(); }, [load]);
+
+  const approve = async (id: string) => {
+    setBusy(id);
+    try { await contentApi.approve(id); load(); } catch { /* ignore */ } finally { setBusy(null); }
+  };
+  const sendRevision = async (id: string) => {
+    if (!note.trim()) return;
+    setBusy(id);
+    try {
+      await contentApi.requestRevision(id, note.trim());
+      setRevising(null); setNote(""); load();
+    } catch { /* ignore */ } finally { setBusy(null); }
+  };
+
+  const pending = items.filter((d) => d.status === "submitted").length;
+
+  return (
+    <div className="db-tab-section">
+      <div className="mb-10">
+        <p className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-60 mb-2">✦ submissions</p>
+        <h2 className="font-display italic leading-[0.95]" style={{ fontSize: "clamp(2rem,4vw,3.2rem)" }}>
+          Review the work.
+        </h2>
+        {items.length > 0 && (
+          <p className="font-mono text-[11px] opacity-60 mt-3">
+            {pending} awaiting your review · {items.length} total
+          </p>
+        )}
+      </div>
+
+      {items.length === 0 ? (
+        <EmptyState icon={<Inbox />} title="No submissions yet"
+          caption="When your accepted creators submit content, it lands here for review." />
+      ) : (
+        <div className="flex flex-col gap-3">
+          {items.map((d) => (
+            <div key={d.id} className="border-2 border-(--color-border) rounded-xl p-4 md:p-5">
+              <div className="flex items-start justify-between gap-3 flex-wrap">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <p className="font-display italic text-lg leading-tight">{d.title}</p>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] opacity-45">v{d.version}</span>
+                  </div>
+                  <p className="font-mono text-[10px] opacity-55 mt-0.5">
+                    {d.creator?.displayName ?? d.creator?.handle ?? "Creator"} · {d.campaign?.brandName ?? "Campaign"}
+                  </p>
+                </div>
+                <DeliverableChip status={d.status} />
+              </div>
+
+              {d.note && <p className="font-sans text-[13px] opacity-70 mt-2">{d.note}</p>}
+              <AssetLinks assets={d.assets} />
+
+              {d.status === "submitted" && (
+                revising === d.id ? (
+                  <div className="mt-4 flex flex-col gap-2">
+                    <textarea rows={2} value={note} autoFocus placeholder="What needs to change?"
+                      onChange={(e) => setNote(e.target.value)}
+                      className="w-full font-mono text-[12px] px-3 py-2 rounded-lg border-2 border-(--color-border) bg-(--color-bg) focus:border-(--color-fg) outline-none transition-colors" />
+                    <div className="flex gap-2">
+                      <button type="button" disabled={busy === d.id || !note.trim()} onClick={() => sendRevision(d.id)}
+                        className="font-mono text-[10px] uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border-2 border-(--color-fg) bg-(--color-fg) text-(--color-bg) hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer">
+                        Send revision
+                      </button>
+                      <button type="button" onClick={() => { setRevising(null); setNote(""); }}
+                        className="font-mono text-[10px] uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border-2 border-(--color-border) hover:bg-(--color-panel) transition-colors cursor-pointer">
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mt-4 flex gap-2">
+                    <button type="button" disabled={busy === d.id} onClick={() => approve(d.id)}
+                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] px-4 py-2 rounded-full border-2 border-(--color-fg) bg-(--color-accent) hover:bg-(--color-fg) hover:text-(--color-bg) transition-colors disabled:opacity-40 cursor-pointer">
+                      <Check className="w-3.5 h-3.5" /> Approve
+                    </button>
+                    <button type="button" disabled={busy === d.id} onClick={() => setRevising(d.id)}
+                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] px-4 py-2 rounded-full border-2 border-(--color-border) hover:bg-(--color-panel) transition-colors disabled:opacity-40 cursor-pointer">
+                      <RefreshCw className="w-3.5 h-3.5" /> Request revision
+                    </button>
+                  </div>
+                )
+              )}
+
+              {d.status === "revision_requested" && d.revisionNote && (
+                <p className="font-mono text-[10px] opacity-55 mt-3">You asked for: {d.revisionNote}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ── Settings Panel ──────────────────────────────────────────── */
 function SettingsPanel({ isCreator }: { isCreator: boolean }) {
   const [notifs, setNotifs] = React.useState({ email: true, push: true, weekly: false });
@@ -1820,14 +2161,6 @@ export default function DashboardPage() {
     router.push("/login");
   }
 
-  // Demo: view the dashboard as the other role without changing the account.
-  // (Account role is owned by the backend; this only swaps the local view.)
-  function handleSwitchRole(next: "creator" | "brand") {
-    if (next === mode) return;
-    setMode(next);
-    navigateTab("overview");
-  }
-
   /* ── Animations (must be before any early return) ───────────── */
   useGSAP(
     () => {
@@ -2028,30 +2361,6 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            {/* Demo role switcher */}
-            <div
-              className="hidden sm:flex items-center gap-1 rounded-full px-1 py-1 border"
-              style={{ borderColor: "var(--color-border)", background: "var(--color-panel)" }}
-              title="Demo: switch view"
-            >
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] px-2 opacity-40 select-none">
-                Demo
-              </span>
-              {(["creator", "brand"] as const).map((r) => (
-                <button
-                  key={r}
-                  onClick={() => handleSwitchRole(r)}
-                  className="font-mono text-[9px] uppercase tracking-[0.15em] px-3 py-1 rounded-full transition-all duration-150"
-                  style={mode === r
-                    ? { background: "var(--color-fg)", color: "var(--color-bg)" }
-                    : { color: "var(--color-muted-fg)" }
-                  }
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
-
             <div ref={bellRef} className="relative">
               <button
                 onClick={() => setBellOpen(!bellOpen)}
@@ -2122,7 +2431,7 @@ export default function DashboardPage() {
         {/* ── Overview tab (welcome + stats + priority content) ─ */}
         {activeNav === "overview" && (<>
         {/* Welcome section */}
-        <section className="relative px-6 md:px-10 pt-10 pb-10 border-b-2 border-(--color-fg) bracket-frame dot-grid"
+        <section className="relative px-6 md:px-10 pt-10 pb-10 border-b-2 border-(--color-fg) bracket-frame"
           style={{ background: "var(--color-bg)" }}>
           <div aria-hidden
             className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full blur-[100px] opacity-15 z-0"
@@ -2380,6 +2689,12 @@ export default function DashboardPage() {
             <BrandCampaignsPanel data={brandData} />
           )
         )}
+
+        {/* ── Deliverables tab (creator) ───────────────────────── */}
+        {activeNav === "deliverables" && isCreator && <CreatorDeliverablesPanel />}
+
+        {/* ── Submissions tab (brand review) ───────────────────── */}
+        {activeNav === "submissions" && !isCreator && <BrandSubmissionsPanel />}
 
         {/* ── Messages tab ────────────────────────────────────── */}
         {activeNav === "messages" && <MessagesPanel isCreator={isCreator} />}

@@ -1,5 +1,6 @@
 export type BlogPost = {
   slug: string;
+  img: string;
   category: string;
   title: string;
   excerpt: string;
@@ -12,6 +13,7 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "creator-commerce",
+    img: "/assets/blog/creator-commerce.webp",
     category: "Industry News",
     title: "The Future of Creator Commerce is Here — and It's Not What You Expected",
     excerpt: "As brand budgets shift from traditional ads to creator-first strategies, the platforms that survive will be the ones that put authenticity over algorithms.",
@@ -22,6 +24,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "brand-brief",
+    img: "/assets/blog/brand-brief.webp",
     category: "Creator Tips",
     title: "How to Write a Brand Brief That Actually Gets You Booked",
     excerpt: "Most creators pitch wrong. Here's the one-page framework that gets responses.",
@@ -32,6 +35,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "influencer-campaign",
+    img: "/assets/blog/influencer-campaign.webp",
     category: "Brand Strategy",
     title: "Why Your Last Influencer Campaign Failed (and How to Fix It)",
     excerpt: "Vanity metrics don't drive sales. We break down the numbers that actually matter.",
@@ -42,6 +46,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "glowbeauty",
+    img: "/assets/blog/glowbeauty.webp",
     category: "Case Studies",
     title: "GlowBeauty's 3M-Impression Campaign: A Full Breakdown",
     excerpt: "We go inside the strategy, creator selection, and creative brief that drove results.",
@@ -52,6 +57,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "negotiate",
+    img: "/assets/blog/negotiate.webp",
     category: "Creator Tips",
     title: "Negotiate Like a Pro: Getting Paid What You're Worth",
     excerpt: "A former brand manager reveals exactly how much creators should be charging.",
@@ -62,6 +68,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "algorithm",
+    img: "/assets/blog/algorithm.webp",
     category: "Industry News",
     title: "Platform Algorithm Changes: What Creators Need to Know Now",
     excerpt: "The latest shifts across TikTok, Instagram, and YouTube — and how to adapt fast.",
@@ -72,6 +79,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "roster",
+    img: "/assets/blog/roster.webp",
     category: "Brand Strategy",
     title: "Building a Year-Long Creator Roster (Without a Big Budget)",
     excerpt: "Micro-creators consistently outperform mega-influencers in conversion. Here's why.",

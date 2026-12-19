@@ -349,7 +349,7 @@ export default function LoginPage() {
       </div>
 
       {/* ── Right panel — form ──────────────────────────── */}
-      <div className="flex flex-col min-h-svh bg-(--color-bg) dot-grid">
+      <div className="flex flex-col min-h-svh bg-(--color-bg)">
         {/* Top bar */}
         <div className="flex items-center justify-between px-6 md:px-10 py-5 border-b border-(--color-border)">
           <Link

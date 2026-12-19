@@ -104,7 +104,7 @@ const NotFound: NextPage = () => (
     </Head>
     <style>{PAGE_STYLES}</style>
 
-    <div className="nf-root dot-grid">
+    <div className="nf-root">
       {/* Giant watermark */}
       <span aria-hidden className="nf-watermark">404</span>
 

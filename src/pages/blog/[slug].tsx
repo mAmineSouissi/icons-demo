@@ -5,28 +5,6 @@ import { useState } from "react";
 import { SectionLabel } from "@/components/shared/PagePrimitives";
 import Head from "next/head";
 import { blogPosts, getPostBySlug, categoryTone, type BlogPost } from "@/data/blog-posts";
-import {
-  BlogCover0,
-  BlogCover1,
-  BlogCover2,
-  BlogCover3,
-  BlogCover4,
-  BlogCover5,
-  BlogCover6,
-} from "@/components/blog/BlogCovers";
-
-/* ─── Cover map ─────────────────────────────────────────────── */
-
-const COVERS: Record<string, React.ComponentType> = {
-  "creator-commerce":   BlogCover0,
-  "brand-brief":        BlogCover1,
-  "influencer-campaign":BlogCover2,
-  glowbeauty:           BlogCover3,
-  negotiate:            BlogCover4,
-  algorithm:            BlogCover5,
-  roster:               BlogCover6,
-};
-
 /* ─── Article body content ──────────────────────────────────── */
 
 type Section = { heading: string; body: string[] };
@@ -211,7 +189,7 @@ function ConversionCTA() {
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] mb-1" style={{ color: "var(--color-muted-fg)" }}>
           What&apos;s your next move?
         </p>
-        <h3 className="font-display text-2xl md:text-3xl leading-tight" style={{ color: "var(--color-fg)" }}>
+        <h3 className="font-display text-[1.5rem] md:text-[1.875rem] leading-tight" style={{ color: "var(--color-fg)" }}>
           Put it into practice.
         </h3>
       </div>
@@ -238,14 +216,14 @@ function ConversionCTA() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] mb-1" style={{ color: "var(--color-muted-fg)" }}>
               For brands
             </p>
-            <h4 className="font-display text-xl md:text-2xl leading-tight mb-2" style={{ color: "var(--color-fg)" }}>
+            <h4 className="font-display text-[1.25rem] md:text-[1.5rem] leading-tight mb-2" style={{ color: "var(--color-fg)" }}>
               Build a campaign brief
             </h4>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--color-muted-fg)" }}>
+            <p className="text-[0.875rem] leading-relaxed" style={{ color: "var(--color-muted-fg)" }}>
               Describe your product and goals. We match you with vetted creators — campaigns live in 48 hours.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: "var(--color-accent)" }}>
+          <div className="inline-flex items-center gap-2 text-[0.875rem] font-medium" style={{ color: "var(--color-accent)" }}>
             Start your brief
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
@@ -268,14 +246,14 @@ function ConversionCTA() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] mb-1" style={{ color: "var(--color-muted-fg)" }}>
               For creators
             </p>
-            <h4 className="font-display text-xl md:text-2xl leading-tight mb-2" style={{ color: "var(--color-fg)" }}>
+            <h4 className="font-display text-[1.25rem] md:text-[1.5rem] leading-tight mb-2" style={{ color: "var(--color-fg)" }}>
               Join the roster
             </h4>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--color-muted-fg)" }}>
+            <p className="text-[0.875rem] leading-relaxed" style={{ color: "var(--color-muted-fg)" }}>
               10,000+ vetted creators. No agency cut. Browse the network or apply to get your profile listed.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: "var(--color-fg)" }}>
+          <div className="inline-flex items-center gap-2 text-[0.875rem] font-medium" style={{ color: "var(--color-fg)" }}>
             Explore creators
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
@@ -309,10 +287,10 @@ function NewsletterCapture() {
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-(--color-muted-fg) mb-2">
               Icons Journal
             </p>
-            <h3 className="font-display italic text-2xl md:text-3xl leading-tight mb-2">
+            <h3 className="font-display italic text-[1.5rem] md:text-[1.875rem] leading-tight mb-2">
               The playbook, monthly.
             </h3>
-            <p className="text-sm text-(--color-muted-fg) leading-relaxed">
+            <p className="text-[0.875rem] text-(--color-muted-fg) leading-relaxed">
               Creator trends, campaign breakdowns, and the moves that matter — before everyone else hears about them.
             </p>
           </div>
@@ -321,8 +299,8 @@ function NewsletterCapture() {
           <div className="w-full md:w-auto md:min-w-[280px]">
             {submitted ? (
               <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 text-sm font-medium" style={{ color: "var(--color-accent)" }}>
-                  <span className="text-base">✦</span> You&apos;re on the list.
+                <div className="flex items-center gap-2 text-[0.875rem] font-medium" style={{ color: "var(--color-accent)" }}>
+                  <span className="text-[1rem]">✦</span> You&apos;re on the list.
                 </div>
                 <p className="font-mono text-[10px] text-(--color-muted-fg) uppercase tracking-widest">
                   First issue drops next week.
@@ -336,7 +314,7 @@ function NewsletterCapture() {
                   placeholder="your@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border text-sm bg-(--color-bg) outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border text-[0.875rem] bg-(--color-bg) outline-none transition-colors"
                   style={{ borderColor: "var(--color-border)", color: "var(--color-fg)" }}
                   onFocus={(e) => (e.currentTarget.style.borderColor = "var(--color-fg)")}
                   onBlur={(e) => (e.currentTarget.style.borderColor = "var(--color-border)")}
@@ -367,7 +345,6 @@ type Props = { post: BlogPost };
 /* ─── Page ──────────────────────────────────────────────────── */
 
 export default function BlogDetailPage({ post }: Props) {
-  const Cover = COVERS[post.slug];
   const sections = CONTENT[post.slug] ?? [];
   const initials = post.author.split(" ").map((w) => w[0]).join("");
 
@@ -399,15 +376,19 @@ export default function BlogDetailPage({ post }: Props) {
         />
       </Head>
       {/* ── Cover hero ─────────────────────────────────────────── */}
-      <div className="w-full overflow-hidden">
-        {Cover && <Cover />}
+      <div className="relative w-full h-[58vh] min-h-[380px] overflow-hidden border-b-2 border-(--color-fg)">
+        <img src={post.img} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5), transparent 40%)" }} />
+        <span className="absolute bottom-6 left-6 md:left-10 font-mono text-[10px] uppercase tracking-[0.22em]" style={{ color: "#f5f1ea" }}>
+          {post.category} · {post.readTime}
+        </span>
       </div>
 
       {/* ── Breadcrumb bar ─────────────────────────────────────── */}
       <div className="border-b border-(--color-border) px-6 md:px-10 py-4 flex items-center justify-between">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-(--color-muted-fg) hover:text-(--color-fg) transition-colors duration-200 group"
+          className="inline-flex items-center gap-2 text-[0.875rem] text-(--color-muted-fg) hover:text-(--color-fg) transition-colors duration-200 group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           All articles
@@ -426,21 +407,21 @@ export default function BlogDetailPage({ post }: Props) {
             <div className="mb-5">
               <SectionLabel>{post.category}</SectionLabel>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.0] mb-6">
+            <h1 className="font-display text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.0] mb-6">
               {post.title}
             </h1>
-            <p className="text-lg md:text-xl text-(--color-muted-fg) leading-relaxed mb-8">
+            <p className="text-[1.125rem] md:text-[1.25rem] text-(--color-muted-fg) leading-relaxed mb-8">
               {post.excerpt}
             </p>
 
             {/* Author + meta */}
             <div className="flex items-center justify-between gap-4 pt-6 border-t border-(--color-border)">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full gradient-warm flex items-center justify-center font-display text-sm text-(--color-fg)/60 shrink-0">
+                <div className="w-10 h-10 rounded-full gradient-warm flex items-center justify-center font-display text-[0.875rem] text-(--color-fg)/60 shrink-0">
                   {initials}
                 </div>
                 <div className="leading-tight">
-                  <div className="text-sm font-medium">{post.author}</div>
+                  <div className="text-[0.875rem] font-medium">{post.author}</div>
                   <div className="text-[10px] text-(--color-muted-fg) uppercase tracking-widest">{post.authorRole}</div>
                 </div>
               </div>
@@ -461,12 +442,12 @@ export default function BlogDetailPage({ post }: Props) {
           <div className="flex flex-col gap-12 md:gap-16">
             {sections.map((section, i) => (
               <section key={i} className="flex flex-col gap-5">
-                <h2 className="font-display text-2xl md:text-3xl leading-tight text-(--color-fg)">
+                <h2 className="font-display text-[1.5rem] md:text-[1.875rem] leading-tight text-(--color-fg)">
                   {section.heading}
                 </h2>
                 <div className="flex flex-col gap-4">
                   {section.body.map((para, j) => (
-                    <p key={j} className="text-base md:text-lg text-(--color-muted-fg) leading-relaxed">
+                    <p key={j} className="text-[1rem] md:text-[1.125rem] text-(--color-muted-fg) leading-relaxed">
                       {para}
                     </p>
                   ))}
@@ -493,14 +474,14 @@ export default function BlogDetailPage({ post }: Props) {
             <div className="flex items-center justify-between gap-4">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-sm font-medium text-(--color-muted-fg) hover:text-(--color-fg) transition-colors duration-200 group"
+                className="inline-flex items-center gap-2 text-[0.875rem] font-medium text-(--color-muted-fg) hover:text-(--color-fg) transition-colors duration-200 group"
               >
                 <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
                 Back to journal
               </Link>
               <button
                 onClick={() => navigator.clipboard?.writeText(window.location.href)}
-                className="inline-flex items-center gap-2 text-sm font-medium text-(--color-accent) cursor-pointer group"
+                className="inline-flex items-center gap-2 text-[0.875rem] font-medium text-(--color-accent) cursor-pointer group"
               >
                 Copy link
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -528,7 +509,6 @@ export default function BlogDetailPage({ post }: Props) {
               .filter((p) => p.slug !== post.slug)
               .slice(0, 3)
               .map((related) => {
-                const RelatedCover = COVERS[related.slug];
                 return (
                   <Link
                     key={related.slug}
@@ -536,12 +516,12 @@ export default function BlogDetailPage({ post }: Props) {
                     className="group flex flex-col p-6 card-hover cursor-pointer"
                   >
                     <div className="aspect-[5/3] mb-5 relative overflow-hidden rounded-sm">
-                      {RelatedCover && <RelatedCover />}
+                      <img src={related.img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                     </div>
                     <span className="chip !text-[9px] !px-2 !py-1 mb-3 self-start">
                       {related.category}
                     </span>
-                    <h3 className="font-display text-xl leading-[1.15] mb-2 group-hover:text-(--color-accent) transition-colors">
+                    <h3 className="font-display text-[1.25rem] leading-[1.15] mb-2 group-hover:text-(--color-accent) transition-colors">
                       {related.title}
                     </h3>
                     <div className="mt-auto pt-4 border-t border-(--color-border) flex items-center justify-between">

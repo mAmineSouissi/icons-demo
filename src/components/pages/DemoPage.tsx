@@ -100,7 +100,7 @@ export default function DemoPage() {
   }
 
   return (
-    <div className="demo-root dot-grid">
+    <div className="demo-root">
       <style>{PAGE_STYLES}</style>
 
       {/* ── Top bar ────────────────────────────────────────────── */}

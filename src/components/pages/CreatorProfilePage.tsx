@@ -583,7 +583,7 @@ export default function CreatorProfilePage({ creator }: { creator: CreatorProfil
 
       {/* ── About + Brand fit ──────────────────────────────── */}
       <section
-        className="border-b border-(--color-border) bracket-frame dot-grid px-6 md:px-10 py-14"
+        className="border-b border-(--color-border) bracket-frame px-6 md:px-10 py-14"
         style={{ background: "var(--color-panel)" }}
       >
         <div className="max-w-7xl mx-auto cp-info-grid">
@@ -770,7 +770,7 @@ export default function CreatorProfilePage({ creator }: { creator: CreatorProfil
 
       {/* ── Booking CTA ────────────────────────────────────── */}
       <section
-        className="relative py-24 px-6 md:px-12 dot-grid bracket-frame border-t border-(--color-border)"
+        className="relative py-24 px-6 md:px-12 bracket-frame border-t border-(--color-border)"
         style={{ background: "var(--color-bg)" }}
       >
         <div className="max-w-3xl mx-auto relative">

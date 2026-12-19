@@ -15,7 +15,7 @@
     "incremental": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@api/*": ["./api/*"]
+      "@api/*": ["./api-client/*"]
     }
   },
   "include": [

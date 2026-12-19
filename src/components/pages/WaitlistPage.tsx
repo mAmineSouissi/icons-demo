@@ -172,7 +172,7 @@ export const WaitlistPage = () => {
   const cfg = MODES[mode];
 
   return (
-    <div ref={rootRef} className="wl-root dot-grid">
+    <div ref={rootRef} className="wl-root">
       <style>{PAGE_STYLES}</style>
 
       {/* Orbs */}
